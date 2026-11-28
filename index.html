@@ -2,324 +2,234 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Mercado · Lista y precios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mercado">
+<title>Mercado · Listas y precios</title>
 <style>
 :root{
-  --bg:#f4f5f0; --card:#fff; --ink:#1d2320; --muted:#6b736e; --line:#e3e6df;
-  --brand:#1f7a4d; --brand-2:#e8f3ec; --warn:#b54708; --warn-2:#fdf1e7; --bad:#b42318; --bad-2:#fdecea;
-  --radius:14px; --shadow:0 1px 2px rgba(20,30,25,.06),0 4px 14px rgba(20,30,25,.05);
+  --bg:#f3f4ef; --card:#fff; --ink:#1b211e; --muted:#69716c; --line:#e5e8e1; --soft:#f7f8f4;
+  --brand:#1f7a4d; --brand-2:#e6f2ea; --warn:#b54708; --warn-2:#fdf1e6; --bad:#b42318; --bad-2:#fdecea;
+  --r:16px; --shadow:0 1px 2px rgba(20,30,25,.05),0 3px 12px rgba(20,30,25,.05);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.2px;font-size:17px}
-.logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--brand);font-style:normal;font-size:16px}
-.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.rate{background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:6px 12px;color:#fff;cursor:pointer;font-size:13px;white-space:nowrap}
-.rate b{font-weight:600}
-.sync{display:flex;align-items:center;gap:7px;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
-.sync .sd{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
-.sync.busy .sd{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.25)}
-.sync.err .sd{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
-.sync.offline .sd{background:#fb923c}
-.sync.local .sd{background:#9ca3af;box-shadow:none}
-.status-box{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:13px;background:var(--bg)}
-.status-box.ok{background:var(--brand-2)}
-.status-box.err{background:var(--bad-2);color:var(--bad)}
-.status-box.offline{background:var(--warn-2);color:var(--warn)}
-#spacer{width:100%}
-/* nav */
-nav{display:flex;gap:4px;padding:10px 16px 0;max-width:1180px;margin:0 auto}
-nav button{border:0;background:transparent;padding:10px 14px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:600;display:flex;gap:7px;align-items:center}
-nav button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-nav svg{width:18px;height:18px}
-main{max-width:1180px;margin:0 auto;padding:14px 16px 0}
-section[data-view]{display:none}
-section[data-view].on{display:block}
-h2{font-size:20px;margin:6px 0 12px}
-h3{font-size:15px;margin:0 0 10px}
 .muted{color:var(--muted)}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
-.grid{display:grid;gap:12px}
-.kpis{grid-template-columns:repeat(4,1fr)}
-.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.kpi .v{font-size:24px;font-weight:700;margin-top:2px}
-.kpi .s{font-size:12.5px;color:var(--muted)}
-.kpi.good .v{color:var(--brand)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input,select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;min-width:0}
-input:focus,select:focus{outline:2px solid rgba(31,122,77,.3);border-color:var(--brand)}
-.btn{border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;background:var(--brand-2);color:var(--brand);white-space:nowrap}
+.app{max-width:720px;margin:0 auto}
+/* barra superior */
+#top{position:sticky;top:0;z-index:20;background:rgba(243,244,239,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding:calc(10px + var(--safe-t)) 16px 8px}
+.topin{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:40px}
+#top h1{font-size:26px;margin:0;letter-spacing:-.4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top h1.small{font-size:19px}
+.back{border:0;background:var(--card);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
+.back svg,.ib svg{width:20px;height:20px}
+.ib{border:0;background:transparent;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none}
+.ib:active{background:var(--line)}
+.sync{display:flex;align-items:center;gap:6px;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 10px;font-size:12.5px;white-space:nowrap;flex:none;max-width:140px}
+.sync .st{overflow:hidden;text-overflow:ellipsis}
+.sync.mini{padding:0;width:30px;height:30px;justify-content:center;gap:0}
+.sync.mini .st{display:none}
+.sync .sd{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
+.sync.busy .sd{background:#f59e0b}.sync.err .sd{background:#ef4444}.sync.offline .sd{background:#fb923c}.sync.local .sd{background:#a1a1aa}
+main{padding:6px 16px 8px}
+/* tarjetas y filas */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:14px}
+.sec{display:flex;align-items:baseline;gap:8px;margin:20px 4px 8px}
+.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0;font-weight:700}
+.sec .r{margin-left:auto;font-size:13px}
+.rows{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);min-height:56px}
+.row:first-child{border-top:0}
+.row.tap{cursor:pointer}.row.tap:active{background:var(--soft)}
+.row .main{flex:1;min-width:0}
+.row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .end{text-align:right;flex:none}
+.chev{color:#b5bbb6;flex:none}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:650;background:var(--brand-2);color:var(--brand);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.primary{background:var(--brand);color:#fff}
 .btn.ghost{background:transparent;color:var(--muted)}
 .btn.danger{background:var(--bad-2);color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:default}
-.icon{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:6px;border-radius:8px;line-height:0}
-.icon:hover{background:var(--bg);color:var(--ink)}
-.icon svg{width:18px;height:18px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap;font-size:13px;display:flex;gap:6px;align-items:center}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.block{width:100%}
+.btn.big{padding:15px 18px;font-size:16.5px;border-radius:14px}
+.btn:disabled{opacity:.45}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+input,select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;min-width:0;width:100%;font-size:16px}
+input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(--brand)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--muted);font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
-.badge{font-size:11.5px;border-radius:6px;padding:2px 7px;font-weight:600;white-space:nowrap}
+.badge{font-size:12px;border-radius:7px;padding:2px 7px;font-weight:650;white-space:nowrap;display:inline-block}
 .badge.good{background:var(--brand-2);color:var(--brand)}
 .badge.warn{background:var(--warn-2);color:var(--warn)}
-.badge.gray{background:var(--bg);color:var(--muted)}
-/* add bar */
-.addbar{display:grid;grid-template-columns:2.2fr .7fr 1.4fr .9fr auto;gap:8px}
-/* list */
-.group{margin-top:14px}
-.ghead{display:flex;align-items:center;gap:8px;padding:4px 4px 8px;font-weight:700}
-.ghead .t{margin-left:auto;font-weight:600;white-space:nowrap}
-.ghead .bs{color:var(--muted);font-weight:500;font-size:13px}
-.items{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.it{display:grid;grid-template-columns:28px 1fr 92px 88px 80px 150px 32px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
-.it:first-child{border-top:0}
-.it.done{background:#fafbf8}
-.it.done .pn{text-decoration:line-through;color:var(--muted)}
-.it .pn{font-weight:600}
-.it .hint{font-size:12px;margin-top:2px}
-.it input,.it select{padding:6px 8px;width:100%}
-.it .sub{text-align:right;font-weight:600}
-.ck{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.qty button{border:0;background:transparent;width:26px;height:32px;cursor:pointer;color:var(--muted);font-size:16px}
-.qty input{border:0;border-radius:0;text-align:center;padding:6px 0;width:36px}
-.lbl{display:none;font-size:11px;color:var(--muted)}
-.footer-actions{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;z-index:15;display:none}
-.footer-actions.on{display:block}
-.footer-actions .in{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center}
-.footer-actions .tot{font-weight:700;font-size:17px}
-/* compare */
-.cmp-head{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
-.prices{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.pc{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;position:relative}
-.pc.best{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-2)}
-.pc .s{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
-.pc .p{font-size:24px;font-weight:700;margin:6px 0 2px}
-.pc .d{font-size:12px;color:var(--muted)}
-.pc.none{opacity:.55}
-.pc .pct{position:absolute;top:10px;right:10px}
-.chart-wrap{position:relative}
-.chart-wrap svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;margin-top:6px}
+.badge.gray{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap;font-size:14px;display:inline-flex;gap:6px;align-items:center;flex:none}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty .e{font-size:38px;margin-bottom:6px}
+.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+/* tarjetas de lista */
+.lcard{display:block;padding:14px;margin-bottom:10px;cursor:pointer}
+.lcard:active{transform:scale(.99)}
+.lcard .h{display:flex;align-items:center;gap:10px}
+.lcard .n{font-weight:700;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .tot{font-weight:700;font-size:17px}
+.lcard .m{display:flex;gap:8px;font-size:13px;color:var(--muted);margin:4px 0 10px;flex-wrap:wrap}
+.newbtn{display:flex;align-items:center;gap:12px;width:100%;border:2px dashed #cdd3cb;background:transparent;border-radius:var(--r);padding:16px;font-weight:700;font-size:16.5px;color:var(--brand)}
+.newbtn i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:22px}
+/* detalle de lista */
+.seg{display:flex;background:#e7eae3;border-radius:12px;padding:3px;margin:2px 0 10px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px;font-weight:650;color:var(--muted);font-size:15px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.search{position:relative}
+.search input{padding-left:40px;border-radius:14px;height:48px;box-shadow:var(--shadow);border-color:transparent}
+.search svg{position:absolute;left:13px;top:14px;width:20px;height:20px;color:var(--muted)}
+#sugg{position:absolute;left:0;right:0;top:54px;z-index:15;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);overflow:hidden;display:none;max-height:56vh;overflow-y:auto}
+#sugg.on{display:block}
+.sg{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.sg:first-child{border-top:0}
+.sg:active,.sg.hl{background:var(--soft)}
+.sg .plus{width:30px;height:30px;border-radius:9px;background:var(--brand-2);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.cat-h{display:flex;align-items:center;gap:8px;margin:16px 4px 7px;font-weight:700;font-size:14px}
+.cat-h .c{color:var(--muted);font-weight:500;font-size:13px}
+.cat-h .r{margin-left:auto;font-weight:600;font-size:14px}
+.it .nm{font-weight:600;line-height:1.25}
+.it .nm small{font-weight:400;color:var(--muted);font-size:12.5px}
+.it .sub{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:3px;flex-wrap:wrap}
+.step{display:flex;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;flex:none}
+.step button{border:0;background:transparent;width:34px;height:36px;font-size:19px;color:var(--brand);font-weight:600}
+.step span{min-width:30px;text-align:center;font-weight:700;font-size:15px}
+.ck{width:28px;height:28px;border-radius:9px;border:2px solid #c7cdc5;background:#fff;display:grid;place-items:center;flex:none;padding:0}
+.ck.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ck svg{width:16px;height:16px}
+.it.done .nm{text-decoration:line-through;color:var(--muted)}
+.pin{width:92px;text-align:right;padding:9px 10px;font-weight:600;flex:none}
+.strat{padding:4px 0}
+.so{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.so:first-child{border-top:0}
+.so.on{background:var(--brand-2)}
+.so .t{font-weight:650;flex:1}
+.so .v{font-weight:700}
+.so .s{font-size:12.5px;color:var(--muted)}
+/* barras fijas inferiores */
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b))}
+#tabbar .in{max-width:720px;margin:0 auto;display:flex}
+#tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600}
+#tabbar a svg{width:23px;height:23px}
+#tabbar a.on{color:var(--brand)}
+#footbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--safe-b));display:none}
+#footbar.on{display:block}
+#footbar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#footbar .tl{font-size:12.5px;color:var(--muted)}
+#footbar .tv{font-weight:800;font-size:20px;line-height:1.1}
+#footbar .tb{font-size:12.5px;color:var(--muted)}
+#spacer{width:100%}
+.fab{position:fixed;right:18px;z-index:25;width:56px;height:56px;border-radius:18px;border:0;background:var(--brand);color:#fff;font-size:30px;box-shadow:0 6px 18px rgba(31,122,77,.35);display:grid;place-items:center}
+/* hoja inferior */
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.on{display:block}
+#sheet .bg{position:absolute;inset:0;background:rgba(15,20,17,.42);animation:fade .18s}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;max-height:90vh;display:flex;flex-direction:column;animation:up .22s cubic-bezier(.2,.8,.2,1);padding-bottom:var(--safe-b)}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:#d6dad4;margin:8px auto 2px;flex:none}
+#sheet .sh{display:flex;align-items:center;gap:8px;padding:6px 16px 8px;flex:none}
+#sheet .sh h3{margin:0;font-size:19px;flex:1}
+#sheet .sb{overflow-y:auto;padding:4px 16px 18px;-webkit-overflow-scrolling:touch}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;margin-bottom:8px}
+.opt .ic{font-size:24px;width:36px;text-align:center}
+.opt b{display:block}
+.opt span{font-size:13px;color:var(--muted)}
+.sup-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left}
+.sp.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-2)}
+.sp .a{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
+.sp .b{font-weight:750;font-size:17px;margin-top:3px}
+.sp .c{font-size:11.5px;color:var(--muted)}
+.big-step{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 14px}
+.big-step button{width:52px;height:52px;border-radius:16px;border:0;background:var(--brand-2);color:var(--brand);font-size:26px;font-weight:700}
+.big-step input{width:110px;text-align:center;font-size:24px;font-weight:700}
+/* producto */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pc{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.pc.best{box-shadow:0 0 0 2px var(--brand)}
+.pc.none{opacity:.55;box-shadow:none;border:1px dashed #cfd5cd;background:transparent}
+.pc .a{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.pc .b{font-size:22px;font-weight:800;margin:5px 0 1px}
+.pc .c{font-size:12px;color:var(--muted)}
+.pc .k{position:absolute;top:10px;right:10px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;margin-top:6px}
 .legend span{display:flex;align-items:center;gap:5px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-115%);display:none}
-.basket{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-.bar{height:6px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--brand)}
-/* tables */
-.tbl-wrap{overflow:auto;max-height:68vh;border-radius:var(--radius);box-shadow:var(--shadow);background:var(--card)}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
-th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{position:sticky;top:0;background:#fafbf8;z-index:2;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
-td.n,th.n{text-align:right}
-td.first,th.first{position:sticky;left:0;background:inherit;z-index:1}
-th.first{z-index:3;background:#fafbf8}
-tbody tr{background:#fff}
-tbody tr:hover{background:#fafbf8}
-td.cell{cursor:pointer}
-td.cell:hover{outline:1px dashed var(--brand);outline-offset:-3px}
-td.min{color:var(--brand);font-weight:700}
-td.max{color:var(--bad)}
-td.old{color:#a3aaa5}
-.pname{cursor:pointer;font-weight:600}
-.pname:hover{color:var(--brand);text-decoration:underline}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(20,25,22,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal.on{display:flex}
-.modal .box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.modal .box h3{font-size:17px}
-.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.field label{font-size:12.5px;color:var(--muted);font-weight:600}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90vw}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);display:none}
+.status-box{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:14px;background:var(--soft)}
+.status-box.ok{background:var(--brand-2)}.status-box.err{background:var(--bad-2);color:var(--bad)}.status-box.offline{background:var(--warn-2);color:var(--warn)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;z-index:60;display:none;max-width:92vw;font-size:14.5px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.err{background:var(--bad)}
-.empty{text-align:center;padding:30px 12px;color:var(--muted)}
-.loading{padding:60px;text-align:center;color:var(--muted)}
-.two{grid-template-columns:1.4fr 1fr}
-.sec-title{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
-.sec-title h3{margin:0}
-.demo{background:var(--warn-2);color:var(--warn);font-size:12.5px;text-align:center;padding:6px}
-/* responsive */
-@media (max-width:820px){
-  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30;justify-content:space-around}
-  nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;flex:1;white-space:nowrap}
-  nav button.on{box-shadow:none;background:var(--brand-2);color:var(--brand)}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpi .v{font-size:20px}
-  .addbar{grid-template-columns:1fr 1fr}
-  .addbar .full{grid-column:1/-1}
-  .it{grid-template-columns:28px 1fr 1fr auto;grid-template-areas:"ck name name del" "ck q v sub" "ck s s s";row-gap:7px;column-gap:8px;padding:10px 10px}
-  .it .c1{grid-area:ck;align-self:start;padding-top:2px}.it .c2{grid-area:name}.it .c3{grid-area:q}.it .c4{grid-area:v}.it .c5{grid-area:sub;min-width:64px}.it .c6{grid-area:s}.it .c7{grid-area:del;justify-self:end}
-  .it .qty{width:100%;justify-content:space-between}
-  .basket{grid-template-columns:1fr 1fr}
-  .basket .p{font-size:19px}
-  .footer-actions .tot span{display:block}
-  .two{grid-template-columns:1fr}
-  .cmp-head{grid-template-columns:1fr}
-  .rate .hide-sm{display:none}
-  .ghead .bs{display:none}
-  .ghead{font-size:14px}
-  .toast{bottom:150px}
-  .sync .st{max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.demo{background:var(--warn-2);color:var(--warn);font-size:12.5px;text-align:center;padding:6px 10px}
+.hint{font-size:13px;color:var(--muted);margin:6px 4px 0}
+.kv{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+@media (min-width:760px){
+  #sheet .panel{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px;max-height:86vh;animation:fade .18s}
+  #sheet .grab{display:none}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 <body>
-<div id="demoBanner" class="demo" style="display:none">Vista previa con datos de ejemplo · sin conexión a Google Sheets (los cambios quedan en este navegador)</div>
-<header>
-  <div class="logo"><i>🛒</i> Mercado</div>
-  <div class="hdr-right">
-    <button class="rate" id="rateBtn" title="Cambiar tasas"></button>
-    <button class="sync local" id="sync" title="Estado de sincronización"></button>
-  </div>
-</header>
-<nav id="nav">
-  <button data-go="lista" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista</button>
-  <button data-go="comparar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Comparar</button>
-  <button data-go="base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Base de datos</button>
-  <button data-go="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Ajustes</button>
-</nav>
+<div id="demoBanner" class="demo" style="display:none">Vista previa con datos de ejemplo · sin conexión a Google Sheets</div>
+<header id="top"><div class="topin" id="topin"></div></header>
+<div class="app"><main id="main"><div class="empty">Cargando…</div></main><div id="spacer"></div></div>
 
-<main>
-  <div id="loading" class="loading">Cargando datos…</div>
-
-  <!-- ===== LISTA ===== -->
-  <section data-view="lista">
-    <div class="grid kpis" id="kpis"></div>
-
-    <div class="card" style="margin-top:12px">
-      <h3>Agregar producto a la lista</h3>
-      <div class="addbar">
-        <input id="addP" class="full" list="dlProd" placeholder="Producto (escribe para buscar)" autocomplete="off">
-        <input id="addQ" type="text" inputmode="decimal" value="1" title="Cantidad" placeholder="Cant.">
-        <select id="addS"></select>
-        <input id="addV" type="text" inputmode="decimal" placeholder="Precio $ (opcional)">
-        <button class="btn primary" id="addBtn">Agregar</button>
-      </div>
-      <div class="muted" id="addHint" style="font-size:12.5px;margin-top:6px"></div>
-    </div>
-
-    <div class="row" style="margin-top:14px;justify-content:space-between">
-      <div class="chips" id="fChips"></div>
-      <div class="row">
-        <button class="btn" id="optBtn" title="Asigna cada producto al supermercado más barato conocido">★ Optimizar por precio</button>
-        <button class="btn ghost" id="clearBtn">Vaciar lista</button>
-      </div>
-    </div>
-    <div id="groups"></div>
-
-    <div class="sec-title"><h3>Compras cerradas</h3><span class="muted" style="font-size:13px">Lo que se registra al pulsar “Cerrar compra”</span></div>
-    <div id="compras"></div>
-  </section>
-
-  <!-- ===== COMPARAR ===== -->
-  <section data-view="comparar">
-    <div class="card">
-      <div class="cmp-head">
-        <div class="field" style="margin:0">
-          <label>Producto a comparar</label>
-          <input id="cmpP" list="dlProd" placeholder="Escribe un producto…" autocomplete="off">
-        </div>
-        <div class="row">
-          <button class="btn" id="cmpAddList">+ A la lista</button>
-          <button class="btn primary" id="cmpAddPrice">Registrar precio</button>
-        </div>
-      </div>
-      <div class="chips" id="cmpChips" style="margin-top:10px"></div>
-    </div>
-
-    <div id="cmpBody"></div>
-
-    <div class="sec-title"><h3>Tu lista en cada supermercado</h3><span class="muted" style="font-size:13px">Cuánto costaría comprar toda la lista en un solo lugar</span></div>
-    <div class="grid basket" id="basket"></div>
-  </section>
-
-  <!-- ===== BASE DE DATOS ===== -->
-  <section data-view="base">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px">
-      <div class="row">
-        <input id="dbQ" placeholder="Buscar producto…" style="width:220px">
-        <select id="dbU"><option value="">Todas las unidades</option><option>Und</option><option>Kg</option></select>
-        <label class="row muted" style="font-size:13px;gap:5px"><input type="checkbox" id="dbOnly"> Solo con precios</label>
-      </div>
-      <div class="row">
-        <button class="btn" id="supBtn">Supermercados</button>
-        <button class="btn primary" id="newProdBtn">+ Nuevo producto</button>
-      </div>
-    </div>
-    <div class="muted" style="font-size:12.5px;margin-bottom:8px">Último precio registrado en cada supermercado. <b style="color:var(--brand)">Verde</b> = más barato, <span style="color:var(--bad)">rojo</span> = más caro, gris = precio de hace más de 60 días. Toca un precio para actualizarlo.</div>
-    <div class="tbl-wrap" id="dbTable"></div>
-  </section>
-
-  <!-- ===== AJUSTES ===== -->
-  <section data-view="ajustes">
-    <h2>Ajustes</h2>
-    <div id="ajBody"></div>
-  </section>
-</main>
-
-<div class="footer-actions" id="footer">
-  <div class="in">
-    <div>
-      <div class="muted" style="font-size:12px" id="fLbl">Comprado</div>
-      <div class="tot num" id="fTot"></div>
-    </div>
-    <div style="margin-left:auto" class="row">
-      <button class="btn ghost" id="delDoneBtn">Quitar comprados</button>
-      <button class="btn primary" id="closeBtn">Cerrar compra</button>
-    </div>
-  </div>
-</div>
-
-<div id="spacer"></div>
-<datalist id="dlProd"></datalist>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<nav id="tabbar"><div class="in">
+  <a href="#listas" data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Listas</a>
+  <a href="#plantillas" data-tab="plantillas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></svg>Plantillas</a>
+  <a href="#productos" data-tab="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.5"/></svg>Productos</a>
+  <a href="#ajustes" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Ajustes</a>
+</div></nav>
+<div id="footbar"><div class="in" id="footin"></div></div>
+<div id="sheet"><div class="bg" data-act="closeSheet"></div><div class="panel"><div class="grab"></div><div class="sh"><h3 id="shTitle"></h3><button class="ib" data-act="closeSheet" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="sb" id="shBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ==========================================================
-   MERCADO · capa de datos y sincronización con Google Sheets
+   MERCADO v3 · listas, plantillas y comparación de precios
+   Datos en Google Sheets (Code.gs como Web App) + respaldo local
    ========================================================== */
-const APP_VERSION = '2.0.0';
-const API_REQUIRED = 2;
+const APP_VERSION = '3.0.0';
+const API_REQUIRED = 3;
 const DEMO_SEED = null;   // solo la vista previa trae datos de ejemplo
-const TABLES = ['productos', 'supermercados', 'precios', 'lista', 'compras'];
+const TABLES = ['productos', 'supermercados', 'precios', 'listas', 'items'];
+const CATS = [['Frutas y verduras', '🥬'], ['Carnes', '🥩'], ['Lácteos y huevos', '🥛'], ['Panadería', '🍞'], ['Víveres', '🍚'], ['Desayuno', '☕'], ['Condimentos y salsas', '🧂'], ['Repostería', '🧁'], ['Snacks', '🍪'], ['Bebidas', '🥤'], ['Limpieza', '🧽'], ['Higiene personal', '🧴'], ['Hogar', '🏠'], ['Otros', '📦']];
+const CAT_ICON = Object.fromEntries(CATS);
+const PALETTE = ['#1f7a4d', '#2563eb', '#d97706', '#9333ea', '#dc2626', '#0891b2', '#db2777', '#65a30d', '#475569', '#ca8a04'];
+const CHEAP = '__CHEAP__';
 
-/* ---------- almacenamiento local (respaldo offline) ---------- */
-const LS = {
-  get(k, d) { try { const v = localStorage.getItem('mercado.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('mercado.' + k, JSON.stringify(v)); } catch (e) { } },
-  del(k) { try { localStorage.removeItem('mercado.' + k); } catch (e) { } }
-};
-const emptyDB = () => Object.fromEntries(TABLES.map(t => [t, {}]));
-const toSets = o => Object.fromEntries(TABLES.map(t => [t, new Set((o && o[t]) || [])]));
-let DB = LS.get('db', null);
-let CFG = LS.get('cfg', { tasaBs: 0, tasaUSDT: 0 });
-let QUEUE = LS.get('queue', []);
-let SYNCED = toSets(LS.get('synced', {}));
-let SET = LS.get('settings', { url: '', key: '' });
-let lastVersion = LS.get('version', '');
-let lastSyncAt = LS.get('lastSyncAt', 0);
-if (!DB) {
-  DB = emptyDB();
-  if (DEMO_SEED) {
-    TABLES.forEach(t => (DEMO_SEED[t] || []).forEach(r => DB[t][r.id] = { ...r }));
-    CFG = { ...DEMO_SEED.config };
-  }
-}
-TABLES.forEach(t => DB[t] = DB[t] || {});
-function save() {
-  LS.set('db', DB); LS.set('cfg', CFG); LS.set('queue', QUEUE); LS.set('version', lastVersion); LS.set('lastSyncAt', lastSyncAt);
-  LS.set('synced', Object.fromEntries(TABLES.map(t => [t, [...SYNCED[t]]])));
-}
-const configured = () => !!(SET.url && SET.key);
-
-/* ---------- utilidades ---------- */
+/* ---------------- utilidades ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const key = s => String(s ?? '').trim().toLowerCase();
+const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const isTrue = v => v === true || String(v).toUpperCase() === 'TRUE' || v === 1;
+const usd = n => '$' + (Math.round((+n || 0) * 100) / 100).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const bs = n => 'Bs ' + (+n || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtIn = v => v ? String(Math.round(v * 100) / 100).replace('.', ',') : '';
+const fmtQ = q => String(Math.round(q * 100) / 100).replace('.', ',');
+const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fdate = f => { if (!f) return ''; const [y, m, d] = f.split('-'); return `${+d}/${+m}/${y.slice(2)}`; };
+const daysAgo = f => Math.round((Date.now() - new Date(f + 'T12:00:00').getTime()) / 864e5);
+const supShort = s => String(s || '').split(' ').map(w => w ? w[0] + w.slice(1).toLowerCase() : '').join(' ');
 function num(x) {
   if (typeof x === 'number') return isFinite(x) ? x : 0;
   let s = String(x ?? '').trim().replace(/\s|\$/g, '');
@@ -328,57 +238,98 @@ function num(x) {
   else s = s.replace(',', '.');
   const n = parseFloat(s); return isNaN(n) ? 0 : n;
 }
-const fmtIn = v => v ? String(Math.round(v * 100) / 100).replace('.', ',') : '';
-const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const isTrue = v => v === true || String(v).toUpperCase() === 'TRUE' || v === 1;
-const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function normDate(x) {
   if (!x) return '';
   if (x instanceof Date) return new Date(x - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  if (typeof x === 'number') {
-    if (x > 20000 && x < 80000) return new Date(Math.round((x - 25569) * 864e5)).toISOString().slice(0, 10); // serial de Excel
-    return normDate(new Date(x));
-  }
+  if (typeof x === 'number') { if (x > 20000 && x < 80000) return new Date(Math.round((x - 25569) * 864e5)).toISOString().slice(0, 10); return normDate(new Date(x)); }
   const s = String(x).trim();
   let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
   m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/); if (m) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   const d = new Date(s); return isNaN(d) ? '' : normDate(d);
 }
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  chev: '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
+};
 
-/* ---------- vista derivada para la interfaz ---------- */
+/* ---------------- almacenamiento local ---------------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('mercado3.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mercado3.' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const emptyDB = () => Object.fromEntries(TABLES.map(t => [t, {}]));
+const toSets = o => Object.fromEntries(TABLES.map(t => [t, new Set((o && o[t]) || [])]));
+let DB = LS.get('db', null), CFG = LS.get('cfg', { tasaBs: 0, tasaUSDT: 0 }), QUEUE = LS.get('queue', []);
+let SYNCED = toSets(LS.get('synced', {})), SET = LS.get('settings', null) || { url: '', key: '' };
+try { if (!localStorage.getItem('mercado3.settings')) { const old = JSON.parse(localStorage.getItem('mercado.settings') || 'null'); if (old && old.url) SET = old; } } catch (e) { }
+let lastVersion = LS.get('version', ''), lastSyncAt = LS.get('lastSyncAt', 0);
+if (!DB) { DB = emptyDB(); if (DEMO_SEED) { TABLES.forEach(t => (DEMO_SEED[t] || []).forEach(r => DB[t][r.id] = { ...r })); CFG = { ...DEMO_SEED.config }; } }
+TABLES.forEach(t => DB[t] = DB[t] || {});
+function save() {
+  LS.set('db', DB); LS.set('cfg', CFG); LS.set('queue', QUEUE); LS.set('version', lastVersion); LS.set('lastSyncAt', lastSyncAt);
+  LS.set('synced', Object.fromEntries(TABLES.map(t => [t, [...SYNCED[t]]])));
+}
+const configured = () => !!(SET.url && SET.key);
+
+/* ---------------- vista derivada ---------------- */
 let S = null, L = {};
 function buildS() {
-  const sup = Object.values(DB.supermercados).filter(r => clean(r.nombre))
-    .sort((a, b) => (num(a.orden) - num(b.orden)) || String(a.nombre).localeCompare(b.nombre));
+  const sup = Object.values(DB.supermercados).filter(r => clean(r.nombre)).sort((a, b) => (num(a.orden) - num(b.orden)) || String(a.nombre).localeCompare(b.nombre));
   S = {
-    productos: Object.values(DB.productos).map(r => ({ id: r.id, n: clean(r.nombre), u: r.unidad || 'Und' })).filter(x => x.n),
+    productos: Object.values(DB.productos).map(r => ({ id: r.id, n: clean(r.nombre), u: r.unidad || 'Und', cat: clean(r.categoria) || 'Otros' })).filter(x => x.n).sort((a, b) => a.n.localeCompare(b.n)),
     supers: sup.map(r => clean(r.nombre)),
     precios: Object.values(DB.precios).map(r => ({ id: r.id, f: normDate(r.fecha), p: clean(r.producto), s: clean(r.supermercado), v: num(r.precio) })).filter(r => r.p && r.v > 0),
-    lista: Object.values(DB.lista).map(r => ({ id: r.id, p: clean(r.producto), q: num(r.cantidad) || 1, s: clean(r.supermercado), v: num(r.precio), c: isTrue(r.comprado) })).filter(r => r.p),
-    compras: Object.values(DB.compras).map(r => ({ id: r.id, f: normDate(r.fecha), s: r.supermercado, items: num(r.items), usd: num(r.totalUSD), tasa: num(r.tasa), bs: num(r.totalBs) })).sort((a, b) => a.f < b.f ? 1 : -1),
+    listas: Object.values(DB.listas).map(r => ({ id: r.id, nombre: clean(r.nombre) || 'Lista', tipo: r.tipo === 'plantilla' ? 'plantilla' : 'lista', estado: r.estado === 'cerrada' ? 'cerrada' : 'activa', fecha: normDate(r.fecha), cerradaEn: normDate(r.cerradaEn), usd: num(r.totalUSD), tasa: num(r.tasa), bs: num(r.totalBs) })),
+    items: Object.values(DB.items).map(r => ({ id: r.id, lid: String(r.listaId), p: clean(r.producto), q: num(r.cantidad) || 1, s: clean(r.supermercado), v: num(r.precio), c: isTrue(r.comprado) })).filter(r => r.p),
     config: { tasaBs: num(CFG.tasaBs), tasaUSDT: num(CFG.tasaUSDT) }
   };
+  S.prodBy = {}; S.productos.forEach(p => S.prodBy[key(p.n)] = p);
+  S.itemsBy = {}; S.items.forEach(i => (S.itemsBy[i.lid] = S.itemsBy[i.lid] || []).push(i));
+  S.listBy = {}; S.listas.forEach(l => S.listBy[l.id] = l);
+  S.cats = CATS.map(c => c[0]).concat([...new Set(S.productos.map(p => p.cat))].filter(c => !CAT_ICON[c]));
+  L = {};
+  S.precios.slice().sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0).forEach(r => { const k = key(r.p); (L[k] = L[k] || {})[r.s] = { v: r.v, f: r.f }; });
 }
+const last = (p, s) => (L[key(p)] || {})[s];
+function cheapest(p) {
+  const m = L[key(p)] || {}; let best = null;
+  for (const s of S.supers) { const x = m[s]; if (x && x.v > 0 && (!best || x.v < best.v)) best = { s, v: x.v, f: x.f }; }
+  return best;
+}
+const prodOf = p => S.prodBy[key(p)] || { n: p, u: 'Und', cat: 'Otros' };
+const catIcon = c => CAT_ICON[c] || '📦';
+const supColor = s => { const i = S.supers.indexOf(s); return i < 0 ? '#a1a1aa' : PALETTE[i % PALETTE.length]; };
+const itemsOf = lid => S.itemsBy[lid] || [];
+const listTotal = (lid, onlyDone) => itemsOf(lid).reduce((a, i) => a + (onlyDone && !i.c ? 0 : i.v * i.q), 0);
 
-/* ---------- acciones (se aplican en el dispositivo y se ponen en cola) ---------- */
-function put(t, row) { row.updatedAt = Date.now(); DB[t][row.id] = row; QUEUE.push({ action: 'upsert', table: t, row: { ...row } }); }
+/* ---------------- acciones (local + cola) ---------------- */
+function put(t, row) { row.updatedAt = Date.now(); DB[t][row.id] = row; QUEUE.push({ action: 'upsert', table: t, row: { ...row } }); return row; }
 function del(t, id) { if (!DB[t][id]) return; delete DB[t][id]; QUEUE.push({ action: 'delete', table: t, id }); }
 const findBy = (t, f, v) => Object.values(DB[t]).find(r => key(r[f]) === key(v));
 const fail = m => { throw new Error(m); };
+function bestFor(p, prefer) {           // supermercado y precio sugeridos para un producto
+  if (prefer && prefer !== CHEAP) { const x = last(p, prefer); if (x) return { s: prefer, v: x.v }; }
+  const c = cheapest(p); return c ? { s: c.s, v: c.v } : { s: prefer && prefer !== CHEAP ? prefer : '', v: 0 };
+}
 const Act = {
-  addProducto(n, u) {
+  addProducto(n, u, cat) {
     n = clean(n); if (!n) fail('Escribe el nombre del producto');
     if (findBy('productos', 'nombre', n)) fail('Ese producto ya existe');
-    put('productos', { id: uid('PR'), nombre: n, unidad: u || 'Und' });
+    return put('productos', { id: uid('PR'), nombre: n, unidad: u || 'Und', categoria: cat || 'Otros' });
   },
-  editProducto(old, n, u) {
-    n = clean(n); const r = findBy('productos', 'nombre', old); if (!r) fail('Producto no encontrado');
+  editProducto(id, n, u, cat) {
+    n = clean(n); const r = DB.productos[id]; if (!r) fail('Producto no encontrado'); if (!n) fail('Escribe el nombre');
+    const old = r.nombre;
     if (key(n) !== key(old) && findBy('productos', 'nombre', n)) fail('Ya existe un producto con ese nombre');
-    put('productos', { ...r, nombre: n, unidad: u || 'Und' });
-    if (n !== old) ['precios', 'lista'].forEach(t => Object.values(DB[t]).filter(x => key(x.producto) === key(old)).forEach(x => put(t, { ...x, producto: n })));
+    put('productos', { ...r, nombre: n, unidad: u || 'Und', categoria: cat || 'Otros' });
+    if (n !== old) ['precios', 'items'].forEach(t => Object.values(DB[t]).filter(x => key(x.producto) === key(old)).forEach(x => put(t, { ...x, producto: n })));
   },
-  deleteProducto(n) { const r = findBy('productos', 'nombre', n); if (r) del('productos', r.id); },
+  deleteProducto(id) { del('productos', id); },
   addSuper(n) {
     n = clean(n).toUpperCase(); if (!n) fail('Escribe el nombre del supermercado');
     if (findBy('supermercados', 'nombre', n)) fail('Ese supermercado ya existe');
@@ -386,75 +337,81 @@ const Act = {
     put('supermercados', { id: uid('S'), nombre: n, orden: max + 1 });
   },
   deleteSuper(n) { const r = findBy('supermercados', 'nombre', n); if (r) del('supermercados', r.id); },
-  addPrecio(p, s, v, f) {
-    if (!(num(v) > 0)) fail('Precio inválido');
-    put('precios', { id: uid('H'), fecha: f || todayISO(), producto: p, supermercado: s, precio: num(v) });
-  },
+  addPrecio(p, s, v, f) { if (!(num(v) > 0)) fail('Escribe un precio válido'); put('precios', { id: uid('H'), fecha: f || todayISO(), producto: p, supermercado: s, precio: num(v) }); },
   deletePrecio(id) { del('precios', id); },
-  listaAdd(it) { put('lista', { id: uid('L'), producto: it.p, cantidad: num(it.q) || 1, supermercado: it.s || '', precio: num(it.v), comprado: false }); },
-  listaUpdate(id, f) {
-    const r = DB.lista[id]; if (!r) return; const m = { ...r };
-    if ('p' in f) m.producto = f.p; if ('q' in f) m.cantidad = num(f.q) || 1; if ('s' in f) m.supermercado = f.s;
-    if ('v' in f) m.precio = num(f.v); if ('c' in f) m.comprado = !!f.c;
-    put('lista', m);
+  newLista(nombre, tipo, fromId, onlyIds) {
+    const id = uid(tipo === 'plantilla' ? 'T' : 'L');
+    put('listas', { id, nombre: clean(nombre) || 'Lista', tipo, estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' });
+    if (fromId) (S.itemsBy[fromId] || []).filter(i => !onlyIds || onlyIds.includes(i.id)).forEach(i => {
+      const b = bestFor(i.p, i.s);
+      put('items', { id: uid('I'), listaId: id, producto: i.p, cantidad: i.q, supermercado: b.s, precio: b.v, comprado: false });
+    });
+    return id;
   },
-  listaUpdateMany(ch) { ch.forEach(c => Act.listaUpdate(c.id, c.fields)); },
-  listaDelete(id) { del('lista', id); },
-  listaClear(only) { Object.values(DB.lista).forEach(r => { if (!only || isTrue(r.comprado)) del('lista', r.id); }); },
-  cerrarCompra() {
-    const done = Object.values(DB.lista).filter(r => isTrue(r.comprado));
-    if (!done.length) fail('No hay productos marcados como comprados');
-    const hoy = todayISO(), tasa = num(CFG.tasaBs), g = {};
-    done.forEach(r => {
-      const v = num(r.precio), q = num(r.cantidad) || 1, s = clean(r.supermercado);
-      if (v > 0 && s) put('precios', { id: uid('H'), fecha: hoy, producto: r.producto, supermercado: s, precio: v });
-      const k = s || 'SIN SUPERMERCADO'; g[k] = g[k] || { items: 0, usd: 0 }; g[k].items++; g[k].usd += v * q;
-      del('lista', r.id);
+  renameLista(id, n) { const r = DB.listas[id]; if (r && clean(n)) put('listas', { ...r, nombre: clean(n) }); },
+  deleteLista(id) { Object.values(DB.items).filter(i => String(i.listaId) === id).forEach(i => del('items', i.id)); del('listas', id); },
+  reopenLista(id) { const r = DB.listas[id]; if (r) put('listas', { ...r, estado: 'activa', cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' }); },
+  itemAdd(lid, p, q, prefer) {
+    const ex = Object.values(DB.items).find(i => String(i.listaId) === lid && key(i.producto) === key(p));
+    if (ex) { put('items', { ...ex, cantidad: (num(ex.cantidad) || 1) + (q || 1) }); return ex.id; }
+    const b = bestFor(p, prefer);
+    return put('items', { id: uid('I'), listaId: lid, producto: prodOf(p).n, cantidad: q || 1, supermercado: b.s, precio: b.v, comprado: false }).id;
+  },
+  itemUpdate(id, f) {
+    const r = DB.items[id]; if (!r) return; const m = { ...r };
+    if ('q' in f) m.cantidad = Math.max(0.01, num(f.q)); if ('s' in f) m.supermercado = f.s; if ('v' in f) m.precio = num(f.v); if ('c' in f) m.comprado = !!f.c;
+    put('items', m);
+  },
+  itemDelete(id) { del('items', id); },
+  strategy(lid, target) {                          // target: CHEAP o nombre de supermercado
+    let moved = 0, kept = 0;
+    itemsOf(lid).filter(i => !i.c).forEach(i => {
+      if (target === CHEAP) { const c = cheapest(i.p); if (c && (c.s !== i.s || c.v !== i.v)) { Act.itemUpdate(i.id, { s: c.s, v: c.v }); moved++; } }
+      else { const x = last(i.p, target); if (x) { if (i.s !== target || i.v !== x.v) { Act.itemUpdate(i.id, { s: target, v: x.v }); moved++; } } else kept++; }
     });
-    Object.entries(g).forEach(([s, x]) => {
-      const usdT = Math.round(x.usd * 100) / 100;
-      put('compras', { id: uid('C'), fecha: hoy, supermercado: s, items: x.items, totalUSD: usdT, tasa: tasa || '', totalBs: tasa ? Math.round(usdT * tasa * 100) / 100 : '' });
-    });
+    return { moved, kept };
+  },
+  finishLista(lid, carry) {
+    const l = DB.listas[lid]; if (!l) return null;
+    const its = itemsOf(lid), done = its.filter(i => i.c), rest = its.filter(i => !i.c);
+    if (!done.length) fail('Marca al menos un producto como comprado');
+    const hoy = todayISO(), tasa = num(CFG.tasaBs);
+    done.forEach(i => { if (i.v > 0 && i.s) put('precios', { id: uid('H'), fecha: hoy, producto: i.p, supermercado: i.s, precio: i.v }); });
+    const tot = Math.round(done.reduce((a, i) => a + i.v * i.q, 0) * 100) / 100;
+    put('listas', { ...l, estado: 'cerrada', cerradaEn: hoy, totalUSD: tot, tasa: tasa || '', totalBs: tasa ? Math.round(tot * tasa * 100) / 100 : '' });
+    if (carry && rest.length) return Act.newLista('Pendientes · ' + clean(l.nombre), 'lista', lid, rest.map(i => i.id));
+    return null;
   },
   setConfig(k, v) { CFG[k] = num(v); QUEUE.push({ action: 'config', config: { [k]: CFG[k] } }); }
 };
-
-async function run(fn, ...args) {
-  try { Act[fn](...args); } catch (e) { toast(e.message || String(e), true); throw e; }
-  commit();
+function act(fn, ...args) {
+  let r; try { r = Act[fn](...args); } catch (e) { toast(e.message || String(e), true); throw e; }
+  commit(); return r;
 }
 let syncTimer;
-function commit() {
-  save(); buildS(); derive(); renderAll();
-  clearTimeout(syncTimer); syncTimer = setTimeout(() => sync(), 700);
-}
+function commit() { save(); buildS(); render(true); clearTimeout(syncTimer); syncTimer = setTimeout(() => sync(), 700); }
 
-/* ---------- comunicación con la Web App ---------- */
-class SyncError extends Error { constructor(code, detail) { super(code); this.code = code; this.detail = detail; } }
+/* ---------------- sincronización con la Web App ---------------- */
+class SyncError extends Error { constructor(code) { super(code); this.code = code; } }
 const ERRORS = {
   BAD_KEY: 'Clave incorrecta: la clave de Ajustes no coincide con API_KEY en Code.gs.',
   LOGIN: 'La Web App pide iniciar sesión: en Implementar → Gestionar implementaciones, pon acceso “Cualquier persona”.',
-  NET: 'No se pudo contactar la Web App. Revisa la URL y que el acceso sea “Cualquier persona”. Tus cambios quedan guardados en este dispositivo.',
-  OFFLINE: 'Sin internet. Tus cambios quedan guardados en este dispositivo y se enviarán al reconectar.',
+  NET: 'No se pudo contactar la Web App. Revisa la URL y que el acceso sea “Cualquier persona”. Tus cambios quedan guardados en este teléfono.',
+  OFFLINE: 'Sin internet. Tus cambios quedan guardados en este teléfono y se enviarán al reconectar.',
   BAD_URL: 'La URL no parece de una Web App de Google: debe empezar con https://script.google.com/ y terminar en /exec.',
   OLD_API: 'Actualiza Code.gs: la hoja tiene una versión anterior del código. Pega el nuevo y crea una versión nueva de la implementación.',
-  UNKNOWN_ACTION: 'Actualiza Code.gs: la hoja no reconoce esta operación. Pega el código nuevo y crea una versión nueva de la implementación.',
+  UNKNOWN_ACTION: 'Actualiza Code.gs: la hoja no reconoce esta operación.',
   BAD_RESPONSE: 'La Web App respondió algo inesperado. Revisa que la URL termine en /exec y que Code.gs esté actualizado.',
   BAD_JSON: 'La hoja no entendió el envío. Actualiza Code.gs.'
 };
-const explain = code => ERRORS[code] || ('Error de la hoja: ' + code);
-
+const explain = c => ERRORS[c] || ('Error de la hoja: ' + c);
 async function call(method, params) {
   const url = clean(SET.url);
   if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) throw new SyncError('BAD_URL');
   let res;
   try {
-    if (method === 'GET') {
-      const q = new URLSearchParams({ key: SET.key, t: Date.now() }); if (params.action) q.set('action', params.action);
-      res = await fetch(url + (url.includes('?') ? '&' : '?') + q, { redirect: 'follow' });
-    } else {
-      res = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...params, key: SET.key }) });
-    }
+    if (method === 'GET') { const q = new URLSearchParams({ key: SET.key, t: Date.now() }); if (params.action) q.set('action', params.action); res = await fetch(url + (url.includes('?') ? '&' : '?') + q, { redirect: 'follow' }); }
+    else res = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...params, key: SET.key }) });
   } catch (e) { throw new SyncError(navigator.onLine === false ? 'OFFLINE' : 'NET'); }
   const txt = await res.text(); let j;
   try { j = JSON.parse(txt); } catch (e) { throw new SyncError(/accounts\.google|ServiceLogin|signin/i.test(txt) ? 'LOGIN' : 'BAD_RESPONSE'); }
@@ -462,8 +419,6 @@ async function call(method, params) {
   if ((j.api || 0) < API_REQUIRED) throw new SyncError('OLD_API');
   return j;
 }
-
-/* ---------- cola: deja solo el último cambio de cada fila ---------- */
 function compactQueue() {
   const seen = new Set(), out = []; let cfg = null;
   for (let i = QUEUE.length - 1; i >= 0; i--) {
@@ -475,10 +430,8 @@ function compactQueue() {
   if (cfg) out.push({ action: 'config', config: cfg });
   QUEUE = out;
 }
-
 async function flush() {
-  compactQueue();
-  if (!QUEUE.length) return false;
+  compactQueue(); if (!QUEUE.length) return false;
   const ops = QUEUE.slice(0, 400);
   const r = await call('POST', { action: 'bulk', ops });
   const rejected = [];
@@ -487,19 +440,12 @@ async function flush() {
     if (op.action === 'config') { if (!res.ok) rejected.push(res.error); return; }
     const id = op.action === 'upsert' ? op.row.id : op.id;
     if (res.ok) { if (op.action === 'upsert') SYNCED[op.table].add(id); else SYNCED[op.table].delete(id); }
-    else {
-      rejected.push(res.error);
-      // se descarta la operación; al marcarla como sincronizada, la hoja vuelve a mandar en la próxima fusión
-      if (op.action === 'upsert') SYNCED[op.table].add(id);
-    }
+    else { rejected.push(res.error); if (op.action === 'upsert') SYNCED[op.table].add(id); }  // se descarta; la hoja manda
   });
-  QUEUE = QUEUE.slice(ops.length);
-  save();
+  QUEUE = QUEUE.slice(ops.length); save();
   if (rejected.length) toast(`La hoja rechazó ${rejected.length} cambio(s): ${rejected[0]}`, true);
   return true;
 }
-
-/* ---------- fusión: la hoja manda, sin perder lo local ---------- */
 function merge(r) {
   const pend = {};
   QUEUE.forEach(op => { if (op.table) (pend[op.table] = pend[op.table] || new Set()).add(op.action === 'upsert' ? op.row.id : op.id); });
@@ -507,27 +453,22 @@ function merge(r) {
   TABLES.forEach(t => {
     const server = (r.tables && r.tables[t]) || [], P = pend[t] || new Set(), next = {}, seen = new Set();
     server.forEach(row => {
-      const id = String(row.id ?? '').trim();
-      if (!id || id.toLowerCase() === 'id') return;          // encabezado pegado por error
+      const id = String(row.id ?? '').trim(); if (!id || id.toLowerCase() === 'id') return;
       seen.add(id); SYNCED[t].add(id);
-      if (P.has(id)) { if (DB[t][id]) next[id] = DB[t][id]; }  // cambio local pendiente: se conserva
-      else next[id] = { ...row, id };                          // lo que está en la hoja manda
+      if (P.has(id)) { if (DB[t][id]) next[id] = DB[t][id]; } else next[id] = { ...row, id };
     });
     Object.keys(DB[t]).forEach(id => {
       if (seen.has(id)) return;
-      if (P.has(id)) next[id] = DB[t][id];                     // aún no se ha subido
-      else if (SYNCED[t].has(id)) SYNCED[t].delete(id);       // se subió antes y ya no está: alguien lo borró
-      else { next[id] = DB[t][id]; QUEUE.push({ action: 'upsert', table: t, row: { ...DB[t][id] } }); uploads++; } // nunca se subió: se sube
+      if (P.has(id)) next[id] = DB[t][id];
+      else if (SYNCED[t].has(id)) SYNCED[t].delete(id);
+      else { next[id] = DB[t][id]; QUEUE.push({ action: 'upsert', table: t, row: { ...DB[t][id] } }); uploads++; }
     });
     DB[t] = next;
   });
   if (!QUEUE.some(o => o.action === 'config')) CFG = Object.assign({ tasaBs: 0, tasaUSDT: 0 }, r.config || {});
   return uploads;
 }
-
-/* ---------- ciclo de sincronización ---------- */
-let syncing = false, syncAgain = false;
-let STATUS = { state: 'local', code: '' };
+let syncing = false, syncAgain = false, STATUS = { state: 'local', code: '' };
 async function sync(force) {
   if (!configured()) { setStatus('local'); return; }
   if (syncing) { syncAgain = true; return; }
@@ -538,18 +479,11 @@ async function sync(force) {
     if (!sent && !force) v = (await call('GET', { action: 'version' })).version;
     if (sent || force || v !== lastVersion) {
       const r = await call('GET', {});
-      const ups = merge(r);
-      lastVersion = r.version;
-      if (ups) syncAgain = true;
-      save(); buildS(); derive(); renderAll();
+      if (merge(r)) syncAgain = true;
+      lastVersion = r.version; save(); buildS(); render(false);
     }
-    lastSyncAt = Date.now(); save();
-    setStatus('ok');
-  } catch (e) {
-    const code = e.code || 'NET';
-    setStatus(code === 'OFFLINE' ? 'offline' : 'err', code);
-    if (!(e instanceof SyncError)) console.error(e);
-  }
+    lastSyncAt = Date.now(); save(); setStatus('ok');
+  } catch (e) { const c = e.code || 'NET'; setStatus(c === 'OFFLINE' ? 'offline' : 'err', c); if (!(e instanceof SyncError)) console.error(e); }
   syncing = false;
   if (syncAgain) { syncAgain = false; setTimeout(() => sync(), 300); }
 }
@@ -557,575 +491,592 @@ setInterval(() => { if (!document.hidden) sync(); }, 8000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 window.addEventListener('online', () => sync());
 window.addEventListener('offline', () => setStatus('offline', 'OFFLINE'));
-
 function setStatus(state, code) {
   STATUS = { state, code: code || '' };
-  const el = $('#sync'); if (!el) return;
-  const n = QUEUE.length;
-  const label = { local: 'Sin conectar', ok: 'Sincronizado', busy: 'Sincronizando…', offline: 'Sin internet', err: 'Error' }[state];
-  el.className = 'sync ' + state;
-  el.innerHTML = `<span class="sd"></span><span class="st">${label}${n && state !== 'busy' ? ' · ' + n : ''}</span>`;
-  el.title = state === 'err' ? explain(code) : label;
-  if (view === 'ajustes') renderAjustes();
+  const el = $('#sync'); if (el) paintSync(el);
+  if (route().v === 'ajustes' && !editing()) render(false);
+}
+function paintSync(el) {
+  const st = STATUS, n = QUEUE.length;
+  const label = { local: 'Sin conectar', ok: 'Al día', busy: 'Guardando…', offline: 'Sin internet', err: 'Error' }[st.state];
+  el.className = 'sync ' + st.state + (el.classList.contains('mini') ? ' mini' : '');
+  el.innerHTML = `<span class="sd"></span><span class="st">${label}${n && st.state !== 'busy' ? ' · ' + n : ''}</span>`;
 }
 
-/* ---------- utilidades de la interfaz que dependen de los datos ---------- */
-const CHEAP = '__CHEAP__';
-const PALETTE = ['#1f7a4d', '#2563eb', '#d97706', '#9333ea', '#dc2626', '#0891b2', '#db2777', '#65a30d', '#475569', '#ca8a04'];
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const usd = n => '$' + (Math.round((+n || 0) * 100) / 100).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const bs = n => 'Bs ' + (+n || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const key = s => String(s ?? '').trim().toLowerCase();
-const supColor = s => { const i = S.supers.indexOf(s); return i < 0 ? '#94a3b8' : PALETTE[i % PALETTE.length]; };
-const supShort = s => String(s).split(' ').map(w => w[0] + w.slice(1).toLowerCase()).join(' ');
-const daysAgo = f => Math.round((Date.now() - new Date(f + 'T12:00:00').getTime()) / 864e5);
-const fdate = f => { if (!f) return ''; const [y, m, d] = f.split('-'); return `${+d}/${+m}/${y.slice(2)}`; };
-const unitOf = p => (S.productos.find(x => key(x.n) === key(p)) || {}).u || 'Und';
-let view = 'lista', filterSup = '', cmpProd = '';
-
-function derive() {
-  L = {};
-  S.precios.slice().sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0)
-    .forEach(r => { const k = key(r.p); (L[k] = L[k] || {})[r.s] = { v: r.v, f: r.f }; });
+/* ---------------- navegación ---------------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)); let m;
+  if ((m = h.match(/^lista-(.+)$/))) return { v: 'lista', id: m[1] };
+  if ((m = h.match(/^producto-(.+)$/))) return { v: 'producto', id: m[1] };
+  if (['listas', 'plantillas', 'productos', 'ajustes'].includes(h)) return { v: h };
+  return { v: 'listas' };
 }
-const last = (p, s) => (L[key(p)] || {})[s];
-function cheapest(p) {
-  const m = L[key(p)] || {}; let best = null;
-  for (const s of S.supers) { const x = m[s]; if (x && x.v > 0 && (!best || x.v < best.v)) best = { s, v: x.v, f: x.f }; }
-  return best;
-}
+const go = h => { location.hash = h; };
+let navStack = 0;
+window.addEventListener('hashchange', () => { navStack++; closeSheet(); render(true); window.scrollTo(0, 0); });
 
-/* ---------------- Render general ---------------- */
-function renderAll() {
-  $('#loading').style.display = 'none';
+/* ---------------- render ---------------- */
+let pendingRender = false;
+const editing = () => { const a = document.activeElement; return a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.id !== 'q'; };
+document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !editing()) { pendingRender = false; render(true); } }, 60));
+const UI = { mode: {}, prodCat: '', prodQ: '', listaQ: '' };
+
+function render(force) {
   if (!S) return;
-  document.querySelectorAll('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
-  $('#dlProd').innerHTML = S.productos.map(p => `<option value="${esc(p.n)}">`).join('');
-  const t = S.config.tasaBs;
-  $('#rateBtn').innerHTML = t ? `<span class="hide-sm">Tasa </span><b>${t.toLocaleString('es-VE')}</b> Bs/$` : 'Fijar tasa Bs';
-  renderAddSelect();
-  if (view === 'lista') renderLista();
-  if (view === 'comparar') renderComparar();
-  if (view === 'base') renderBase();
-  if (view === 'ajustes') renderAjustes();
-  $('#footer').classList.toggle('on', view === 'lista' && S.lista.some(r => r.c));
-  if (view === 'lista') renderFooter();
+  if (!force && editing()) { pendingRender = true; return; }
+  const a = document.activeElement, keepQ = a && a.id === 'q' ? { v: a.value, s: a.selectionStart } : null;
+  const r = route();
+  const tabView = ['listas', 'plantillas', 'productos', 'ajustes'].includes(r.v);
+  $('#tabbar').style.display = tabView ? '' : 'none';
+  document.querySelectorAll('#tabbar a').forEach(x => x.classList.toggle('on', x.dataset.tab === r.v));
+  $('#footbar').classList.remove('on'); $('#footin').innerHTML = '';
+  document.querySelectorAll('.fab').forEach(f => f.remove());
+  const V = { listas: vListas, plantillas: vPlantillas, productos: vProductos, ajustes: vAjustes, lista: vLista, producto: vProducto }[r.v];
+  V(r);
+  const sy = $('#sync'); if (sy) paintSync(sy);
+  if (keepQ && $('#q')) { const q = $('#q'); q.focus(); q.value = keepQ.v; try { q.setSelectionRange(keepQ.s, keepQ.s); } catch (e) { } drawSugg(); }
+  if (SHEET.live && SHEET.fn) SHEET.fn(...SHEET.args);
   fitSpacer();
 }
+function setTop(html) { $('#topin').innerHTML = html; }
+const syncBtn = '<button class="sync local" id="sync" data-act="syncInfo"></button>';
+const syncMini = '<button class="sync local mini" id="sync" data-act="syncInfo" aria-label="Sincronización"></button>';
+function foot(html) { $('#footin').innerHTML = html; $('#footbar').classList.add('on'); }
+function fab(act, label) { const b = document.createElement('button'); b.className = 'fab'; b.dataset.act = act; b.setAttribute('aria-label', label); b.textContent = '+'; document.body.appendChild(b); }
+function fitSpacer() {
+  const tb = $('#tabbar'), fb = $('#footbar');
+  const tbH = tb.style.display === 'none' ? 0 : tb.getBoundingClientRect().height;
+  const fbH = fb.classList.contains('on') ? fb.getBoundingClientRect().height : 0;
+  $('#spacer').style.height = Math.ceil(tbH + fbH + 24) + 'px';
+  document.querySelectorAll('.fab').forEach(f => f.style.bottom = (tbH + fbH + 16) + 'px');
+  $('#toast').style.bottom = (tbH + fbH + 16) + 'px';
+}
+window.addEventListener('resize', fitSpacer);
+if (window.ResizeObserver) { const ro = new ResizeObserver(fitSpacer); ro.observe($('#tabbar')); ro.observe($('#footbar')); }
 
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.go));
-function go(v) {
-  view = v;
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
-  renderAll(); window.scrollTo(0, 0);
+/* ---------------- LISTAS ---------------- */
+function listStats(lid) {
+  const its = itemsOf(lid), n = its.length, done = its.filter(i => i.c).length;
+  let tot = 0, cheap = 0; its.forEach(i => { tot += i.v * i.q; const c = cheapest(i.p); cheap += (c ? c.v : i.v) * i.q; });
+  const sups = [...new Set(its.map(i => i.s).filter(Boolean))];
+  return { n, done, tot, cheap, sups };
+}
+function listCard(l) {
+  const st = listStats(l.id), t = S.config.tasaBs;
+  return `<div class="card lcard" data-go="lista-${l.id}">
+    <div class="h"><div class="n">${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
+    <div class="m"><span>${st.n} productos</span>${t ? `<span>· ${bs(st.tot * t)}</span>` : ''}${st.sups.length ? `<span>· ${st.sups.slice(0, 3).map(s => `<span class="dot" style="background:${supColor(s)}"></span>`).join(' ')} ${st.sups.length} super${st.sups.length > 1 ? 's' : ''}</span>` : ''}</div>
+    ${st.n ? `<div class="bar"><i style="width:${st.done / st.n * 100}%"></i></div><div class="m" style="margin:6px 0 0"><span>${st.done ? st.done + ' de ' + st.n + ' en el carrito' : 'Sin empezar'}</span>${st.tot - st.cheap > 0.5 ? `<span style="margin-left:auto;color:var(--brand);font-weight:600">Puedes ahorrar ${usd(st.tot - st.cheap)}</span>` : ''}</div>` : ''}
+  </div>`;
+}
+function vListas() {
+  setTop(`<h1>Mis listas</h1>${syncBtn}`);
+  const act = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'activa').sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  const hist = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'cerrada').sort((a, b) => a.cerradaEn < b.cerradaEn ? 1 : -1);
+  const monthKey = todayISO().slice(0, 7), month = hist.filter(l => l.cerradaEn.slice(0, 7) === monthKey).reduce((a, l) => a + l.usd, 0);
+  $('#main').innerHTML = `
+    <button class="newbtn" data-act="newList"><i>+</i> Nueva lista</button>
+    <div class="sec"><h2>Activas</h2></div>
+    ${act.length ? act.map(listCard).join('') : `<div class="card empty"><div class="e">🛒</div>No tienes listas abiertas.<br>Crea una vacía o desde una plantilla.</div>`}
+    <div class="sec"><h2>Historial</h2>${month ? `<span class="r muted">Este mes: <b style="color:var(--ink)">${usd(month)}</b></span>` : ''}</div>
+    ${hist.length ? `<div class="rows">${hist.slice(0, 40).map(l => `<div class="row tap" data-go="lista-${l.id}"><div class="main"><div class="t">${esc(l.nombre)}</div><div class="s">${fdate(l.cerradaEn)} · ${itemsOf(l.id).filter(i => i.c).length} productos</div></div><div class="end"><div class="num" style="font-weight:700">${usd(l.usd)}</div>${l.bs ? `<div class="s num">${bs(l.bs)}</div>` : ''}</div>${ICON.chev}</div>`).join('')}</div>` : `<div class="hint">Cuando termines una compra aparecerá aquí con su total.</div>`}`;
 }
 
-/* ---------------- LISTA ---------------- */
-function renderAddSelect() {
-  const cur = $('#addS').value || CHEAP;
-  $('#addS').innerHTML = `<option value="${CHEAP}">★ El más barato</option>` + S.supers.map(s => `<option value="${esc(s)}">${esc(supShort(s))}</option>`).join('');
-  $('#addS').value = [...$('#addS').options].some(o => o.value === cur) ? cur : CHEAP;
-}
-function addSuggest() {
-  const p = $('#addP').value.trim(); let s = $('#addS').value, hint = '';
-  if (!p) { $('#addHint').textContent = ''; return; }
-  const exists = S.productos.some(x => key(x.n) === key(p));
-  const ch = cheapest(p);
-  if (s === CHEAP) { if (ch) { $('#addV').value = fmtIn(ch.v); hint = `Más barato: ${supShort(ch.s)} a ${usd(ch.v)} (${fdate(ch.f)})`; } else { $('#addV').value = ''; hint = 'Sin precios registrados todavía'; } }
-  else { const x = last(p, s); $('#addV').value = x ? fmtIn(x.v) : ''; hint = x ? `Último precio en ${supShort(s)}: ${usd(x.v)} (${fdate(x.f)})` + (ch && ch.s !== s ? ` · más barato en ${supShort(ch.s)} a ${usd(ch.v)}` : '') : `Sin precio en ${supShort(s)}` + (ch ? ` · más barato en ${supShort(ch.s)} a ${usd(ch.v)}` : ''); }
-  if (!exists) hint = '“' + p + '” no está en la base de datos: se creará al agregarlo.';
-  $('#addHint').textContent = hint;
-}
-$('#addP').addEventListener('input', addSuggest);
-$('#addS').addEventListener('change', addSuggest);
-$('#addP').addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
-$('#addV').addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
-$('#addBtn').onclick = addItem;
-async function addItem() {
-  let p = $('#addP').value.trim(); if (!p) { $('#addP').focus(); return; }
-  const found = S.productos.find(x => key(x.n) === key(p));
-  if (found) p = found.n; else await run('addProducto', p, 'Und');
-  let s = $('#addS').value; if (s === CHEAP) { const ch = cheapest(p); s = ch ? ch.s : ''; }
-  const v = num($('#addV').value) || ((last(p, s) || {}).v || 0);
-  await run('listaAdd', { p, q: num($('#addQ').value) || 1, s, v });
-  $('#addP').value = ''; $('#addQ').value = '1'; $('#addV').value = ''; $('#addHint').textContent = ''; $('#addP').focus();
-  toast('Agregado: ' + p);
+/* ---------------- PLANTILLAS ---------------- */
+function vPlantillas() {
+  setTop(`<h1>Plantillas</h1>${syncBtn}`);
+  const ts = S.listas.filter(l => l.tipo === 'plantilla').sort((a, b) => a.nombre.localeCompare(b.nombre));
+  $('#main').innerHTML = `
+    <div class="hint" style="margin:0 4px 12px">Listas modelo para no empezar de cero. Úsalas para crear una lista nueva con los precios más recientes.</div>
+    ${ts.map(l => { const st = listStats(l.id); return `<div class="card lcard" data-go="lista-${l.id}">
+      <div class="h"><div class="n">📋 ${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
+      <div class="m"><span>${st.n} productos</span><span>· ${[...new Set(itemsOf(l.id).map(i => prodOf(i.p).cat))].slice(0, 5).map(catIcon).join(' ')}</span></div>
+      <button class="btn primary block" data-act="useTpl" data-id="${l.id}">Usar plantilla</button></div>`; }).join('') || `<div class="card empty"><div class="e">📋</div>Aún no tienes plantillas.</div>`}
+    <button class="newbtn" data-act="newTpl" style="margin-top:4px"><i>+</i> Nueva plantilla</button>`;
 }
 
-function listTotals() {
-  let total = 0, done = 0, save = 0, missing = 0;
-  S.lista.forEach(r => {
-    total += r.v * r.q; if (r.c) done += r.v * r.q;
-    const ch = cheapest(r.p); if (ch && r.v > ch.v && !r.c) save += (r.v - ch.v) * r.q;
-    if (!r.v) missing++;
+/* ---------------- DETALLE DE LISTA ---------------- */
+function vLista(r) {
+  const l = S.listBy[r.id];
+  if (!l) { setTop(`<button class="back" data-act="back">${ICON.back}</button><h1 class="small">Lista</h1>`); $('#main').innerHTML = `<div class="card empty">Esta lista ya no existe.</div>`; return; }
+  const its = itemsOf(l.id), tpl = l.tipo === 'plantilla', closed = l.estado === 'cerrada';
+  setTop(`<button class="back" data-act="back" aria-label="Volver">${ICON.back}</button><h1 class="small" data-act="listMenu" data-id="${l.id}">${tpl ? '📋 ' : ''}${esc(l.nombre)}</h1>${syncMini}<button class="ib" data-act="listMenu" data-id="${l.id}" aria-label="Opciones">${ICON.more}</button>`);
+  if (closed) return vListaCerrada(l, its);
+  const mode = tpl ? 'plan' : (UI.mode[l.id] || (its.some(i => i.c) ? 'shop' : 'plan'));
+  const t = S.config.tasaBs;
+  let html = tpl ? '' : `<div class="seg"><button class="${mode === 'plan' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="plan">✏️ Planificar</button><button class="${mode === 'shop' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="shop">🛍️ Comprar</button></div>`;
+  if (mode === 'plan') {
+    html += `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Agregar producto…" autocomplete="off" enterkeyhint="done" data-lid="${l.id}"><div id="sugg"></div></div>
+      <div class="chips" style="margin-top:10px">${S.cats.filter(c => S.productos.some(p => p.cat === c)).map(c => `<button class="chip" data-act="addCat" data-lid="${l.id}" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)}</button>`).join('')}</div>`;
+    if (!its.length) html += `<div class="card empty" style="margin-top:14px"><div class="e">📝</div>Lista vacía. Busca productos arriba o toca una categoría.</div>`;
+    else {
+      html += stratCard(l.id);
+      const byCat = {}; its.forEach(i => (byCat[prodOf(i.p).cat] = byCat[prodOf(i.p).cat] || []).push(i));
+      S.cats.filter(c => byCat[c]).forEach(c => {
+        const g = byCat[c].sort((a, b) => a.p.localeCompare(b.p)), sub = g.reduce((a, i) => a + i.v * i.q, 0);
+        html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${g.length}</span><span class="r num">${usd(sub)}</span></div><div class="rows">${g.map(i => planRow(i)).join('')}</div>`;
+      });
+    }
+    $('#main').innerHTML = html;
+    const tot = listTotal(l.id);
+    if (tpl) foot(`<div style="flex:1"><div class="tl">${its.length} productos · estimado</div><div class="tv num">${usd(tot)}</div></div><button class="btn primary big" data-act="useTpl" data-id="${l.id}" ${its.length ? '' : 'disabled'}>Usar plantilla</button>`);
+    else foot(`<div style="flex:1"><div class="tl">${its.length} productos</div><div class="tv num">${usd(tot)}</div>${t ? `<div class="tb num">${bs(tot * t)}</div>` : ''}</div><button class="btn primary big" data-act="mode" data-id="${l.id}" data-m="shop" ${its.length ? '' : 'disabled'}>Ir a comprar →</button>`);
+    bindSearch();
+  } else {
+    const n = its.length, done = its.filter(i => i.c), dTot = done.reduce((a, i) => a + i.v * i.q, 0), tot = listTotal(l.id);
+    html += `<div class="card pad" style="margin-bottom:4px"><div style="display:flex;justify-content:space-between;font-size:14px"><span><b>${done.length}</b> de ${n} en el carrito</span><span class="muted num">${usd(dTot)} de ${usd(tot)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${n ? done.length / n * 100 : 0}%"></i></div></div>`;
+    const bySup = {}; its.forEach(i => (bySup[i.s || ''] = bySup[i.s || ''] || []).push(i));
+    const order = Object.keys(bySup).sort((a, b) => (a === '') - (b === '') || bySup[b].length - bySup[a].length);
+    order.forEach(s => {
+      const g = bySup[s].sort((a, b) => (a.c - b.c) || (S.cats.indexOf(prodOf(a.p).cat) - S.cats.indexOf(prodOf(b.p).cat)) || a.p.localeCompare(b.p));
+      const sub = g.reduce((a, i) => a + i.v * i.q, 0);
+      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${g.filter(i => i.c).length}/${g.length}</span><span class="r num">${usd(sub)}</span></div><div class="rows">${g.map(shopRow).join('')}</div>`;
+    });
+    html += `<div class="hint" style="margin-top:12px">Toca el precio para corregirlo con lo que marca la caja. Al terminar, los precios quedan guardados en el historial.</div>`;
+    $('#main').innerHTML = html;
+    foot(`<div style="flex:1"><div class="tl">En el carrito</div><div class="tv num">${usd(dTot)}</div>${t ? `<div class="tb num">${bs(dTot * t)}</div>` : ''}</div><button class="btn primary big" data-act="finish" data-id="${l.id}" ${done.length ? '' : 'disabled'}>Terminar compra</button>`);
+  }
+}
+function planRow(i) {
+  const p = prodOf(i.p), c = cheapest(i.p);
+  let sub = i.s ? `<span class="dot" style="background:${supColor(i.s)}"></span>${esc(supShort(i.s))} · ${i.v ? usd(i.v) + (p.u === 'Kg' ? '/kg' : '') : 'sin precio'}` : `<span class="badge gray">Sin supermercado</span>`;
+  if (c && i.s && c.s !== i.s && i.v > c.v + 0.004) sub += ` <span class="badge warn">${usd(c.v)} en ${esc(supShort(c.s))}</span>`;
+  else if (c && c.s === i.s) sub += ` <span class="badge good">más barato</span>`;
+  return `<div class="row it"><div class="main" data-act="item" data-id="${i.id}" style="cursor:pointer"><div class="nm">${esc(i.p)}</div><div class="sub">${sub}</div></div>
+    <div class="step"><button data-act="qty" data-id="${i.id}" data-d="-1" aria-label="Menos">−</button><span class="num">${fmtQ(i.q)}</span><button data-act="qty" data-id="${i.id}" data-d="1" aria-label="Más">+</button></div></div>`;
+}
+function shopRow(i) {
+  const p = prodOf(i.p);
+  return `<div class="row it ${i.c ? 'done' : ''}"><button class="ck ${i.c ? 'on' : ''}" data-act="toggle" data-id="${i.id}" aria-label="Comprado">${i.c ? ICON.check : ''}</button>
+    <div class="main" data-act="item" data-id="${i.id}" style="cursor:pointer"><div class="nm">${esc(i.p)}</div><div class="sub">${fmtQ(i.q)} ${esc(p.u.toLowerCase())}${i.v ? ' · ' + usd(i.v * i.q) : ''}</div></div>
+    <input class="pin num" type="text" inputmode="decimal" placeholder="$ 0,00" value="${fmtIn(i.v)}" data-chg="price" data-id="${i.id}" aria-label="Precio"></div>`;
+}
+function strategies(lid) {
+  const its = itemsOf(lid).filter(i => !i.c), n = its.length;
+  let cTot = 0, cN = 0; its.forEach(i => { const c = cheapest(i.p); if (c) { cTot += c.v * i.q; cN++; } });
+  const per = S.supers.map(s => { let tot = 0, k = 0; its.forEach(i => { const x = last(i.p, s); if (x) { tot += x.v * i.q; k++; } }); return { s, tot, k }; }).filter(x => x.k).sort((a, b) => b.k - a.k || a.tot - b.tot);
+  const cur = its.every(i => { const c = cheapest(i.p); return !c || (c.s === i.s && c.v === i.v); }) ? CHEAP : (new Set(its.map(i => i.s)).size === 1 ? its[0]?.s : null);
+  return { n, cTot, cN, per, cur };
+}
+function stratCard(lid) {
+  const st = strategies(lid); if (!st.n) return '';
+  const open = UI.stratOpen === lid;
+  const cur = st.cur === CHEAP ? 'Lo más barato (combinando)' : st.cur ? 'Todo en ' + supShort(st.cur) : 'Personalizado';
+  let h = `<div class="sec"><h2>¿Dónde comprar?</h2><span class="r"><a href="#" data-act="stratToggle" data-id="${lid}" style="color:var(--brand);font-weight:600;text-decoration:none">${open ? 'Ocultar' : 'Ver opciones'}</a></span></div>`;
+  if (!open) return h + `<div class="card so on" data-act="stratToggle" data-id="${lid}" style="border-radius:var(--r)"><div class="t">${esc(cur)}</div><div class="v num">${usd(listTotal(lid) - listTotal(lid, true))}</div>${ICON.chev}</div>`;
+  h += `<div class="rows strat"><div class="so ${st.cur === CHEAP ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${CHEAP}"><div class="main"><div class="t">★ Lo más barato</div><div class="s">Cada producto donde cuesta menos · ${st.cN} de ${st.n} con precio</div></div><div class="v num">${usd(st.cTot)}</div></div>`;
+  st.per.forEach(x => { h += `<div class="so ${st.cur === x.s ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${esc(x.s)}"><span class="dot" style="background:${supColor(x.s)}"></span><div class="main"><div class="t">Todo en ${esc(supShort(x.s))}</div><div class="s">${x.k === st.n ? 'Tiene todos los productos' : `Tiene ${x.k} de ${st.n} · los demás se quedan donde están`}</div></div><div class="v num">${usd(x.tot)}</div></div>`; });
+  return h + `</div>`;
+}
+function vListaCerrada(l, its) {
+  const done = its.filter(i => i.c), rest = its.filter(i => !i.c);
+  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + i.v * i.q; });
+  $('#main').innerHTML = `
+    <div class="card pad"><div class="muted" style="font-size:13px">Compra terminada el ${fdate(l.cerradaEn)}</div><div style="font-size:30px;font-weight:800" class="num">${usd(l.usd)}</div>${l.bs ? `<div class="muted num">${bs(l.bs)} · tasa ${l.tasa}</div>` : ''}
+      <div style="margin-top:10px">${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}</div></div>
+    <div class="sec"><h2>Comprado (${done.length})</h2></div>
+    <div class="rows">${done.map(i => `<div class="row"><div class="main"><div class="t">${esc(i.p)}</div><div class="s">${fmtQ(i.q)} × ${usd(i.v)} · ${esc(supShort(i.s))}</div></div><div class="end num" style="font-weight:600">${usd(i.v * i.q)}</div></div>`).join('')}</div>
+    ${rest.length ? `<div class="sec"><h2>No comprado (${rest.length})</h2></div><div class="rows">${rest.map(i => `<div class="row"><div class="main"><div class="t muted">${esc(i.p)}</div></div></div>`).join('')}</div>` : ''}`;
+  foot(`<button class="btn big" data-act="reopen" data-id="${l.id}">Reabrir</button><button class="btn primary big" style="flex:1" data-act="repeat" data-id="${l.id}">Repetir esta compra</button>`);
+}
+
+/* buscador para agregar productos */
+let suggSel = 0;
+function bindSearch() {
+  const q = $('#q'); if (!q) return;
+  q.oninput = () => { suggSel = 0; drawSugg(); };
+  q.onfocus = () => drawSugg();
+  q.onkeydown = e => {
+    const list = [...document.querySelectorAll('#sugg .sg')];
+    if (e.key === 'ArrowDown') { suggSel = Math.min(suggSel + 1, list.length - 1); drawSugg(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { suggSel = Math.max(suggSel - 1, 0); drawSugg(); e.preventDefault(); }
+    if (e.key === 'Enter') { const el = list[suggSel]; if (el) el.click(); }
+    if (e.key === 'Escape') { q.value = ''; drawSugg(); q.blur(); }
+  };
+}
+function drawSugg() {
+  const q = $('#q'), box = $('#sugg'); if (!q || !box) return;
+  const t = fold(q.value), lid = q.dataset.lid;
+  if (!t) { box.classList.remove('on'); box.innerHTML = ''; return; }
+  const inList = {}; itemsOf(lid).forEach(i => inList[key(i.p)] = i.q);
+  const res = S.productos.map(p => { const f = fold(p.n), i = f.indexOf(t); return { p, sc: i < 0 ? -1 : (i === 0 ? 0 : f[i - 1] === ' ' ? 1 : 2) }; }).filter(x => x.sc >= 0).sort((a, b) => a.sc - b.sc || a.p.n.localeCompare(b.p.n)).slice(0, 8).map(x => x.p);
+  const exact = res.some(p => fold(p.n) === t);
+  box.innerHTML = res.map((p, k) => { const c = cheapest(p.n), q2 = inList[key(p.n)];
+    return `<div class="sg ${k === suggSel ? 'hl' : ''}" data-act="addProd" data-lid="${lid}" data-p="${esc(p.n)}"><span style="font-size:20px">${catIcon(p.cat)}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(p.n)}</div><div class="muted" style="font-size:12.5px">${c ? `${usd(c.v)} en ${esc(supShort(c.s))}` : 'Sin precios'}${q2 ? ` · <b style="color:var(--brand)">ya en la lista (${fmtQ(q2)})</b>` : ''}</div></div><span class="plus">+</span></div>`; }).join('')
+    + (exact ? '' : `<div class="sg ${res.length === suggSel ? 'hl' : ''}" data-act="createProd" data-lid="${lid}" data-p="${esc(clean(q.value))}"><span class="plus" style="background:var(--brand);color:#fff">+</span><div><b>Crear “${esc(clean(q.value))}”</b><div class="muted" style="font-size:12.5px">Nuevo producto en el catálogo</div></div></div>`);
+  box.classList.add('on');
+}
+document.addEventListener('click', e => { if (!e.target.closest('.search')) { const b = $('#sugg'); if (b) b.classList.remove('on'); } });
+
+/* ---------------- PRODUCTOS ---------------- */
+function vProductos() {
+  setTop(`<h1>Productos</h1>${syncBtn}`);
+  const q = fold(UI.prodQ), cat = UI.prodCat;
+  const list = S.productos.filter(p => (!q || fold(p.n).includes(q)) && (!cat || p.cat === cat));
+  const counts = {}; S.productos.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+  let html = `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" placeholder="Buscar en ${S.productos.length} productos…" value="${esc(UI.prodQ)}" autocomplete="off"></div>
+    <div class="chips" style="margin-top:10px"><button class="chip ${!cat ? 'on' : ''}" data-act="pcat" data-cat="">Todas</button>${S.cats.filter(c => counts[c]).map(c => `<button class="chip ${cat === c ? 'on' : ''}" data-act="pcat" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)} <span style="opacity:.6">${counts[c]}</span></button>`).join('')}</div>`;
+  const byCat = {}; list.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
+  S.cats.filter(c => byCat[c]).forEach(c => {
+    html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${byCat[c].length}</span></div><div class="rows">${byCat[c].map(p => { const ch = cheapest(p.n), m = L[key(p.n)] || {}, n = Object.keys(m).length;
+      return `<div class="row tap" data-go="producto-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; }).join('')}</div>`;
   });
-  return { total, done, save, missing };
+  if (!list.length) html += `<div class="card empty" style="margin-top:12px">Sin resultados${q ? ` para “${esc(UI.prodQ)}”` : ''}.<br><button class="btn primary" style="margin-top:10px" data-act="newProd" data-name="${esc(UI.prodQ)}">Crear producto</button></div>`;
+  $('#main').innerHTML = html;
+  const pq = $('#pq'); pq.oninput = () => { UI.prodQ = pq.value; const pos = pq.selectionStart; render(true); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); };
+  fab('newProd', 'Nuevo producto');
 }
-
-function renderLista() {
-  const t = listTotals(), tasa = S.config.tasaBs, usdt = S.config.tasaUSDT;
-  const pend = S.lista.filter(r => !r.c).length;
-  $('#kpis').innerHTML = `
-    <div class="card kpi"><div class="l">Total estimado</div><div class="v num">${usd(t.total)}</div><div class="s num">${tasa ? bs(t.total * tasa) : 'Fija la tasa para ver Bs'}${usdt && tasa ? ' · ' + (t.total * tasa / usdt).toFixed(2) + ' USDT' : ''}</div></div>
-    <div class="card kpi"><div class="l">Productos</div><div class="v num">${S.lista.length}</div><div class="s">${pend} por comprar${t.missing ? ' · ' + t.missing + ' sin precio' : ''}</div></div>
-    <div class="card kpi"><div class="l">Ya comprado</div><div class="v num">${usd(t.done)}</div><div class="s num">${tasa ? bs(t.done * tasa) : '&nbsp;'}</div></div>
-    <div class="card kpi ${t.save > 0.005 ? 'good' : ''}"><div class="l">Ahorro posible</div><div class="v num">${usd(t.save)}</div><div class="s">${t.save > 0.005 ? 'si compras cada cosa donde es más barata' : 'Ya estás en los más baratos'}</div></div>`;
-
-  // chips por supermercado
-  const bySup = {};
-  S.lista.forEach(r => { const s = r.s || ''; (bySup[s] = bySup[s] || []).push(r); });
-  const order = S.supers.filter(s => bySup[s]).concat(Object.keys(bySup).filter(s => !S.supers.includes(s)));
-  if (filterSup && !bySup[filterSup]) filterSup = '';
-  $('#fChips').innerHTML = `<button class="chip ${!filterSup ? 'on' : ''}" data-f="">Todos · ${S.lista.length}</button>` +
-    order.map(s => `<button class="chip ${filterSup === s ? 'on' : ''}" data-f="${esc(s)}"><span class="dot" style="background:${supColor(s)}"></span>${esc(s ? supShort(s) : 'Sin asignar')} · ${bySup[s].length}</button>`).join('');
-  $('#fChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { filterSup = c.dataset.f; renderLista(); });
-
-  if (!S.lista.length) { $('#groups').innerHTML = `<div class="card empty" style="margin-top:14px">Tu lista está vacía. Agrega productos arriba ☝️</div>`; }
-  else {
-    const supOpts = sel => `<option value="">Sin asignar</option>` + S.supers.map(s => `<option value="${esc(s)}" ${s === sel ? 'selected' : ''}>${esc(supShort(s))}</option>`).join('');
-    $('#groups').innerHTML = order.filter(s => !filterSup || s === filterSup).map(s => {
-      const rows = bySup[s].slice().sort((a, b) => (a.c - b.c) || a.p.localeCompare(b.p));
-      const sub = rows.reduce((a, r) => a + r.v * r.q, 0);
-      return `<div class="group"><div class="ghead"><span class="dot" style="background:${supColor(s)}"></span>${esc(s || 'Sin supermercado asignado')}<span class="muted" style="font-weight:500;font-size:13px">${rows.filter(r => r.c).length}/${rows.length}</span><span class="t num">${usd(sub)}${tasa ? ' <span class="bs">· ' + bs(sub * tasa) + '</span>' : ''}</span></div>
-        <div class="items">${rows.map(r => {
-          const ch = cheapest(r.p), x = last(r.p, r.s);
-          let hint = '';
-          if (ch && r.s && ch.s !== r.s && r.v > ch.v + 0.004) hint = `<span class="badge warn" data-move="${r.id}" style="cursor:pointer" title="Mover a ${esc(ch.s)}">${usd(ch.v)} en ${esc(supShort(ch.s))} →</span>`;
-          else if (ch && ch.s === r.s) hint = `<span class="badge good">El más barato</span>`;
-          else if (!r.v) hint = `<span class="badge gray">Sin precio</span>`;
-          if (x && r.v && Math.abs(x.v - r.v) > 0.004) hint += ` <span class="muted">antes ${usd(x.v)}</span>`;
-          return `<div class="it ${r.c ? 'done' : ''}" data-id="${r.id}">
-            <div class="c1"><input type="checkbox" class="ck" ${r.c ? 'checked' : ''} data-k="c"></div>
-            <div class="c2"><div class="pn">${esc(r.p)} <span class="muted" style="font-weight:400;font-size:12px">${esc(unitOf(r.p))}</span></div><div class="hint">${hint}</div></div>
-            <div class="c3"><div class="qty"><button data-step="-1">−</button><input type="text" inputmode="decimal" value="${fmtIn(r.q)}" data-k="q"><button data-step="1">+</button></div></div>
-            <div class="c4"><input type="text" inputmode="decimal" value="${fmtIn(r.v)}" placeholder="Precio $" data-k="v"></div>
-            <div class="c5 sub num">${usd(r.v * r.q)}</div>
-            <div class="c6"><select data-k="s">${supOpts(r.s)}</select></div>
-            <div class="c7"><button class="icon" data-del title="Quitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-          </div>`;
-        }).join('')}</div></div>`;
-    }).join('');
-  }
-  renderCompras();
+function vProducto(r) {
+  const p = S.productos.find(x => x.id === r.id);
+  if (!p) { setTop(`<button class="back" data-act="back">${ICON.back}</button><h1 class="small">Producto</h1>`); $('#main').innerHTML = `<div class="card empty">Este producto ya no existe.</div>`; return; }
+  setTop(`<button class="back" data-act="back" aria-label="Volver">${ICON.back}</button><h1 class="small">${esc(p.n)}</h1>${syncMini}<button class="ib" data-act="editProd" data-id="${p.id}" aria-label="Editar">${ICON.edit}</button>`);
+  const m = L[key(p.n)] || {}, ch = cheapest(p.n), vals = S.supers.map(s => m[s]).filter(Boolean).map(x => x.v), mx = Math.max(...vals);
+  const hist = S.precios.filter(x => key(x.p) === key(p.n)).sort((a, b) => a.f < b.f ? 1 : -1);
+  $('#main').innerHTML = `
+    <div class="row" style="padding:0 4px 10px;min-height:0;border:0;gap:8px"><span class="badge gray">${catIcon(p.cat)} ${esc(p.cat)}</span><span class="badge gray">${esc(p.u)}</span>${ch && vals.length > 1 ? `<span class="muted" style="font-size:13px;margin-left:auto">Diferencia: <b>${usd(mx - ch.v)}</b></span>` : ''}</div>
+    <div class="pgrid">${S.supers.slice().sort((a, b) => (m[a] ? m[a].v : 1e9) - (m[b] ? m[b].v : 1e9)).map(s => { const x = m[s];
+      if (!x) return `<div class="pc none" data-act="price" data-p="${esc(p.n)}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="b muted" style="font-size:16px">+ agregar</div><div class="c">Sin precio</div></div>`;
+      const best = ch && ch.s === s, pct = ch ? Math.round((x.v - ch.v) / ch.v * 100) : 0, age = daysAgo(x.f);
+      return `<div class="pc ${best ? 'best' : ''}" data-act="price" data-p="${esc(p.n)}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><span class="k">${best ? '<span class="badge good">Mejor</span>' : pct > 0 ? `<span class="badge warn">+${pct}%</span>` : ''}</span><div class="b num">${usd(x.v)}</div><div class="c">${fdate(x.f)}${age > 60 ? ` · <span style="color:var(--warn)">hace ${age} d</span>` : ''}</div></div>`; }).join('')}</div>
+    <div class="btns" style="margin-top:12px"><button class="btn primary" style="flex:1" data-act="price" data-p="${esc(p.n)}">Registrar precio</button><button class="btn" style="flex:1" data-act="toList" data-p="${esc(p.n)}">+ A una lista</button></div>
+    <div class="sec"><h2>Evolución del precio</h2></div><div class="card pad chart">${chartSVG(hist)}</div>
+    <div class="sec"><h2>Historial (${hist.length})</h2></div>
+    <div class="rows">${hist.map(h => `<div class="row"><span class="dot" style="background:${supColor(h.s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(supShort(h.s))}</div><div class="s">${fdate(h.f)}</div></div><div class="end num" style="font-weight:700">${usd(h.v)}</div><button class="ib" data-act="delPrice" data-id="${h.id}" aria-label="Borrar">${ICON.trash}</button></div>`).join('') || '<div class="empty">Sin registros</div>'}</div>`;
+  bindChart();
 }
-
-// eventos de la lista (delegados)
-$('#groups').addEventListener('change', e => {
-  const row = e.target.closest('.it'); if (!row) return;
-  const id = row.dataset.id, k = e.target.dataset.k; if (!k) return;
-  const it = S.lista.find(r => r.id === id); const f = {};
-  if (k === 'c') f.c = e.target.checked;
-  if (k === 'q') f.q = num(e.target.value) || 1;
-  if (k === 'v') f.v = num(e.target.value);
-  if (k === 's') { f.s = e.target.value; const x = last(it.p, f.s); if (x) f.v = x.v; }
-  Object.assign(it, f); renderAll();
-  run('listaUpdate', id, f);
-});
-$('#groups').addEventListener('click', e => {
-  const row = e.target.closest('.it'); if (!row) return;
-  const id = row.dataset.id, it = S.lista.find(r => r.id === id);
-  const st = e.target.closest('[data-step]');
-  if (st) { const q = Math.max(0, Math.round((it.q + +st.dataset.step) * 100) / 100) || 1; it.q = q; renderAll(); run('listaUpdate', id, { q }); }
-  if (e.target.closest('[data-del]')) { S.lista = S.lista.filter(r => r.id !== id); renderAll(); run('listaDelete', id); }
-  const mv = e.target.closest('[data-move]');
-  if (mv) { const ch = cheapest(it.p); it.s = ch.s; it.v = ch.v; renderAll(); run('listaUpdate', id, { s: ch.s, v: ch.v }); toast(`${it.p} → ${supShort(ch.s)}`); }
-});
-
-$('#optBtn').onclick = () => {
-  const ch = [];
-  S.lista.forEach(r => { if (r.c) return; const c = cheapest(r.p); if (c && (c.s !== r.s || c.v !== r.v)) ch.push({ id: r.id, fields: { s: c.s, v: c.v } }); });
-  if (!ch.length) return toast('La lista ya está en los supermercados más baratos');
-  const t0 = listTotals().total;
-  ch.forEach(c => Object.assign(S.lista.find(r => r.id === c.id), c.fields));
-  renderAll(); run('listaUpdateMany', ch);
-  toast(`${ch.length} productos reasignados · ahorro ${usd(t0 - listTotals().total)}`);
-};
-$('#clearBtn').onclick = () => confirmBox('Vaciar lista', '¿Quitar todos los productos de la lista? El historial de precios no se toca.', 'Vaciar', () => run('listaClear', false));
-$('#delDoneBtn').onclick = () => run('listaClear', true);
-$('#closeBtn').onclick = () => {
-  const done = S.lista.filter(r => r.c), tot = done.reduce((a, r) => a + r.v * r.q, 0);
-  const sups = [...new Set(done.map(r => r.s || 'Sin asignar'))].map(supShort).join(', ');
-  confirmBox('Cerrar compra', `Se guardarán <b>${done.length}</b> precios en el historial con la fecha de hoy, se registrará la compra (${usd(tot)} en ${esc(sups)}) y esos productos saldrán de la lista.`, 'Cerrar compra',
-    async () => { await run('cerrarCompra'); toast('Compra registrada y precios guardados ✓'); });
-};
-function renderFooter() {
-  const done = S.lista.filter(r => r.c), tot = done.reduce((a, r) => a + r.v * r.q, 0), t = S.config.tasaBs;
-  $('#fLbl').textContent = `${done.length} comprados`;
-  $('#fTot').innerHTML = usd(tot) + (t ? ` <span class="muted" style="font-size:13px;font-weight:500">${bs(tot * t)}</span>` : '');
-}
-function renderCompras() {
-  if (!S.compras.length) { $('#compras').innerHTML = `<div class="card empty">Aún no has cerrado compras desde la app.</div>`; return; }
-  const total = S.compras.reduce((a, c) => a + c.usd, 0);
-  $('#compras').innerHTML = `<div class="tbl-wrap" style="max-height:340px"><table><thead><tr><th>Fecha</th><th>Supermercado</th><th class="n">Items</th><th class="n">Total $</th><th class="n">Tasa</th><th class="n">Total Bs</th></tr></thead><tbody>` +
-    S.compras.map(c => `<tr><td>${fdate(c.f)}</td><td><span class="dot" style="background:${supColor(c.s)}"></span> ${esc(c.s)}</td><td class="n">${c.items}</td><td class="n num">${usd(c.usd)}</td><td class="n num">${c.tasa || ''}</td><td class="n num">${c.bs ? bs(c.bs) : ''}</td></tr>`).join('') +
-    `</tbody><tfoot><tr><td colspan="3"><b>Total registrado</b></td><td class="n num"><b>${usd(total)}</b></td><td></td><td></td></tr></tfoot></table></div>`;
-}
-
-/* ---------------- COMPARAR ---------------- */
-$('#cmpP').addEventListener('change', () => { cmpProd = $('#cmpP').value.trim(); renderComparar(); });
-$('#cmpP').addEventListener('input', () => { const v = $('#cmpP').value.trim(); if (S.productos.some(x => key(x.n) === key(v))) { cmpProd = v; renderComparar(); } });
-$('#cmpAddList').onclick = async () => {
-  if (!cmpProd) return toast('Elige un producto');
-  const ch = cheapest(cmpProd);
-  await run('listaAdd', { p: prodName(cmpProd), q: 1, s: ch ? ch.s : '', v: ch ? ch.v : 0 });
-  toast(`${cmpProd} agregado a la lista${ch ? ' (' + supShort(ch.s) + ')' : ''}`);
-};
-$('#cmpAddPrice').onclick = () => priceModal(cmpProd);
-const prodName = p => (S.productos.find(x => key(x.n) === key(p)) || { n: p }).n;
-
-function renderComparar() {
-  // chips: productos de la lista
-  const inList = [...new Set(S.lista.map(r => r.p))];
-  $('#cmpChips').innerHTML = inList.length ? `<span class="muted" style="font-size:12.5px;align-self:center;white-space:nowrap">De tu lista:</span>` + inList.map(p => `<button class="chip ${key(p) === key(cmpProd) ? 'on' : ''}" data-p="${esc(p)}">${esc(p)}</button>`).join('') : '';
-  $('#cmpChips').querySelectorAll('[data-p]').forEach(c => c.onclick = () => { cmpProd = c.dataset.p; $('#cmpP').value = cmpProd; renderComparar(); });
-  if (!cmpProd && inList.length) { cmpProd = inList[0]; $('#cmpP').value = cmpProd; return renderComparar(); }
-
-  const body = $('#cmpBody');
-  if (!cmpProd) body.innerHTML = `<div class="card empty" style="margin-top:12px">Escribe un producto para ver sus precios en todos los supermercados.</div>`;
-  else {
-    const p = prodName(cmpProd), m = L[key(p)] || {}, ch = cheapest(p);
-    const hist = S.precios.filter(r => key(r.p) === key(p)).sort((a, b) => a.f < b.f ? 1 : -1);
-    const vals = S.supers.map(s => m[s]).filter(Boolean).map(x => x.v);
-    const max = Math.max(...vals);
-    body.innerHTML = `
-      <div class="row" style="margin:16px 0 10px"><h2 style="margin:0">${esc(p)}</h2><span class="badge gray">${esc(unitOf(p))}</span>
-        ${ch && vals.length > 1 ? `<span class="muted" style="font-size:13px">Diferencia entre el más barato y el más caro: <b>${usd(max - ch.v)}</b> (${Math.round((max - ch.v) / ch.v * 100)}%)</span>` : ''}</div>
-      <div class="grid prices">${S.supers.map(s => {
-        const x = m[s];
-        if (!x) return `<div class="pc none"><div class="s"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="p muted" style="font-size:18px">—</div><div class="d">Sin precio · <a href="#" data-addp="${esc(s)}" style="color:var(--brand)">agregar</a></div></div>`;
-        const best = ch && ch.s === s, pct = ch ? Math.round((x.v - ch.v) / ch.v * 100) : 0, age = daysAgo(x.f);
-        return `<div class="pc ${best ? 'best' : ''}"><div class="s"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div>
-          <div class="pct">${best ? '<span class="badge good">Más barato</span>' : pct > 0 ? `<span class="badge warn">+${pct}%</span>` : ''}</div>
-          <div class="p num">${usd(x.v)}</div><div class="d">${fdate(x.f)}${age > 60 ? ' · <span style="color:var(--warn)">hace ' + age + ' días</span>' : ''}</div></div>`;
-      }).join('')}</div>
-      <div class="grid two" style="margin-top:12px">
-        <div class="card"><h3>Evolución del precio</h3>${chartSVG(hist)}</div>
-        <div class="card"><h3>Historial (${hist.length})</h3>
-          ${hist.length ? `<div style="max-height:300px;overflow:auto"><table><thead><tr><th>Fecha</th><th>Supermercado</th><th class="n">Precio</th><th></th></tr></thead><tbody>${hist.map(r => `<tr><td>${fdate(r.f)}</td><td><span class="dot" style="background:${supColor(r.s)}"></span> ${esc(supShort(r.s))}</td><td class="n num">${usd(r.v)}</td><td style="width:30px"><button class="icon" data-delp="${r.id}" title="Borrar registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Sin registros</div>'}
-        </div>
-      </div>`;
-    body.querySelectorAll('[data-addp]').forEach(a => a.onclick = e => { e.preventDefault(); priceModal(p, a.dataset.addp); });
-    body.querySelectorAll('[data-delp]').forEach(b => b.onclick = () => confirmBox('Borrar precio', '¿Borrar este registro del historial?', 'Borrar', () => run('deletePrecio', b.dataset.delp)));
-    bindChart();
-  }
-  renderBasket();
-}
-
 function chartSVG(hist) {
   const pts = hist.slice().sort((a, b) => a.f < b.f ? -1 : 1);
   if (!pts.length) return '<div class="empty">Sin datos</div>';
-  const W = 560, H = 240, P = { l: 46, r: 14, t: 12, b: 28 };
+  const W = 560, H = 230, P = { l: 44, r: 12, t: 12, b: 26 };
   const ts = pts.map(r => new Date(r.f + 'T12:00:00').getTime());
   let t0 = Math.min(...ts), t1 = Math.max(...ts); if (t0 === t1) { t0 -= 864e5 * 7; t1 += 864e5 * 7; }
   const vs = pts.map(r => r.v); let v0 = Math.min(...vs), v1 = Math.max(...vs);
-  const pad = (v1 - v0) * 0.15 || v1 * 0.15 || 1; v0 = Math.max(0, v0 - pad); v1 = v1 + pad;
+  const pad = (v1 - v0) * 0.15 || v1 * 0.15 || 1; v0 = Math.max(0, v0 - pad); v1 += pad;
   const x = t => P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r), y = v => P.t + (1 - (v - v0) / (v1 - v0)) * (H - P.t - P.b);
   let g = '';
-  for (let i = 0; i <= 4; i++) { const v = v0 + (v1 - v0) * i / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#e3e6df"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#6b736e">${v.toFixed(2)}</text>`; }
-  const ticks = 4; for (let i = 0; i <= ticks; i++) { const t = t0 + (t1 - t0) * i / ticks, d = new Date(t); g += `<text x="${x(t)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === ticks ? 'end' : 'middle'}" font-size="11" fill="#6b736e">${d.getDate()}/${d.getMonth() + 1}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = v0 + (v1 - v0) * i / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#e5e8e1"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end" font-size="12" fill="#69716c">${v.toFixed(2)}</text>`; }
+  for (let i = 0; i <= 3; i++) { const t = t0 + (t1 - t0) * i / 3, d = new Date(t); g += `<text x="${x(t)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 3 ? 'end' : 'middle'}" font-size="12" fill="#69716c">${d.getDate()}/${d.getMonth() + 1}</text>`; }
   const bySup = {}; pts.forEach((r, i) => (bySup[r.s] = bySup[r.s] || []).push({ t: ts[i], v: r.v, f: r.f }));
   let lines = '', dots = '';
-  Object.entries(bySup).forEach(([s, a]) => {
-    const c = supColor(s);
-    if (a.length > 1) lines += `<polyline fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" points="${a.map(p => x(p.t) + ',' + y(p.v)).join(' ')}"/>`;
-    a.forEach(p => dots += `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="4.5" fill="#fff" stroke="${c}" stroke-width="2.2" data-tip="${esc(supShort(s))} · ${usd(p.v)} · ${fdate(p.f)}"/>`);
-  });
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}">${g}${lines}${dots}</svg><div class="tip" id="tip"></div></div>
-    <div class="legend">${Object.keys(bySup).map(s => `<span><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</span>`).join('')}</div>`;
+  Object.entries(bySup).forEach(([s, a]) => { const c = supColor(s);
+    if (a.length > 1) lines += `<polyline fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" points="${a.map(p => x(p.t) + ',' + y(p.v)).join(' ')}"/>`;
+    a.forEach(p => dots += `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="5" fill="#fff" stroke="${c}" stroke-width="2.4" data-tip="${esc(supShort(s))} · ${usd(p.v)} · ${fdate(p.f)}"/>`); });
+  return `<div style="position:relative" class="cw"><svg viewBox="0 0 ${W} ${H}">${g}${lines}${dots}</svg><div class="tip"></div></div><div class="legend">${Object.keys(bySup).map(s => `<span><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</span>`).join('')}</div>`;
 }
 function bindChart() {
-  const wrap = document.querySelector('.chart-wrap'); if (!wrap) return; const tip = wrap.querySelector('.tip');
-  wrap.querySelectorAll('circle').forEach(c => {
-    c.style.cursor = 'pointer';
-    c.addEventListener('mouseenter', () => { const r = c.getBoundingClientRect(), w = wrap.getBoundingClientRect(); tip.textContent = c.dataset.tip; tip.style.left = (r.left + r.width / 2 - w.left) + 'px'; tip.style.top = (r.top - w.top) + 'px'; tip.style.display = 'block'; });
-    c.addEventListener('mouseleave', () => tip.style.display = 'none');
-    c.addEventListener('click', () => c.dispatchEvent(new Event('mouseenter')));
-  });
+  const w = document.querySelector('.cw'); if (!w) return; const tip = w.querySelector('.tip');
+  w.querySelectorAll('circle').forEach(c => { const show = () => { const r = c.getBoundingClientRect(), b = w.getBoundingClientRect(); tip.textContent = c.dataset.tip; tip.style.left = (r.left + r.width / 2 - b.left) + 'px'; tip.style.top = (r.top - b.top) + 'px'; tip.style.display = 'block'; };
+    c.addEventListener('mouseenter', show); c.addEventListener('click', show); c.addEventListener('mouseleave', () => tip.style.display = 'none'); });
 }
 
-function renderBasket() {
-  const items = S.lista;
-  if (!items.length) { $('#basket').innerHTML = `<div class="card empty" style="grid-column:1/-1">Agrega productos a la lista para comparar la compra completa.</div>`; return; }
-  const res = S.supers.map(s => {
-    let tot = 0, best = 0, n = 0;
-    items.forEach(r => { const x = last(r.p, s); if (x) { tot += x.v * r.q; best += cheapest(r.p).v * r.q; n++; } });
-    return { s, tot, best, n };
-  }).filter(r => r.n).sort((a, b) => b.n - a.n || a.tot - b.tot);
-  let opt = 0, on = 0; items.forEach(r => { const c = cheapest(r.p); if (c) { opt += c.v * r.q; on++; } });
-  $('#basket').innerHTML = `<div class="pc best"><div class="s">★ Combinando supermercados</div><div class="p num">${usd(opt)}</div><div class="d">${on} de ${items.length} productos, cada uno donde es más barato</div><div class="bar"><i style="width:${on / items.length * 100}%"></i></div></div>` +
-    res.map(r => { const extra = r.tot - r.best;
-      return `<div class="pc"><div class="s"><span class="dot" style="background:${supColor(r.s)}"></span>${esc(supShort(r.s))}</div><div class="p num">${usd(r.tot)}</div><div class="d">Tiene precio de ${r.n} de ${items.length} productos</div><div class="d" style="margin-top:2px">${extra > 0.005 ? `<b style="color:var(--warn)">+${usd(extra)}</b> vs. comprar esos mismos en el más barato` : '<b style="color:var(--brand)">Lo más barato para esos productos</b>'}</div><div class="bar"><i style="width:${r.n / items.length * 100}%;background:${supColor(r.s)}"></i></div></div>`; }).join('');
-}
-
-/* ---------------- BASE DE DATOS ---------------- */
-['#dbQ', '#dbU', '#dbOnly'].forEach(s => $(s).addEventListener('input', renderBase));
-function renderBase() {
-  const q = key($('#dbQ').value), u = $('#dbU').value, only = $('#dbOnly').checked;
-  const prods = S.productos.filter(p => (!q || key(p.n).includes(q)) && (!u || p.u === u) && (!only || L[key(p.n)])).sort((a, b) => a.n.localeCompare(b.n));
-  const head = `<tr><th class="first">Producto</th><th>Und</th>${S.supers.map(s => `<th class="n"><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</th>`).join('')}<th class="n">Mejor</th><th></th></tr>`;
-  const body = prods.map(p => {
-    const m = L[key(p.n)] || {}, vals = S.supers.map(s => m[s] && m[s].v).filter(v => v > 0);
-    const mn = Math.min(...vals), mx = Math.max(...vals), ch = cheapest(p.n);
-    return `<tr><td class="first"><span class="pname" data-cmp="${esc(p.n)}">${esc(p.n)}</span></td><td class="muted">${esc(p.u)}</td>` +
-      S.supers.map(s => { const x = m[s]; if (!x) return `<td class="n cell muted" data-p="${esc(p.n)}" data-s="${esc(s)}">·</td>`;
-        const cls = vals.length > 1 && x.v === mn ? 'min' : vals.length > 1 && x.v === mx ? 'max' : daysAgo(x.f) > 60 ? 'old' : '';
-        return `<td class="n cell num ${cls}" data-p="${esc(p.n)}" data-s="${esc(s)}" title="${fdate(x.f)}">${x.v.toFixed(2)}</td>`; }).join('') +
-      `<td class="n">${ch ? `<span class="badge good">${esc(supShort(ch.s))}</span>` : ''}</td>
-       <td><button class="icon" data-edit="${esc(p.n)}" title="Editar producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></td></tr>`;
-  }).join('');
-  $('#dbTable').innerHTML = `<table><thead>${head}</thead><tbody>${body || `<tr><td colspan="${S.supers.length + 4}" class="empty">Sin resultados</td></tr>`}</tbody></table>`;
-  $('#dbTable').querySelectorAll('[data-cmp]').forEach(e => e.onclick = () => { cmpProd = e.dataset.cmp; $('#cmpP').value = cmpProd; go('comparar'); });
-  $('#dbTable').querySelectorAll('td.cell').forEach(e => e.onclick = () => priceModal(e.dataset.p, e.dataset.s));
-  $('#dbTable').querySelectorAll('[data-edit]').forEach(e => e.onclick = () => prodModal(e.dataset.edit));
-}
-$('#newProdBtn').onclick = () => prodModal();
-$('#supBtn').onclick = supModal;
-
-/* ---------------- Modales ---------------- */
-function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('on'); const f = $('#mbox').querySelector('input'); if (f) setTimeout(() => f.focus(), 50); }
-function closeModal() { $('#modal').classList.remove('on'); }
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-function confirmBox(title, msg, ok, fn) {
-  modal(`<h3>${title}</h3><p class="muted">${msg}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="mOk">${ok}</button></div>`);
-  $('#mOk').onclick = () => { closeModal(); fn(); };
-}
-
-function priceModal(p, s) {
-  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  modal(`<h3>Registrar precio</h3>
-    <div class="field"><label>Producto</label><input id="mP" list="dlProd" value="${esc(p || '')}"></div>
-    <div class="field"><label>Supermercado</label><select id="mS">${S.supers.map(x => `<option ${x === s ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-    <div class="row"><div class="field" style="flex:1"><label>Precio $</label><input id="mV" type="text" inputmode="decimal" placeholder="Ej.: 0,00"></div>
-    <div class="field" style="flex:1"><label>Fecha</label><input id="mF" type="date" value="${today}"></div></div>
-    <div class="muted" id="mHint" style="font-size:12.5px;margin-bottom:10px"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="mOk">Guardar</button></div>`);
-  const hint = () => { const x = last($('#mP').value, $('#mS').value); $('#mHint').textContent = x ? `Último registrado: ${usd(x.v)} el ${fdate(x.f)}` : 'Sin precio previo aquí'; };
-  $('#mP').oninput = hint; $('#mS').onchange = hint; hint();
-  if (p) setTimeout(() => $('#mV').focus(), 60);
-  $('#mV').onkeydown = e => e.key === 'Enter' && $('#mOk').click();
-  $('#mOk').onclick = async () => {
-    let pp = $('#mP').value.trim(), v = num($('#mV').value);
-    if (!pp || !(v > 0)) return toast('Completa producto y precio', true);
-    const f = S.productos.find(x => key(x.n) === key(pp)); if (f) pp = f.n; else await run('addProducto', pp, 'Und');
-    closeModal(); await run('addPrecio', pp, $('#mS').value, v, $('#mF').value);
-    toast('Precio guardado ✓');
-  };
-}
-
-function prodModal(name) {
-  const p = name ? S.productos.find(x => x.n === name) : null;
-  modal(`<h3>${p ? 'Editar producto' : 'Nuevo producto'}</h3>
-    <div class="field"><label>Nombre</label><input id="mN" value="${esc(p ? p.n : '')}"></div>
-    <div class="field"><label>Unidad</label><select id="mU"><option ${p && p.u === 'Und' ? 'selected' : ''}>Und</option><option ${p && p.u === 'Kg' ? 'selected' : ''}>Kg</option></select></div>
-    ${p ? `<div class="muted" style="font-size:12.5px;margin-bottom:10px">Si cambias el nombre, también se actualiza en el historial y en la lista.</div>` : ''}
-    <div class="row" style="justify-content:space-between">${p ? '<button class="btn danger" id="mDel">Eliminar</button>' : '<span></span>'}
-      <div class="row"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="mOk">Guardar</button></div></div>`);
-  $('#mOk').onclick = async () => { const n = $('#mN').value.trim(), u = $('#mU').value; if (!n) return; closeModal(); await (p ? run('editProducto', p.n, n, u) : run('addProducto', n, u)); toast('Guardado ✓'); };
-  if (p) $('#mDel').onclick = () => confirmBox('Eliminar producto', `¿Eliminar “${esc(p.n)}” de la base de datos? Su historial de precios se conserva en el Sheet.`, 'Eliminar', () => run('deleteProducto', p.n));
-}
-
-function supModal() {
-  modal(`<h3>Supermercados</h3>
-    <div style="max-height:300px;overflow:auto;margin-bottom:10px">${S.supers.map(s => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="dot" style="background:${supColor(s)}"></span><span style="flex:1">${esc(s)}</span><span class="muted" style="font-size:12px">${S.precios.filter(r => r.s === s).length} precios</span><button class="icon" data-dels="${esc(s)}" title="Quitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('')}</div>
-    <div class="row"><input id="mN" placeholder="Nuevo supermercado" style="flex:1"><button class="btn primary" id="mOk">Agregar</button></div>
-    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-close>Listo</button></div>`);
-  $('#mOk').onclick = async () => { const n = $('#mN').value.trim(); if (!n) return; await run('addSuper', n); supModal(); };
-  $('#mN').onkeydown = e => e.key === 'Enter' && $('#mOk').click();
-  $('#mbox').querySelectorAll('[data-dels]').forEach(b => b.onclick = () => confirmBox('Quitar supermercado', `¿Quitar ${esc(b.dataset.dels)} de la lista de supermercados? Su historial de precios se conserva.`, 'Quitar', () => run('deleteSuper', b.dataset.dels)));
-}
-
-$('#rateBtn').onclick = () => {
-  modal(`<h3>Tasas de cambio</h3>
-    <div class="field"><label>Tasa Bs por dólar</label><input id="mT" type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(S.config.tasaBs)}"></div>
-    <div class="field"><label>Tasa Binance (Bs por USDT) · opcional</label><input id="mU" type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(S.config.tasaUSDT)}"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="mOk">Guardar</button></div>`);
-  $('#mOk').onclick = async () => { const t = num($('#mT').value), u = num($('#mU').value); closeModal(); S.config.tasaBs = t; S.config.tasaUSDT = u; renderAll(); await run('setConfig', 'tasaBs', t); await run('setConfig', 'tasaUSDT', u); toast('Tasas actualizadas ✓'); };
-};
-
-let toastT;
-function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = 'toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 2800); }
-
-/* ---------------- Inicio ---------------- */
 /* ---------------- AJUSTES ---------------- */
 let lastImportMsg = '';
-function renderAjustes() {
+function vAjustes() {
+  setTop(`<h1>Ajustes</h1>${syncBtn}`);
   const st = STATUS, n = QUEUE.length;
-  const stTxt = !configured() ? 'Todavía no está conectada. Los datos se guardan solo en este dispositivo.'
-    : st.state === 'ok' ? `Conectada y al día.${lastSyncAt ? ' Última sincronización: ' + new Date(lastSyncAt).toLocaleTimeString('es-VE') + '.' : ''}`
+  const stTxt = !configured() ? 'Aún no está conectada. Los datos se guardan solo en este dispositivo.'
+    : st.state === 'ok' ? `Conectada y al día.${lastSyncAt ? ' Última vez: ' + new Date(lastSyncAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }) + '.' : ''}`
     : st.state === 'busy' ? 'Sincronizando…' : explain(st.code);
-  const counts = TABLES.map(t => `${Object.keys(DB[t]).length} ${t}`).join(' · ');
-  $('#ajBody').innerHTML = `
-  <div class="grid two">
-    <div class="card">
-      <h3>Conexión con Google Sheets</h3>
-      <div class="field"><label>URL de la Web App (termina en /exec)</label><input id="ajUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SET.url)}" autocomplete="off" spellcheck="false"></div>
-      <div class="field"><label>Clave (API_KEY de Code.gs)</label>
-        <div class="row" style="flex-wrap:nowrap"><input id="ajKey" type="password" placeholder="La misma clave que pusiste en Code.gs" value="${esc(SET.key)}" style="flex:1" autocomplete="off"><button class="btn ghost" id="ajShow">Ver</button></div></div>
-      <div class="row"><button class="btn primary" id="ajSave">Guardar y conectar</button>${configured() ? '<button class="btn" id="ajNow">Sincronizar ahora</button><button class="btn ghost" id="ajOff">Desconectar</button>' : ''}</div>
-      <div class="status-box ${st.state}"><b>${{ local: 'Sin conectar', ok: 'Sincronizado', busy: 'Sincronizando', offline: 'Sin internet', err: 'Hay un problema' }[st.state]}</b><br>${esc(stTxt)}${n ? `<br><span class="muted">${n} cambio(s) pendientes de enviar.</span>` : ''}</div>
-      <div class="muted" style="font-size:12px;margin-top:8px">La URL y la clave se guardan solo en este dispositivo. En este dispositivo: ${counts}.</div>
+  $('#main').innerHTML = `
+    <div class="sec" style="margin-top:4px"><h2>Google Sheets</h2></div>
+    <div class="card pad">
+      <div class="field"><label>URL de la Web App (termina en /exec)</label><input id="ajUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SET.url)}" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+      <div class="field"><label>Clave (API_KEY de Code.gs)</label><div style="display:flex;gap:8px"><input id="ajKey" type="password" placeholder="La clave que pusiste en Code.gs" value="${esc(SET.key)}" autocomplete="off" autocapitalize="off"><button class="btn ghost" data-act="ajShow">Ver</button></div></div>
+      <div class="btns"><button class="btn primary" style="flex:1" data-act="ajSave">Guardar y conectar</button>${configured() ? '<button class="btn" data-act="ajNow">Sincronizar</button>' : ''}</div>
+      <div class="status-box ${st.state}"><b>${{ local: 'Sin conectar', ok: 'Sincronizado', busy: 'Sincronizando', offline: 'Sin internet', err: 'Hay un problema' }[st.state]}</b><br>${esc(stTxt)}${n ? `<br><span class="muted">${n} cambio(s) esperando enviarse.</span>` : ''}</div>
+      <div class="hint">La URL y la clave se guardan solo en este dispositivo.${configured() ? ' <a href="#" data-act="ajOff" style="color:var(--muted)">Desconectar</a>' : ''}</div>
     </div>
-    <div class="card">
-      <h3>Tasas de cambio</h3>
-      <div class="row" style="flex-wrap:nowrap">
-        <div class="field" style="flex:1"><label>Bs por dólar</label><input id="ajT" type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(S.config.tasaBs)}"></div>
-        <div class="field" style="flex:1"><label>Bs por USDT (opcional)</label><input id="ajU" type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(S.config.tasaUSDT)}"></div>
-      </div>
-      <button class="btn primary" id="ajRates">Guardar tasas</button>
-      <h3 style="margin-top:18px">Supermercados</h3>
-      <div class="chips" style="flex-wrap:wrap;margin-bottom:8px">${S.supers.map(s => `<span class="chip"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</span>`).join('') || '<span class="muted">Ninguno todavía</span>'}</div>
-      <button class="btn" id="ajSup">Administrar supermercados</button>
+    <div class="sec"><h2>Tasas de cambio</h2></div>
+    <div class="card pad">
+      <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Bs por dólar</label><input id="ajT" type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(S.config.tasaBs)}"></div>
+      <div class="field" style="flex:1"><label>Bs por USDT</label><input id="ajU" type="text" inputmode="decimal" placeholder="Opcional" value="${fmtIn(S.config.tasaUSDT)}"></div></div>
+      <button class="btn primary block" data-act="ajRates">Guardar tasas</button>
     </div>
-    <div class="card">
-      <h3>Exportar e importar</h3>
-      <p class="muted" style="margin-top:0;font-size:13px">Excel con comparativa, precios, productos, lista y compras. CSV con el historial de precios. Al importar, las columnas se reconocen por nombre (producto, supermercado, precio, fecha, unidad, cantidad, en español o inglés).</p>
-      <div class="row"><button class="btn" id="ajXlsx">Exportar Excel</button><button class="btn" id="ajCsv">Exportar CSV</button>
-        <label class="btn primary" style="cursor:pointer">Importar Excel/CSV<input id="ajFile" type="file" accept=".xlsx,.xls,.csv" hidden></label></div>
-      <div id="ajImp" class="muted" style="font-size:13px;margin-top:8px">${esc(lastImportMsg)}</div>
+    <div class="sec"><h2>Supermercados</h2></div>
+    <div class="rows">${S.supers.map(s => `<div class="row"><span class="dot" style="background:${supColor(s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(s)}</div><div class="s">${S.precios.filter(r => r.s === s).length} precios</div></div><button class="ib" data-act="delSup" data-s="${esc(s)}" aria-label="Quitar">${ICON.trash}</button></div>`).join('')}
+      <div class="row"><input id="ajSup" placeholder="Nuevo supermercado" style="flex:1"><button class="btn primary" data-act="addSup">Agregar</button></div></div>
+    <div class="sec"><h2>Exportar e importar</h2></div>
+    <div class="card pad">
+      <div class="hint" style="margin:0 0 10px">Excel con comparativa, precios, listas y productos; CSV con el historial de precios. Al importar, las columnas se reconocen por nombre (producto, supermercado, precio, fecha, unidad, categoría, cantidad).</div>
+      <div class="btns"><button class="btn" style="flex:1" data-act="xlsx">Exportar Excel</button><button class="btn" style="flex:1" data-act="csv">Exportar CSV</button></div>
+      <label class="btn primary block" style="margin-top:8px">Importar Excel / CSV<input id="ajFile" type="file" accept=".xlsx,.xls,.csv" hidden></label>
+      ${lastImportMsg ? `<div class="hint">${esc(lastImportMsg)}</div>` : ''}
     </div>
-    <div class="card">
-      <h3>Este dispositivo</h3>
-      <p class="muted" style="margin-top:0;font-size:13px">Si algo se ve raro, “Volver a descargar” borra la copia de este dispositivo y la vuelve a traer de la hoja. Los cambios que aún no se hayan enviado se pierden.</p>
-      <div class="row"><button class="btn danger" id="ajReset">Volver a descargar</button></div>
-      <div class="muted" style="margin-top:14px;font-size:12.5px">Versión de la app: <b>${APP_VERSION}</b></div>
-    </div>
-  </div>`;
-  $('#ajShow').onclick = () => { const k = $('#ajKey'); k.type = k.type === 'password' ? 'text' : 'password'; };
-  $('#ajSave').onclick = () => {
-    SET = { url: clean($('#ajUrl').value), key: clean($('#ajKey').value) }; LS.set('settings', SET);
-    if (!configured()) return toast('Escribe la URL y la clave', true);
-    lastVersion = ''; save(); toast('Conectando…'); sync(true);
-  };
-  if ($('#ajNow')) $('#ajNow').onclick = () => sync(true);
-  if ($('#ajOff')) $('#ajOff').onclick = () => confirmBox('Desconectar', 'Este dispositivo dejará de sincronizar con la hoja. Los datos se quedan aquí.', 'Desconectar', () => { SET = { url: '', key: '' }; LS.set('settings', SET); setStatus('local'); renderAjustes(); });
-  $('#ajRates').onclick = async () => { await run('setConfig', 'tasaBs', num($('#ajT').value)); await run('setConfig', 'tasaUSDT', num($('#ajU').value)); toast('Tasas guardadas ✓'); };
-  $('#ajSup').onclick = supModal;
-  $('#ajXlsx').onclick = () => exportXLSX().catch(e => toast(e.message, true));
-  $('#ajCsv').onclick = exportCSV;
+    <div class="sec"><h2>Este dispositivo</h2></div>
+    <div class="card pad">
+      <div class="hint" style="margin:0 0 10px">“Volver a descargar” borra la copia de este dispositivo y la trae de nuevo desde la hoja. Los cambios sin enviar se pierden.</div>
+      <button class="btn danger block" data-act="ajReset">Volver a descargar</button>
+      <div class="hint" style="text-align:center;margin-top:14px">Versión de la app <b>${APP_VERSION}</b></div>
+    </div>`;
   $('#ajFile').onchange = e => { const f = e.target.files[0]; if (f) importFile(f).catch(err => toast(err.message, true)); e.target.value = ''; };
-  $('#ajReset').onclick = () => confirmBox('Volver a descargar', `Se borrará la copia de este dispositivo${QUEUE.length ? ' y se perderán ' + QUEUE.length + ' cambio(s) sin enviar' : ''}.${configured() ? ' Luego se descarga todo de la hoja.' : ' Como no está conectada, la app quedará vacía.'}`, 'Borrar y descargar', () => {
-    DB = emptyDB(); QUEUE = []; SYNCED = toSets({}); lastVersion = ''; save(); buildS(); derive(); renderAll(); sync(true);
-  });
+  $('#ajSup').onkeydown = e => { if (e.key === 'Enter') A.addSup(); };
 }
 
-/* ---------------- Exportar / importar ---------------- */
+/* ---------------- hoja inferior ---------------- */
+const SHEET = { fn: null, args: [], live: false };
+function sheet(title, html, opts = {}) {
+  $('#shTitle').textContent = title; $('#shBody').innerHTML = html; $('#sheet').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  if (opts.focus) setTimeout(() => { const f = $('#shBody ' + opts.focus); if (f) f.focus(); }, 80);
+}
+function closeSheet() { $('#sheet').classList.remove('on'); document.body.style.overflow = ''; SHEET.fn = null; SHEET.live = false; }
+function liveSheet(fn, ...args) { SHEET.fn = fn; SHEET.args = args; SHEET.live = true; fn(...args); }
+function confirmBox(title, msg, ok, fn, danger) {
+  SHEET.live = false;
+  sheet(title, `<p style="margin-top:0">${msg}</p><div class="btns"><button class="btn ghost" style="flex:1" data-act="closeSheet">Cancelar</button><button class="btn ${danger ? 'danger' : 'primary'}" style="flex:1" id="cfOk">${ok}</button></div>`);
+  $('#cfOk').onclick = () => { closeSheet(); fn(); };
+}
+function shNewList() {
+  SHEET.live = false;
+  const tpls = S.listas.filter(l => l.tipo === 'plantilla'), prev = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'cerrada').sort((a, b) => a.cerradaEn < b.cerradaEn ? 1 : -1).slice(0, 5);
+  const d = new Date();
+  sheet('Nueva lista', `
+    <div class="field"><label>Nombre</label><input id="nlName" value="Mercado ${d.getDate()}/${d.getMonth() + 1}"></div>
+    <button class="opt" data-act="createList" data-from=""><span class="ic">📝</span><div><b>Lista vacía</b><span>Agrega los productos tú mismo</span></div></button>
+    ${tpls.length ? `<div class="sec" style="margin:14px 2px 8px"><h2>Desde una plantilla</h2></div>${tpls.map(t => `<button class="opt" data-act="createList" data-from="${t.id}"><span class="ic">📋</span><div><b>${esc(t.nombre)}</b><span>${itemsOf(t.id).length} productos · ≈ ${usd(listStats(t.id).cheap)}</span></div></button>`).join('')}` : ''}
+    ${prev.length ? `<div class="sec" style="margin:14px 2px 8px"><h2>Repetir una compra</h2></div>${prev.map(t => `<button class="opt" data-act="createList" data-from="${t.id}"><span class="ic">🔁</span><div><b>${esc(t.nombre)}</b><span>${fdate(t.cerradaEn)} · ${itemsOf(t.id).length} productos · ${usd(t.usd)}</span></div></button>`).join('')}` : ''}`);
+}
+function shAddCat(lid, cat) {
+  const inList = {}; itemsOf(lid).forEach(i => inList[key(i.p)] = i);
+  const ps = S.productos.filter(p => p.cat === cat);
+  sheet(`${catIcon(cat)} ${cat}`, `<div class="rows" style="box-shadow:none;border:1px solid var(--line)">${ps.map(p => { const c = cheapest(p.n), it = inList[key(p.n)];
+    return `<div class="row"><div class="main"><div class="t">${esc(p.n)}</div><div class="s">${c ? `${usd(c.v)} en ${esc(supShort(c.s))}` : 'Sin precios'}</div></div>${it ? `<div class="step"><button data-act="qty" data-id="${it.id}" data-d="-1">−</button><span class="num">${fmtQ(it.q)}</span><button data-act="qty" data-id="${it.id}" data-d="1">+</button></div>` : `<button class="btn" data-act="addProd" data-lid="${lid}" data-p="${esc(p.n)}" data-stay="1">+ Agregar</button>`}</div>`; }).join('')}</div>
+    <button class="btn primary block big" style="margin-top:12px" data-act="closeSheet">Listo</button>`);
+}
+function shItem(id) {
+  const i = S.items.find(x => x.id === id); if (!i) return closeSheet();
+  const p = prodOf(i.p), m = L[key(i.p)] || {}, c = cheapest(i.p);
+  sheet(i.p, `
+    <div class="big-step"><button data-act="qty" data-id="${i.id}" data-d="-1">−</button><input type="text" inputmode="decimal" value="${fmtQ(i.q)}" data-chg="qtyIn" data-id="${i.id}"><button data-act="qty" data-id="${i.id}" data-d="1">+</button></div>
+    <div class="hint" style="text-align:center;margin:-8px 0 12px">${esc(p.u === 'Kg' ? 'kilos' : 'unidades')}</div>
+    <div class="field"><label>¿Dónde lo compras?</label></div>
+    <div class="sup-pick">${S.supers.map(s => { const x = m[s]; return `<button class="sp ${i.s === s ? 'on' : ''}" data-act="pickSup" data-id="${i.id}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="b num">${x ? usd(x.v) : '—'}</div><div class="c">${x ? (c && c.s === s ? '★ más barato' : fdate(x.f)) : 'sin precio'}</div></button>`; }).join('')}</div>
+    <div class="field" style="margin-top:14px"><label>Precio por ${p.u === 'Kg' ? 'kilo' : 'unidad'} ($)</label><input type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(i.v)}" data-chg="price" data-id="${i.id}"></div>
+    <div class="kv"><span class="muted">Subtotal</span><b class="num">${usd(i.v * i.q)}</b></div>
+    <div class="btns" style="margin-top:10px"><button class="btn danger" data-act="delItem" data-id="${i.id}">Quitar</button><button class="btn" style="flex:1" data-go="producto-${p.id || ''}" ${p.id ? '' : 'disabled'}>Ver precios</button><button class="btn primary" style="flex:1" data-act="closeSheet">Listo</button></div>`);
+}
+function shPrice(p, s) {
+  SHEET.live = false;
+  sheet('Registrar precio', `
+    <div class="field"><label>Producto</label><input id="spP" value="${esc(p || '')}" list="dlP"><datalist id="dlP">${S.productos.map(x => `<option value="${esc(x.n)}">`).join('')}</datalist></div>
+    <div class="field"><label>Supermercado</label><select id="spS">${S.supers.map(x => `<option ${x === s ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Precio $</label><input id="spV" type="text" inputmode="decimal" placeholder="Ej.: 0,00"></div><div class="field" style="flex:1"><label>Fecha</label><input id="spF" type="date" value="${todayISO()}"></div></div>
+    <div class="hint" id="spH" style="margin:-4px 0 12px"></div>
+    <button class="btn primary block big" data-act="savePrice">Guardar precio</button>`, { focus: p ? '#spV' : '#spP' });
+  const h = () => { const x = last($('#spP').value, $('#spS').value); $('#spH').textContent = x ? `Último: ${usd(x.v)} el ${fdate(x.f)}` : 'Sin precio previo aquí'; };
+  $('#spP').oninput = h; $('#spS').onchange = h; h();
+  $('#spV').onkeydown = e => { if (e.key === 'Enter') A.savePrice(); };
+}
+function shProd(id, name, then) {
+  SHEET.live = false;
+  const p = id ? S.productos.find(x => x.id === id) : null;
+  sheet(p ? 'Editar producto' : 'Nuevo producto', `
+    <div class="field"><label>Nombre</label><input id="ppN" value="${esc(p ? p.n : name || '')}" placeholder="Ej.: Arroz 1kg"></div>
+    <div class="field"><label>Unidad</label><div class="seg" style="margin:0"><button class="${!p || p.u !== 'Kg' ? 'on' : ''}" data-act="unit" data-u="Und">Por unidad</button><button class="${p && p.u === 'Kg' ? 'on' : ''}" data-act="unit" data-u="Kg">Por kilo</button></div></div>
+    <div class="field"><label>Categoría</label><div class="chips" style="flex-wrap:wrap">${S.cats.map(c => `<button class="chip ${(p ? p.cat : 'Otros') === c ? 'on' : ''}" data-act="pcatPick" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)}</button>`).join('')}</div></div>
+    ${p ? '<div class="hint" style="margin:-4px 0 12px">Si cambias el nombre, se actualiza también en el historial y en las listas.</div>' : ''}
+    <div class="btns">${p ? '<button class="btn danger" data-act="delProd" data-id="' + p.id + '">Eliminar</button>' : ''}<button class="btn primary big" style="flex:1" data-act="saveProd" data-id="${p ? p.id : ''}">Guardar</button></div>`, { focus: p ? null : '#ppN' });
+  SHEET.then = then || null;
+}
+function shToList(p) {
+  SHEET.live = false;
+  const act = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'activa'), tpl = S.listas.filter(l => l.tipo === 'plantilla');
+  sheet('Agregar a…', `${act.map(l => `<button class="opt" data-act="addTo" data-lid="${l.id}" data-p="${esc(p)}"><span class="ic">🛒</span><div><b>${esc(l.nombre)}</b><span>${itemsOf(l.id).length} productos</span></div></button>`).join('')}
+    ${tpl.map(l => `<button class="opt" data-act="addTo" data-lid="${l.id}" data-p="${esc(p)}"><span class="ic">📋</span><div><b>${esc(l.nombre)}</b><span>Plantilla · ${itemsOf(l.id).length} productos</span></div></button>`).join('')}
+    <button class="opt" data-act="addToNew" data-p="${esc(p)}"><span class="ic">＋</span><div><b>Nueva lista</b><span>Crear una lista con este producto</span></div></button>`);
+}
+function shListMenu(id) {
+  SHEET.live = false;
+  const l = S.listBy[id]; if (!l) return;
+  sheet(l.nombre, `
+    <div class="field"><label>Nombre</label><div style="display:flex;gap:8px"><input id="lmN" value="${esc(l.nombre)}"><button class="btn primary" data-act="rename" data-id="${id}">Guardar</button></div></div>
+    ${l.tipo === 'lista' ? `<button class="opt" data-act="saveTpl" data-id="${id}"><span class="ic">📋</span><div><b>Guardar como plantilla</b><span>Para reutilizar estos productos</span></div></button>` : `<button class="opt" data-act="useTpl" data-id="${id}"><span class="ic">🛒</span><div><b>Crear lista con esta plantilla</b><span>Con los precios más recientes</span></div></button>`}
+    <button class="opt" data-act="dup" data-id="${id}"><span class="ic">⧉</span><div><b>Duplicar</b><span>Copia con los mismos productos</span></div></button>
+    ${l.tipo === 'lista' && l.estado === 'activa' ? `<button class="opt" data-act="uncheckAll" data-id="${id}"><span class="ic">↺</span><div><b>Desmarcar todo</b><span>Sacar todo del carrito</span></div></button>` : ''}
+    <button class="opt" data-act="delList" data-id="${id}" style="color:var(--bad)"><span class="ic">🗑️</span><div><b>Eliminar ${l.tipo === 'plantilla' ? 'plantilla' : 'lista'}</b><span>No borra el historial de precios</span></div></button>`);
+}
+function shFinish(lid) {
+  SHEET.live = false;
+  const its = itemsOf(lid), done = its.filter(i => i.c), rest = its.filter(i => !i.c), t = S.config.tasaBs;
+  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + i.v * i.q; });
+  const tot = done.reduce((a, i) => a + i.v * i.q, 0), noPrice = done.filter(i => !i.v).length;
+  sheet('Terminar compra', `
+    ${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}
+    <div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:18px"><b>Total</b><b class="num">${usd(tot)}</b></div>${t ? `<div class="kv muted" style="padding-top:0"><span>En bolívares</span><span class="num">${bs(tot * t)}</span></div>` : ''}
+    <div class="hint" style="margin:8px 0 12px">Se guardarán ${done.length - noPrice} precios en el historial con la fecha de hoy.${noPrice ? ` ${noPrice} producto(s) sin precio no se guardan.` : ''}</div>
+    ${rest.length ? `<label class="opt" style="cursor:pointer"><input type="checkbox" id="fnCarry" checked style="width:22px;height:22px;accent-color:var(--brand)"><div><b>Pasar los ${rest.length} no comprados a una lista nueva</b><span>${rest.slice(0, 4).map(i => esc(i.p)).join(', ')}${rest.length > 4 ? '…' : ''}</span></div></label>` : ''}
+    <button class="btn primary block big" data-act="finishOk" data-id="${lid}">Terminar y guardar</button>`);
+}
+
+/* ---------------- acciones de la interfaz ---------------- */
+const A = {
+  closeSheet: () => closeSheet(),
+  back: () => { const r = route(); if (navStack > 0) history.back(); else go(r.v === 'producto' ? 'productos' : 'listas'); },
+  syncInfo() {
+    const st = STATUS;
+    const txt = !configured() ? 'La app aún no está conectada con Google Sheets. Todo se guarda en este dispositivo. Ve a Ajustes para pegar la URL de la Web App y la clave.'
+      : st.state === 'ok' ? 'Todo está al día con la hoja.' : st.state === 'busy' ? 'Enviando y recibiendo cambios…' : explain(st.code);
+    sheet('Sincronización', `<p style="margin-top:0">${esc(txt)}</p>${QUEUE.length ? `<p class="muted">${QUEUE.length} cambio(s) guardados aquí esperando enviarse.</p>` : ''}<div class="btns"><button class="btn" style="flex:1" id="siAj">Ir a Ajustes</button>${configured() ? '<button class="btn primary" style="flex:1" id="siRe">Reintentar</button>' : ''}</div>`);
+    $('#siAj').onclick = () => { closeSheet(); go('ajustes'); };
+    if ($('#siRe')) $('#siRe').onclick = () => { closeSheet(); sync(true); };
+  },
+  newList: () => shNewList(),
+  createList(d) { const n = clean($('#nlName').value) || 'Lista'; closeSheet(); const id = act('newLista', n, 'lista', d.from || null); UI.mode[id] = 'plan'; go('lista-' + id); },
+  newTpl() { const id = act('newLista', 'Nueva plantilla', 'plantilla', null); go('lista-' + id); setTimeout(() => shListMenu(id), 150); },
+  useTpl(d) { const t = S.listBy[d.id], dd = new Date(); closeSheet(); const id = act('newLista', `${t.nombre} ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', d.id); UI.mode[id] = 'plan'; toast('Lista creada desde la plantilla'); go('lista-' + id); },
+  repeat(d) { const t = S.listBy[d.id], dd = new Date(); const id = act('newLista', `${t.nombre.replace(/\s\d+\/\d+$/, '')} ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', d.id); UI.mode[id] = 'plan'; go('lista-' + id); },
+  reopen(d) { act('reopenLista', d.id); UI.mode[d.id] = 'shop'; },
+  mode(d) { UI.mode[d.id] = d.m; render(true); window.scrollTo(0, 0); },
+  listMenu: d => shListMenu(d.id),
+  rename(d) { act('renameLista', d.id, $('#lmN').value); closeSheet(); },
+  saveTpl(d) { const l = S.listBy[d.id]; closeSheet(); act('newLista', l.nombre.replace(/\s\d+\/\d+$/, ''), 'plantilla', d.id); toast('Guardada como plantilla ✓'); },
+  dup(d) { const l = S.listBy[d.id]; closeSheet(); const id = act('newLista', l.nombre + ' (copia)', l.tipo, d.id); go('lista-' + id); },
+  uncheckAll(d) { closeSheet(); itemsOf(d.id).filter(i => i.c).forEach(i => Act.itemUpdate(i.id, { c: false })); commit(); },
+  delList(d) { const l = S.listBy[d.id]; confirmBox('Eliminar', `¿Eliminar “${esc(l.nombre)}”? El historial de precios se conserva.`, 'Eliminar', () => { act('deleteLista', d.id); go(l.tipo === 'plantilla' ? 'plantillas' : 'listas'); }, true); },
+  addCat: d => liveSheet(shAddCat, d.lid, d.cat),
+  addProd(d) { act('itemAdd', d.lid, d.p, 1); if (!d.stay) { const q = $('#q'); if (q) { q.value = ''; drawSugg(); } toast('Agregado: ' + d.p); } },
+  createProd(d) { const lid = d.lid; shProd(null, d.p, name => { act('itemAdd', lid, name, 1); const q = $('#q'); if (q) q.value = ''; toast('Creado y agregado: ' + name); }); },
+  qty(d) { const i = S.items.find(x => x.id === d.id); if (!i) return; const nq = Math.round((i.q + +d.d) * 100) / 100; if (nq <= 0) { confirmBox('Quitar producto', `¿Quitar “${esc(i.p)}” de la lista?`, 'Quitar', () => act('itemDelete', i.id), true); return; } act('itemUpdate', i.id, { q: nq }); },
+  item: d => liveSheet(shItem, d.id),
+  pickSup(d) { const i = S.items.find(x => x.id === d.id), x = last(i.p, d.s); act('itemUpdate', d.id, { s: d.s, v: x ? x.v : i.v }); },
+  delItem(d) { closeSheet(); act('itemDelete', d.id); },
+  toggle(d) { const i = S.items.find(x => x.id === d.id); if (i) act('itemUpdate', d.id, { c: !i.c }); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { } },
+  stratToggle(d, e) { e.preventDefault(); UI.stratOpen = UI.stratOpen === d.id ? null : d.id; render(true); },
+  strat(d) { const before = listTotal(d.id); let r; try { r = Act.strategy(d.id, d.s); } catch (e) { return toast(e.message, true); } commit(); const diff = before - listTotal(d.id);
+    toast(r.moved ? `${r.moved} productos reasignados${Math.abs(diff) > 0.005 ? ` · ${diff > 0 ? 'ahorras ' + usd(diff) : '+' + usd(-diff)}` : ''}${r.kept ? ` · ${r.kept} se quedan donde estaban` : ''}` : 'La lista ya estaba así'); },
+  finish: d => shFinish(d.id),
+  finishOk(d) { const carry = $('#fnCarry') ? $('#fnCarry').checked : false; closeSheet(); let nid; try { nid = Act.finishLista(d.id, carry); } catch (e) { return toast(e.message, true); } commit(); toast('¡Compra guardada! Precios actualizados ✓'); if (nid) go('lista-' + nid); },
+  pcat(d) { UI.prodCat = d.cat; render(true); },
+  newProd: d => shProd(null, d && d.name),
+  editProd: d => shProd(d.id),
+  unit(d) { document.querySelectorAll('#shBody [data-act=unit]').forEach(b => b.classList.toggle('on', b.dataset.u === d.u)); },
+  pcatPick(d) { document.querySelectorAll('#shBody [data-act=pcatPick]').forEach(b => b.classList.toggle('on', b.dataset.cat === d.cat)); },
+  saveProd(d) {
+    const n = clean($('#ppN').value), u = (document.querySelector('#shBody [data-act=unit].on') || {}).dataset?.u || 'Und', c = (document.querySelector('#shBody [data-act=pcatPick].on') || {}).dataset?.cat || 'Otros';
+    const then = SHEET.then;
+    try { if (d.id) Act.editProducto(d.id, n, u, c); else Act.addProducto(n, u, c); } catch (e) { return toast(e.message, true); }
+    closeSheet(); commit(); toast('Guardado ✓'); if (then) then(n);
+  },
+  delProd(d) { const p = S.productos.find(x => x.id === d.id); confirmBox('Eliminar producto', `¿Eliminar “${esc(p.n)}” del catálogo? Su historial de precios se conserva.`, 'Eliminar', () => { act('deleteProducto', d.id); go('productos'); }, true); },
+  price: d => shPrice(d.p, d.s),
+  savePrice() {
+    let p = clean($('#spP').value), s = $('#spS').value, v = num($('#spV').value), f = $('#spF').value || todayISO();
+    if (!p || !(v > 0)) return toast('Completa producto y precio', true);
+    const ex = S.prodBy[key(p)];
+    try { if (ex) p = ex.n; else Act.addProducto(p, 'Und', 'Otros'); Act.addPrecio(p, s, v, f); } catch (e) { return toast(e.message, true); }
+    // actualiza el precio en las listas activas que lo tengan en ese supermercado
+    S.items.filter(i => key(i.p) === key(p) && i.s === s && !i.c && S.listBy[i.lid] && S.listBy[i.lid].estado === 'activa').forEach(i => Act.itemUpdate(i.id, { v }));
+    closeSheet(); commit(); toast('Precio guardado ✓');
+  },
+  delPrice(d) { confirmBox('Borrar precio', '¿Borrar este registro del historial?', 'Borrar', () => act('deletePrecio', d.id), true); },
+  toList: d => shToList(d.p),
+  addTo(d) { act('itemAdd', d.lid, d.p, 1); closeSheet(); toast(`Agregado a ${S.listBy[d.lid].nombre}`); },
+  addToNew(d) { const dd = new Date(); const id = act('newLista', `Mercado ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', null); act('itemAdd', id, d.p, 1); closeSheet(); go('lista-' + id); },
+  ajShow() { const k = $('#ajKey'); k.type = k.type === 'password' ? 'text' : 'password'; },
+  ajSave() { SET = { url: clean($('#ajUrl').value), key: clean($('#ajKey').value) }; LS.set('settings', SET); if (!configured()) return toast('Escribe la URL y la clave', true); lastVersion = ''; save(); toast('Conectando…'); sync(true); },
+  ajNow: () => sync(true),
+  ajOff(d, e) { e.preventDefault(); confirmBox('Desconectar', 'Este dispositivo dejará de sincronizar. Los datos se quedan aquí.', 'Desconectar', () => { SET = { url: '', key: '' }; LS.set('settings', SET); setStatus('local'); render(true); }); },
+  async ajRates() { Act.setConfig('tasaBs', num($('#ajT').value)); Act.setConfig('tasaUSDT', num($('#ajU').value)); commit(); toast('Tasas guardadas ✓'); },
+  addSup() { const n = $('#ajSup').value; try { Act.addSuper(n); } catch (e) { return toast(e.message, true); } commit(); },
+  delSup(d) { confirmBox('Quitar supermercado', `¿Quitar ${esc(d.s)}? Su historial de precios se conserva.`, 'Quitar', () => act('deleteSuper', d.s), true); },
+  xlsx: () => exportXLSX().catch(e => toast(e.message, true)),
+  csv: () => exportCSV(),
+  ajReset() { confirmBox('Volver a descargar', `Se borrará la copia de este dispositivo${QUEUE.length ? ' y se perderán ' + QUEUE.length + ' cambio(s) sin enviar' : ''}.${configured() ? ' Luego se descarga todo de la hoja.' : ' Como no está conectada, la app quedará vacía.'}`, 'Borrar y descargar', () => {
+    DB = emptyDB(); QUEUE = []; SYNCED = toSets({}); lastVersion = ''; save(); buildS(); render(true); sync(true); }, true); }
+};
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); const a = e.target.closest('[data-act]');
+  if (a && (!g || g.contains(a))) { const f = A[a.dataset.act]; if (f) { f({ ...a.dataset }, e); return; } }
+  if (g) { closeSheet(); go(g.dataset.go); }
+});
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset && t.dataset.chg; if (!k) return;
+  if (k === 'price') act('itemUpdate', t.dataset.id, { v: num(t.value) });
+  if (k === 'qtyIn') { const q = num(t.value); if (q > 0) act('itemUpdate', t.dataset.id, { q }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.chg) e.target.blur(); if (e.key === 'Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
+
+/* ---------------- exportar / importar ---------------- */
 function loadXLSX() {
   if (window.XLSX) return Promise.resolve();
-  return new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-    s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar SheetJS (¿sin internet?)'));
-    document.head.appendChild(s);
-  });
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar SheetJS (¿sin internet?)')); document.head.appendChild(s); });
 }
-function downloadBlob(blob, name) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
+function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 async function exportXLSX() {
   await loadXLSX();
-  const wb = XLSX.utils.book_new();
-  const comp = S.productos.slice().sort((a, b) => a.n.localeCompare(b.n)).map(p => {
-    const o = { Producto: p.n, Unidad: p.u }; S.supers.forEach(s => { const x = last(p.n, s); o[s] = x ? x.v : ''; });
-    const c = cheapest(p.n); o['Más barato'] = c ? c.s : ''; o['Precio mínimo'] = c ? c.v : ''; return o;
-  });
-  const add = (name, rows) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{}]), name);
-  add('Comparativa', comp);
+  const wb = XLSX.utils.book_new(), add = (n, rows) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{}]), n);
+  add('Comparativa', S.productos.slice().sort((a, b) => (S.cats.indexOf(a.cat) - S.cats.indexOf(b.cat)) || a.n.localeCompare(b.n)).map(p => { const o = { Categoría: p.cat, Producto: p.n, Unidad: p.u }; S.supers.forEach(s => { const x = last(p.n, s); o[s] = x ? x.v : ''; }); const c = cheapest(p.n); o['Más barato'] = c ? c.s : ''; o['Precio mínimo'] = c ? c.v : ''; return o; }));
   add('Precios', S.precios.slice().sort((a, b) => a.f < b.f ? 1 : -1).map(r => ({ Fecha: r.f, Producto: r.p, Supermercado: r.s, Precio: r.v })));
-  add('Lista', S.lista.map(r => ({ Producto: r.p, Cantidad: r.q, Supermercado: r.s, Precio: r.v, Subtotal: Math.round(r.v * r.q * 100) / 100, Comprado: r.c ? 'Sí' : 'No' })));
-  add('Compras', S.compras.map(c => ({ Fecha: c.f, Supermercado: c.s, Items: c.items, 'Total USD': c.usd, 'Tasa Bs': c.tasa, 'Total Bs': c.bs })));
-  add('Productos', S.productos.map(p => ({ Producto: p.n, Unidad: p.u })));
+  add('Listas', S.listas.map(l => ({ Lista: l.nombre, Tipo: l.tipo, Estado: l.estado, Creada: l.fecha, Cerrada: l.cerradaEn, 'Total USD': l.usd || Math.round(listTotal(l.id) * 100) / 100, 'Total Bs': l.bs || '' })));
+  add('Productos de listas', S.items.map(i => ({ Lista: (S.listBy[i.lid] || {}).nombre || '', Producto: i.p, Cantidad: i.q, Supermercado: i.s, Precio: i.v, Subtotal: Math.round(i.v * i.q * 100) / 100, Comprado: i.c ? 'Sí' : 'No' })));
+  add('Productos', S.productos.map(p => ({ Producto: p.n, Unidad: p.u, Categoría: p.cat })));
   XLSX.writeFile(wb, `mercado_${todayISO()}.xlsx`);
 }
 function exportCSV() {
   const q = v => { const s = String(v ?? ''); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const lines = [['fecha', 'producto', 'supermercado', 'precio'].join(',')].concat(
-    S.precios.slice().sort((a, b) => a.f < b.f ? 1 : -1).map(r => [r.f, r.p, r.s, r.v].map(q).join(',')));
+  const lines = ['fecha,producto,supermercado,precio'].concat(S.precios.slice().sort((a, b) => a.f < b.f ? 1 : -1).map(r => [r.f, r.p, r.s, r.v].map(q).join(',')));
   downloadBlob(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }), `precios_${todayISO()}.csv`);
 }
 const ALIAS = {
   producto: ['producto', 'productos', 'product', 'nombre', 'name', 'articulo', 'item'],
   supermercado: ['supermercado', 'super', 'store', 'tienda', 'market', 'supermarket', 'comercio'],
   precio: ['precio', 'price', 'monto', 'amount', 'costo', 'cost', 'valor'],
-  fecha: ['fecha', 'date', 'dia'],
-  unidad: ['unidad', 'unit', 'und', 'medida'],
-  cantidad: ['cantidad', 'cant', 'qty', 'quantity']
+  fecha: ['fecha', 'date', 'dia'], unidad: ['unidad', 'unit', 'und', 'medida'],
+  cantidad: ['cantidad', 'cant', 'qty', 'quantity'], categoria: ['categoria', 'category', 'rubro', 'seccion']
 };
 const normH = h => String(h ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
+const HEADER_WORDS = new Set(Object.values(ALIAS).flat());
 function mapHeaders(row) {
   const cand = {};
   row.forEach((h, i) => { const n = normH(h); for (const [k, al] of Object.entries(ALIAS)) if (al.includes(n)) (cand[k] = cand[k] || []).push(i); });
-  if (!cand.producto) return {};
+  if (!cand.producto) return null;
   const m = {}, pi = cand.producto[0]; m.producto = pi;
-  // si un nombre de columna se repite, se usa el más cercano a "producto"
   Object.keys(cand).forEach(k => { if (k !== 'producto') m[k] = cand[k].slice().sort((a, b) => Math.abs(a - pi) - Math.abs(b - pi))[0]; });
   return m;
 }
-const HEADER_WORDS = new Set(Object.values(ALIAS).flat());
 async function importFile(file) {
   await loadXLSX();
   const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
-  let nP = 0, nH = 0, nL = 0, dup = 0;
+  let nP = 0, nH = 0, nL = 0, dup = 0, newList = null;
   const knownSup = new Set(S.supers.map(key));
+  const existing = new Set(Object.values(DB.precios).map(r => [normDate(r.fecha), key(r.producto), key(r.supermercado), num(r.precio)].join('|')));
   wb.SheetNames.forEach(sn => {
     const grid = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: true });
     let hi = -1, m = null;
-    for (let i = 0; i < Math.min(grid.length, 15); i++) { const mm = mapHeaders(grid[i]); if (mm.producto !== undefined) { hi = i; m = mm; break; } }
+    for (let i = 0; i < Math.min(grid.length, 15); i++) { const mm = mapHeaders(grid[i] || []); if (mm) { hi = i; m = mm; break; } }
     if (hi < 0) return;
     const kind = m.cantidad !== undefined ? 'lista' : m.precio !== undefined && m.supermercado !== undefined ? 'precios' : 'productos';
-    const existing = new Set(Object.values(DB.precios).map(r => [normDate(r.fecha), key(r.producto), key(r.supermercado), num(r.precio)].join('|')));
     grid.slice(hi + 1).forEach(row => {
       const p = clean(row[m.producto]); if (!p || HEADER_WORDS.has(normH(p))) return;
       if (kind === 'lista' && !(num(row[m.cantidad]) > 0)) return;
       let prod = findBy('productos', 'nombre', p);
-      if (!prod) { put('productos', { id: uid('PR'), nombre: p, unidad: m.unidad !== undefined ? (clean(row[m.unidad]) || 'Und') : 'Und' }); nP++; prod = findBy('productos', 'nombre', p); }
+      if (!prod) { prod = put('productos', { id: uid('PR'), nombre: p, unidad: m.unidad !== undefined ? (clean(row[m.unidad]) || 'Und') : 'Und', categoria: m.categoria !== undefined ? (clean(row[m.categoria]) || 'Otros') : 'Otros' }); nP++; }
       let s = m.supermercado !== undefined ? clean(row[m.supermercado]).toUpperCase() : '';
       if (HEADER_WORDS.has(normH(s))) s = '';
       if (s && !knownSup.has(key(s))) { Act.addSuper(s); knownSup.add(key(s)); }
       if (kind === 'precios') {
         const v = num(row[m.precio]); if (!(v > 0) || !s) return;
-        const f = (m.fecha !== undefined && normDate(row[m.fecha])) || todayISO();
-        const k = [f, key(prod.nombre), key(s), v].join('|'); if (existing.has(k)) { dup++; return; }
-        existing.add(k); put('precios', { id: uid('H'), fecha: f, producto: prod.nombre, supermercado: s, precio: v }); nH++;
+        const f = (m.fecha !== undefined && normDate(row[m.fecha])) || todayISO(), k = [f, key(prod.nombre), key(s), v].join('|');
+        if (existing.has(k)) { dup++; return; } existing.add(k);
+        put('precios', { id: uid('H'), fecha: f, producto: prod.nombre, supermercado: s, precio: v }); nH++;
       } else if (kind === 'lista') {
-        put('lista', { id: uid('L'), producto: prod.nombre, cantidad: num(row[m.cantidad]) || 1, supermercado: s, precio: m.precio !== undefined ? num(row[m.precio]) : 0, comprado: false }); nL++;
+        if (!newList) { const d = new Date(); newList = uid('L'); put('listas', { id: newList, nombre: `Importada ${d.getDate()}/${d.getMonth() + 1}`, tipo: 'lista', estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' }); }
+        put('items', { id: uid('I'), listaId: newList, producto: prod.nombre, cantidad: num(row[m.cantidad]) || 1, supermercado: s, precio: m.precio !== undefined ? num(row[m.precio]) : 0, comprado: false }); nL++;
       }
     });
   });
-  commit();
-  const msg = `Importado: ${nP} productos nuevos, ${nH} precios, ${nL} en la lista${dup ? ` (${dup} precios repetidos omitidos)` : ''}.`;
-  lastImportMsg = msg; if ($('#ajImp')) $('#ajImp').textContent = msg; toast(msg);
+  lastImportMsg = `Importado: ${nP} productos nuevos, ${nH} precios${nL ? `, ${nL} productos en una lista nueva` : ''}${dup ? ` (${dup} precios repetidos omitidos)` : ''}.`;
+  commit(); toast(lastImportMsg);
 }
 
-/* ---------------- Estado de sincronización (tocable) ---------------- */
-$('#sync').onclick = () => {
-  const st = STATUS;
-  const txt = !configured() ? 'La app aún no está conectada con Google Sheets. Todo se guarda en este dispositivo. Ve a Ajustes para pegar la URL de la Web App y la clave.'
-    : st.state === 'ok' ? 'Todo está al día con la hoja.' : st.state === 'busy' ? 'Enviando y recibiendo cambios…' : explain(st.code);
-  modal(`<h3>Sincronización</h3><p>${esc(txt)}</p>${QUEUE.length ? `<p class="muted">${QUEUE.length} cambio(s) guardados en este dispositivo esperando enviarse.</p>` : ''}
-    <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cerrar</button><button class="btn" id="mAj">Ir a Ajustes</button>${configured() ? '<button class="btn primary" id="mOk">Reintentar</button>' : ''}</div>`);
-  $('#mAj').onclick = () => { closeModal(); go('ajustes'); };
-  if ($('#mOk')) $('#mOk').onclick = () => { closeModal(); sync(true); };
-};
+let toastT;
+function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = 'toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 2600); }
 
-/* ---------------- Espaciador para la barra inferior ---------------- */
-function fitSpacer() {
-  const nav = $('#nav'), ft = $('#footer'), sp = $('#spacer');
-  const navFixed = getComputedStyle(nav).position === 'fixed';
-  const navH = navFixed ? nav.getBoundingClientRect().height : 0;
-  ft.style.bottom = navH + 'px';
-  const ftH = ft.classList.contains('on') ? ft.getBoundingClientRect().height : 0;
-  sp.style.height = Math.ceil(navH + ftH + 16) + 'px';
-}
-window.addEventListener('resize', fitSpacer);
-if (window.ResizeObserver) { const ro = new ResizeObserver(fitSpacer); ro.observe($('#nav')); ro.observe($('#footer')); }
-
-/* ---------------- Inicio ---------------- */
+/* ---------------- inicio ---------------- */
 if (DEMO_SEED) $('#demoBanner').style.display = 'block';
-buildS(); derive(); renderAll();
+buildS();
+if (!location.hash) history.replaceState(null, '', '#listas');
+render(true);
 setStatus(configured() ? 'busy' : 'local');
 if (!configured() && !S.productos.length) setTimeout(() => { go('ajustes'); toast('Conecta tu Google Sheet para empezar'); }, 300);
 sync(true);
