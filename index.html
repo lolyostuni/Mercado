@@ -93,8 +93,8 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
 .search{position:relative}
 .search input{padding-left:40px;border-radius:14px;height:48px;box-shadow:var(--shadow);border-color:transparent}
 .search svg{position:absolute;left:13px;top:14px;width:20px;height:20px;color:var(--muted)}
-#sugg{position:absolute;left:0;right:0;top:54px;z-index:15;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);overflow:hidden;display:none;max-height:56vh;overflow-y:auto}
-#sugg.on{display:block}
+#sugg,.sgbox{position:absolute;left:0;right:0;top:54px;z-index:15;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);overflow:hidden;display:none;max-height:56vh;overflow-y:auto}
+#sugg.on,.sgbox.on{display:block}
 .sg{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
 .sg:first-child{border-top:0}
 .sg:active,.sg.hl{background:var(--soft)}
@@ -111,7 +111,7 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
 .ck{width:28px;height:28px;border-radius:9px;border:2px solid #c7cdc5;background:#fff;display:grid;place-items:center;flex:none;padding:0}
 .ck.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .ck svg{width:16px;height:16px}
-.it.done .nm{text-decoration:line-through;color:var(--muted)}
+.it.done .nm{color:#9aa19c}
 .pin{width:92px;text-align:right;padding:9px 10px;font-weight:600;flex:none}
 .strat{padding:4px 0}
 .so{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
@@ -178,7 +178,70 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
 .demo{background:var(--warn-2);color:var(--warn);font-size:12.5px;text-align:center;padding:6px 10px}
 .hint{font-size:13px;color:var(--muted);margin:6px 4px 0}
 .kv{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.itw.open{background:var(--soft)}
+.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.twobtn .newbtn{padding:14px 12px;font-size:15.5px;gap:9px}
+.twobtn .newbtn i{width:30px;height:30px;font-size:18px;flex:none}
+.newbtn.flash{color:#9a5b00;border-color:#e8cf9c}
+.newbtn.flash i{background:#f59e0b}
+.sw{display:flex;flex-wrap:wrap;gap:9px}
+.swc{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;position:relative;overflow:hidden}
+.swc.on{box-shadow:0 0 0 2px var(--ink)}
+.swc.custom{background:conic-gradient(#ef4444,#f59e0b,#22c55e,#06b6d4,#3b82f6,#a855f7,#ef4444);cursor:pointer}
+.swc.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sp-prev{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--soft);border-radius:12px}
+.tplnote.dirty{background:#fdecea;color:var(--bad);border-color:#f5c2bd}
+.fbtns{display:flex;gap:6px;flex:none}
+.btn.sm{padding:10px 11px;font-size:14.5px;border-radius:11px}
+.tplnote{background:#fff7e6;color:#8a5a00;border:1px solid #f3dfb5;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 12px}
+.pauto{display:inline-block;min-width:60px;padding:6px 4px;font-weight:650;font-size:15px;text-align:right}
+.rm{border:0;background:transparent;color:#b0b6b1;font-size:12px;padding:4px 0 0;display:block;margin-left:auto}
+.rm:active{color:var(--bad)}
+.sortbar{display:flex;align-items:center;gap:6px;margin:14px 2px 2px;font-size:13px;flex-wrap:wrap}
+.chip.sm{padding:5px 11px;font-size:13px}
+.mv{display:flex;flex-direction:column;gap:3px;flex:none}
+.mv button{border:0;background:var(--brand-2);color:var(--brand);width:34px;height:24px;border-radius:7px;font-size:11px}
+.mv button:disabled{opacity:.3}
+textarea.notes{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15.5px;resize:vertical;background:#fff}
+textarea.notes:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(--brand)}
+.brand{display:inline-block;border:0;background:transparent;padding:1px 0 0;margin:0;font-size:12.5px;color:var(--muted);text-align:left;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand.add{color:#b0b6b1;font-size:12px}
+.it.done .brand{opacity:.8}
+.ctl{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0}
+.ctl .x{color:var(--muted);font-size:12px;white-space:nowrap}
+.it .end{min-width:58px}
+.step.sm{border-radius:10px}
+.step.sm button{width:28px;height:32px;font-size:17px}
+.step.sm input{width:32px;border:0;background:transparent;text-align:center;font-weight:700;padding:6px 0;font-size:15px}
+.pin.sm{width:68px;padding:6px 8px;font-size:15px;border-radius:10px;text-align:right}
+.it .end .tot{font-weight:750;font-size:15.5px}
+.it.done .ctl,.it.done .end{opacity:.75}
+.here{display:flex;align-items:center;gap:10px;margin:12px 2px 10px;font-weight:650;font-size:14.5px}
+.here select{flex:1;padding:9px 10px;font-weight:650}
+.itw + .itw{border-top:1px solid var(--line)}
+.itw .row{border-top:0}
+
+.tg{border:0;background:var(--soft);width:34px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none;margin-left:-4px;transition:transform .15s}
+.tg svg{width:18px;height:18px}
+.itw.open .tg{transform:rotate(180deg);background:var(--brand-2);color:var(--brand)}
+.it .end .proj,.proj{font-size:11.5px;color:var(--muted);text-decoration:line-through}
+.xp{padding:2px 14px 12px;animation:fade .15s}
+.xh{font-size:12.5px;font-weight:700;margin:2px 2px 8px}
+.xh .muted{font-weight:500}
+.xs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.xs .sp{padding:9px 10px}
+.xs .sp .b{font-size:16px}
+.xs select.more{font-size:13.5px;color:var(--muted);min-height:58px}
+.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.step.big{width:100%;justify-content:space-between;background:#fff}
+.step.big input{border:0;width:60px;text-align:center;font-weight:700;padding:8px 0;background:transparent}
+.xf{display:flex;align-items:center;gap:4px;margin-top:10px}
+.seg.mini{padding:2px;border-radius:10px}
+.seg.mini button{padding:5px 9px;font-size:12.5px;border-radius:8px;white-space:nowrap}
+.sumc .kv{font-size:14.5px;padding:4px 0}
+@media (max-width:380px){ #tabbar a{font-size:10.5px} }
 @media (min-width:760px){
+  .xs{grid-template-columns:repeat(4,1fr)}
   #sheet .panel{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px;max-height:86vh;animation:fade .18s}
   #sheet .grab{display:none}
   .pgrid{grid-template-columns:repeat(3,1fr)}
@@ -193,6 +256,7 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
 <nav id="tabbar"><div class="in">
   <a href="#listas" data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Listas</a>
   <a href="#plantillas" data-tab="plantillas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></svg>Plantillas</a>
+  <a href="#historial" data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Historial</a>
   <a href="#productos" data-tab="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.5"/></svg>Productos</a>
   <a href="#ajustes" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Ajustes</a>
 </div></nav>
@@ -205,11 +269,12 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
    MERCADO v3 · listas, plantillas y comparación de precios
    Datos en Google Sheets (Code.gs como Web App) + respaldo local
    ========================================================== */
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.8.1';
 const API_REQUIRED = 3;
 const DEMO_SEED = null;   // solo la vista previa trae datos de ejemplo
 const TABLES = ['productos', 'supermercados', 'precios', 'listas', 'items'];
-const CATS = [['Frutas y verduras', '🥬'], ['Carnes', '🥩'], ['Lácteos y huevos', '🥛'], ['Panadería', '🍞'], ['Víveres', '🍚'], ['Desayuno', '☕'], ['Condimentos y salsas', '🧂'], ['Repostería', '🧁'], ['Snacks', '🍪'], ['Bebidas', '🥤'], ['Limpieza', '🧽'], ['Higiene personal', '🧴'], ['Hogar', '🏠'], ['Otros', '📦']];
+const CATS = [['Frescos', '🥬'], ['Despensa', '🥫'], ['Bebidas', '🥤'], ['Limpieza y hogar', '🧽'], ['Cuidado personal', '🧴'], ['Otros', '📦']];
+const CAT_MAP = { 'Frutas y verduras': 'Frescos', 'Carnes': 'Frescos', 'Lácteos y huevos': 'Frescos', 'Panadería': 'Frescos', 'Víveres': 'Despensa', 'Desayuno': 'Despensa', 'Condimentos y salsas': 'Despensa', 'Repostería': 'Despensa', 'Snacks': 'Despensa', 'Limpieza': 'Limpieza y hogar', 'Hogar': 'Limpieza y hogar', 'Higiene personal': 'Cuidado personal' };
 const CAT_ICON = Object.fromEntries(CATS);
 const PALETTE = ['#1f7a4d', '#2563eb', '#d97706', '#9333ea', '#dc2626', '#0891b2', '#db2777', '#65a30d', '#475569', '#ca8a04'];
 const CHEAP = '__CHEAP__';
@@ -251,6 +316,7 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
   more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   chev: '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -270,6 +336,25 @@ try { if (!localStorage.getItem('mercado3.settings')) { const old = JSON.parse(l
 let lastVersion = LS.get('version', ''), lastSyncAt = LS.get('lastSyncAt', 0);
 if (!DB) { DB = emptyDB(); if (DEMO_SEED) { TABLES.forEach(t => (DEMO_SEED[t] || []).forEach(r => DB[t][r.id] = { ...r })); CFG = { ...DEMO_SEED.config }; } }
 TABLES.forEach(t => DB[t] = DB[t] || {});
+const NAME_FIX = {"Arroz 2kg": "Arroz 2 kg", "Azúcar Morena": "Azúcar morena", "Bandeja Chorizo": "Bandeja de chorizo", "Bandeja chorizo (ajo)": "Bandeja de chorizo (ajo)", "Cacao en Polvo": "Cacao en polvo", "Calabacin": "Calabacín", "Carne Molida": "Carne molida", "Crema de Arroz": "Crema de arroz", "Crema de Galleta": "Crema de galleta", "Esencia de Vainilla": "Esencia de vainilla", "Galletas de Soda": "Galletas de soda", "Limon": "Limón", "Mantequilla de Maní": "Mantequilla de maní", "Pan Árabe": "Pan árabe", "Papel tóale": "Papel higiénico", "Pimenton Rojo": "Pimentón rojo", "Pimenton verde": "Pimentón verde", "Polvo para Hornear": "Polvo para hornear", "Salsa de Soya": "Salsa de soya", "Sardinas en Lata": "Sardinas en lata", "Shampoo Marco": "Champú Marco", "Sirope de Maple": "Sirope de maple", "Yogurt": "Yogur", "Zahanoria": "Zanahoria", "Maiz": "Maíz", "Leche en Polvo Holland Horizon": "Leche en polvo Holland Horizon", "Maíz Enlatado": "Maíz enlatado", "Mezcla de Hortalizas": "Mezcla de hortalizas", "Leche Condensada": "Leche condensada", "Te de Manzanilla": "Té de manzanilla", "Gotas de Chocolate": "Gotas de chocolate", "Maní con Ajonjolí": "Maní con ajonjolí", "Maní Garrapiñado": "Maní garrapiñado", "Hisopos Chicho 300und": "Hisopos Chicho 300 und", "Bolsas 3Kg 100und": "Bolsas 3 kg 100 und", "Margarina 1kg": "Margarina 1 kg", "Cereal 300g": "Cereal 300 g", "Jabón para piso La Boom (3.78L)": "Jabón para piso La Boom (3,78 L)", "Jabón Arm & Hammer 1.34 L": "Jabón Arm & Hammer 1,34 L"};
+const SUPER_FIX = { 'PLAN SUAREZ': 'PLAN SUÁREZ', 'PARAMO': 'PÁRAMO' };
+const SUPER_COLORS = { 'RIO SUPERMARKET': '#16a34a', 'RÍO SUPERMARKET': '#16a34a', 'PLAN SUÁREZ': '#2563eb', 'FORUM': '#0ea5e9', 'PÁRAMO': '#ea580c', 'GAMA': '#9333ea', 'MUNDO REPOSTERO': '#db2777', 'PLAZAS': '#dc2626' };
+const cap = s => { s = clean(s); return s ? s.charAt(0).toLocaleUpperCase('es') + s.slice(1) : s; };
+function migrateNames() {                // ortografía de nombres guardados y colores iniciales de los supermercados
+  let n = 0;
+  Object.values(DB.productos).forEach(r => {
+    const want = NAME_FIX[clean(r.nombre)] || cap(r.nombre);
+    if (want !== r.nombre && !Object.values(DB.productos).some(x => x !== r && key(x.nombre) === key(want) && key(want) !== key(r.nombre))) { try { Act.editProducto(r.id, want, r.unidad, r.categoria); n++; } catch (e) { } }
+  });
+  Object.values(DB.supermercados).forEach(r => { const f = SUPER_FIX[clean(r.nombre)]; if (f && !findBy('supermercados', 'nombre', f)) { try { Act.renameSuper(r.nombre, f); n++; } catch (e) { } } });
+  if (!Object.values(DB.supermercados).some(r => r.color)) Object.values(DB.supermercados).forEach(r => { const c = SUPER_COLORS[clean(r.nombre)]; if (c) { put('supermercados', { ...r, color: c }); n++; } });
+  return n;
+}
+function migrateCats() {
+  let n = 0;
+  Object.values(DB.productos).forEach(r => { const nc = CAT_MAP[clean(r.categoria)]; if (nc) { put('productos', { ...r, categoria: nc }); n++; } });
+  return n;
+}
 function save() {
   LS.set('db', DB); LS.set('cfg', CFG); LS.set('queue', QUEUE); LS.set('version', lastVersion); LS.set('lastSyncAt', lastSyncAt);
   LS.set('synced', Object.fromEntries(TABLES.map(t => [t, [...SYNCED[t]]])));
@@ -283,17 +368,19 @@ function buildS() {
   S = {
     productos: Object.values(DB.productos).map(r => ({ id: r.id, n: clean(r.nombre), u: r.unidad || 'Und', cat: clean(r.categoria) || 'Otros' })).filter(x => x.n).sort((a, b) => a.n.localeCompare(b.n)),
     supers: sup.map(r => clean(r.nombre)),
-    precios: Object.values(DB.precios).map(r => ({ id: r.id, f: normDate(r.fecha), p: clean(r.producto), s: clean(r.supermercado), v: num(r.precio) })).filter(r => r.p && r.v > 0),
-    listas: Object.values(DB.listas).map(r => ({ id: r.id, nombre: clean(r.nombre) || 'Lista', tipo: r.tipo === 'plantilla' ? 'plantilla' : 'lista', estado: r.estado === 'cerrada' ? 'cerrada' : 'activa', fecha: normDate(r.fecha), cerradaEn: normDate(r.cerradaEn), usd: num(r.totalUSD), tasa: num(r.tasa), bs: num(r.totalBs) })),
-    items: Object.values(DB.items).map(r => ({ id: r.id, lid: String(r.listaId), p: clean(r.producto), q: num(r.cantidad) || 1, s: clean(r.supermercado), v: num(r.precio), c: isTrue(r.comprado) })).filter(r => r.p),
+    precios: Object.values(DB.precios).map(r => ({ id: r.id, f: normDate(r.fecha), p: clean(r.producto), s: clean(r.supermercado), v: num(r.precio), m: clean(r.marca) })).filter(r => r.p && r.v > 0),
+    listas: Object.values(DB.listas).map(r => ({ id: r.id, nombre: clean(r.nombre) || 'Lista', proj: num(r.totalProyectado), rapida: isTrue(r.rapida), sa: clean(r.superActual), tipo: ['plantilla', 'receta'].includes(r.tipo) ? r.tipo : 'lista', notas: String(r.notas ?? ''), estado: r.estado === 'cerrada' ? 'cerrada' : 'activa', fecha: normDate(r.fecha), cerradaEn: normDate(r.cerradaEn), usd: num(r.totalUSD), tasa: num(r.tasa), bs: num(r.totalBs) })),
+    items: Object.values(DB.items).map(r => ({ id: r.id, lid: String(r.listaId), p: clean(r.producto), q: num(r.cantidad) || 1, s: clean(r.supermercado), v: num(r.precio), r: num(r.precioReal), m: clean(r.marca), o: r.orden === '' || r.orden == null ? null : num(r.orden), c: isTrue(r.comprado) })).filter(r => r.p),
     config: { tasaBs: num(CFG.tasaBs), tasaUSDT: num(CFG.tasaUSDT) }
   };
+  S.supCol = {}; sup.forEach(r => { if (/^#[0-9a-f]{6}$/i.test(clean(r.color))) S.supCol[clean(r.nombre)] = clean(r.color); });
   S.prodBy = {}; S.productos.forEach(p => S.prodBy[key(p.n)] = p);
   S.itemsBy = {}; S.items.forEach(i => (S.itemsBy[i.lid] = S.itemsBy[i.lid] || []).push(i));
   S.listBy = {}; S.listas.forEach(l => S.listBy[l.id] = l);
   S.cats = CATS.map(c => c[0]).concat([...new Set(S.productos.map(p => p.cat))].filter(c => !CAT_ICON[c]));
   L = {};
-  S.precios.slice().sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0).forEach(r => { const k = key(r.p); (L[k] = L[k] || {})[r.s] = { v: r.v, f: r.f }; });
+  S.precios.slice().sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0).forEach(r => { const k = key(r.p); (L[k] = L[k] || {})[r.s] = { v: r.v, f: r.f, m: r.m }; });
+  S.items.forEach(i => { const l = S.listBy[i.lid]; if (l && l.tipo !== 'lista') { const x = (L[key(i.p)] || {})[i.s]; if (x) { i.v = x.v; i.auto = true; } } });
 }
 const last = (p, s) => (L[key(p)] || {})[s];
 function cheapest(p) {
@@ -303,8 +390,27 @@ function cheapest(p) {
 }
 const prodOf = p => S.prodBy[key(p)] || { n: p, u: 'Und', cat: 'Otros' };
 const catIcon = c => CAT_ICON[c] || '📦';
-const supColor = s => { const i = S.supers.indexOf(s); return i < 0 ? '#a1a1aa' : PALETTE[i % PALETTE.length]; };
+const supColor = s => { if (S.supCol[s]) return S.supCol[s]; const i = S.supers.indexOf(s); return i < 0 ? '#a1a1aa' : PALETTE[i % PALETTE.length]; };
 const itemsOf = lid => S.itemsBy[lid] || [];
+const realP = i => i.r || i.v;
+function brandsOf(p) {                 // marcas usadas antes para un producto, la más reciente primero
+  const seen = new Map();
+  S.precios.filter(r => key(r.p) === key(p) && r.m).sort((a, b) => a.f < b.f ? 1 : -1).forEach(r => { if (!seen.has(key(r.m))) seen.set(key(r.m), r.m); });
+  S.items.filter(i => key(i.p) === key(p) && i.m).forEach(i => { if (!seen.has(key(i.m))) seen.set(key(i.m), i.m); });
+  return [...seen.values()];
+}
+const MEAT = /\b(carne|bistec|bistek|molida|chuleta|chuletas|pollo|cerdo|costilla|costillas|lomo|pechuga|muslo|muslos|solomo|pulpa|res|pescado|milanesa|higado|asado|ganso|falda|punta)\b/;
+const isMeat = p => MEAT.test(fold(p));
+const brandWord = p => isMeat(p) ? 'corte' : 'marca';
+const brandIcon = p => isMeat(p) ? '🔪' : '🏷️';
+const byAZ = (a, b) => a.p.localeCompare(b.p, 'es', { sensitivity: 'base' });
+const myOrder = its => its.slice().sort((a, b) => ((a.o ?? 1e9) - (b.o ?? 1e9)) || byAZ(a, b));
+const brandAt = (p, s) => { const x = last(p, s); return x && x.m ? x.m : ''; };
+function hereOf(l) {
+  if (l.sa && S.supers.includes(l.sa)) return l.sa;
+  const cnt = {}; itemsOf(l.id).forEach(i => { if (i.s) cnt[i.s] = (cnt[i.s] || 0) + 1; });
+  return Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || S.supers[0] || '';
+}
 const listTotal = (lid, onlyDone) => itemsOf(lid).reduce((a, i) => a + (onlyDone && !i.c ? 0 : i.v * i.q), 0);
 
 /* ---------------- acciones (local + cola) ---------------- */
@@ -318,12 +424,12 @@ function bestFor(p, prefer) {           // supermercado y precio sugeridos para 
 }
 const Act = {
   addProducto(n, u, cat) {
-    n = clean(n); if (!n) fail('Escribe el nombre del producto');
+    n = cap(n); if (!n) fail('Escribe el nombre del producto');
     if (findBy('productos', 'nombre', n)) fail('Ese producto ya existe');
     return put('productos', { id: uid('PR'), nombre: n, unidad: u || 'Und', categoria: cat || 'Otros' });
   },
   editProducto(id, n, u, cat) {
-    n = clean(n); const r = DB.productos[id]; if (!r) fail('Producto no encontrado'); if (!n) fail('Escribe el nombre');
+    n = cap(n); const r = DB.productos[id]; if (!r) fail('Producto no encontrado'); if (!n) fail('Escribe el nombre');
     const old = r.nombre;
     if (key(n) !== key(old) && findBy('productos', 'nombre', n)) fail('Ya existe un producto con ese nombre');
     put('productos', { ...r, nombre: n, unidad: u || 'Und', categoria: cat || 'Otros' });
@@ -337,29 +443,69 @@ const Act = {
     put('supermercados', { id: uid('S'), nombre: n, orden: max + 1 });
   },
   deleteSuper(n) { const r = findBy('supermercados', 'nombre', n); if (r) del('supermercados', r.id); },
-  addPrecio(p, s, v, f) { if (!(num(v) > 0)) fail('Escribe un precio válido'); put('precios', { id: uid('H'), fecha: f || todayISO(), producto: p, supermercado: s, precio: num(v) }); },
+  addPrecio(p, s, v, f) { if (!(num(v) > 0)) fail('Escribe un precio válido'); put('precios', { id: uid('H'), fecha: f || todayISO(), producto: p, supermercado: s, precio: num(v), marca: cap(arguments[4] || '') }); },
   deletePrecio(id) { del('precios', id); },
-  newLista(nombre, tipo, fromId, onlyIds) {
+  newLista(nombre, tipo, fromId, onlyIds, extra) {
     const id = uid(tipo === 'plantilla' ? 'T' : 'L');
-    put('listas', { id, nombre: clean(nombre) || 'Lista', tipo, estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' });
+    put('listas', { id, nombre: cap(nombre) || 'Lista', tipo, estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '', ...(extra || {}) });
     if (fromId) (S.itemsBy[fromId] || []).filter(i => !onlyIds || onlyIds.includes(i.id)).forEach(i => {
       const b = bestFor(i.p, i.s);
-      put('items', { id: uid('I'), listaId: id, producto: i.p, cantidad: i.q, supermercado: b.s, precio: b.v, comprado: false });
+      put('items', { id: uid('I'), listaId: id, producto: i.p, cantidad: i.q, supermercado: b.s, precio: b.v, precioReal: '', marca: i.m || '', orden: i.o ?? '', comprado: false });
     });
     return id;
   },
-  renameLista(id, n) { const r = DB.listas[id]; if (r && clean(n)) put('listas', { ...r, nombre: clean(n) }); },
+  renameLista(id, n) { const r = DB.listas[id]; if (r && clean(n)) put('listas', { ...r, nombre: cap(n) }); },
   deleteLista(id) { Object.values(DB.items).filter(i => String(i.listaId) === id).forEach(i => del('items', i.id)); del('listas', id); },
   reopenLista(id) { const r = DB.listas[id]; if (r) put('listas', { ...r, estado: 'activa', cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' }); },
-  itemAdd(lid, p, q, prefer) {
+  itemAdd(lid, p, q, prefer, inCart, price) {
     const ex = Object.values(DB.items).find(i => String(i.listaId) === lid && key(i.producto) === key(p));
-    if (ex) { put('items', { ...ex, cantidad: (num(ex.cantidad) || 1) + (q || 1) }); return ex.id; }
-    const b = bestFor(p, prefer);
-    return put('items', { id: uid('I'), listaId: lid, producto: prodOf(p).n, cantidad: q || 1, supermercado: b.s, precio: b.v, comprado: false }).id;
+    if (ex) { put('items', { ...ex, cantidad: (num(ex.cantidad) || 1) + (q || 1), comprado: inCart ? true : ex.comprado, precioReal: inCart && !(num(ex.precioReal) > 0) ? (num(price) || num(ex.precio) || '') : ex.precioReal }); return ex.id; }
+    let s, v, r = '';
+    if (inCart && prefer) {                           // ya estoy en el supermercado: se queda ahí
+      const x = last(p, prefer), c = cheapest(p); s = prefer; v = x ? x.v : (c ? c.v : 0); r = x ? x.v : '';
+    } else { const b = bestFor(p, prefer); s = b.s; v = b.v; }
+    if (num(price) > 0) { if (inCart) r = num(price); else v = num(price); }
+    return put('items', { id: uid('I'), listaId: lid, producto: prodOf(p).n, cantidad: q || 1, supermercado: s, precio: v, precioReal: r, marca: cap(arguments[6] || '') || brandAt(p, s), orden: Math.max(-1, ...itemsOf(lid).map(x => x.o ?? -1)) + 1, comprado: !!inCart }).id;
   },
+  move(lid, id, dir) {
+    const arr = myOrder(itemsOf(lid)), k = arr.findIndex(i => i.id === id), j = k + dir;
+    if (k < 0 || j < 0 || j >= arr.length) return;
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+    arr.forEach((i, n) => { if (i.o !== n) Act.itemUpdate(i.id, { o: n }); });
+  },
+  setNotas(lid, t) { t = String(t).trim(); t = t ? t.charAt(0).toLocaleUpperCase('es') + t.slice(1) : ''; const r = DB.listas[lid]; if (r && String(r.notas ?? '') !== t) put('listas', { ...r, notas: t }); },
+  updateSuper(old, n, color) {
+    if (key(n) !== key(old)) Act.renameSuper(old, n);
+    const r = findBy('supermercados', 'nombre', clean(n).toUpperCase() || old);
+    if (r && color && r.color !== color) put('supermercados', { ...r, color });
+  },
+  renameSuper(old, n) {
+    n = clean(n).toUpperCase(); if (!n) fail('Escribe el nombre');
+    if (key(n) !== key(old) && findBy('supermercados', 'nombre', n)) fail('Ya existe un supermercado con ese nombre');
+    const r = findBy('supermercados', 'nombre', old); if (!r) fail('Supermercado no encontrado');
+    put('supermercados', { ...r, nombre: n });
+    Object.values(DB.precios).filter(x => key(x.supermercado) === key(old)).forEach(x => put('precios', { ...x, supermercado: n }));
+    Object.values(DB.items).filter(x => key(x.supermercado) === key(old)).forEach(x => put('items', { ...x, supermercado: n }));
+    Object.values(DB.listas).filter(x => key(x.superActual) === key(old)).forEach(x => put('listas', { ...x, superActual: n }));
+  },
+  replaceTpl(tid, lid) {
+    Object.values(DB.items).filter(i => String(i.listaId) === tid).forEach(i => del('items', i.id));
+    myOrder(itemsOf(lid)).forEach((i, n) => put('items', { id: uid('I'), listaId: tid, producto: i.p, cantidad: i.q, supermercado: i.s, precio: i.v, precioReal: '', marca: i.m || '', orden: n, comprado: false }));
+  },
+  recToList(rid, lid) {
+    const r = itemsOf(rid); r.forEach(i => Act.itemAdd(lid, i.p, i.q, undefined, false, 0, i.m));
+    return r.length;
+  },
+  setHere(lid, s) { const r = DB.listas[lid]; if (r) put('listas', { ...r, superActual: s }); },
   itemUpdate(id, f) {
     const r = DB.items[id]; if (!r) return; const m = { ...r };
-    if ('q' in f) m.cantidad = Math.max(0.01, num(f.q)); if ('s' in f) m.supermercado = f.s; if ('v' in f) m.precio = num(f.v); if ('c' in f) m.comprado = !!f.c;
+    if ('q' in f) m.cantidad = Math.max(0.01, num(f.q));
+    if ('s' in f) { if (f.s !== m.supermercado && !isTrue(m.comprado) && !('r' in f)) m.precioReal = ''; m.supermercado = f.s; }
+    if ('v' in f) m.precio = num(f.v);
+    if ('m' in f) m.marca = cap(f.m);
+    if ('o' in f) m.orden = f.o;
+    if ('r' in f) m.precioReal = f.r === '' || !(num(f.r) > 0) ? '' : num(f.r);
+    if ('c' in f) { m.comprado = !!f.c; if (f.c && !(num(m.precioReal) > 0)) m.precioReal = num(m.precio) || ''; }
     put('items', m);
   },
   itemDelete(id) { del('items', id); },
@@ -376,9 +522,9 @@ const Act = {
     const its = itemsOf(lid), done = its.filter(i => i.c), rest = its.filter(i => !i.c);
     if (!done.length) fail('Marca al menos un producto como comprado');
     const hoy = todayISO(), tasa = num(CFG.tasaBs);
-    done.forEach(i => { if (i.v > 0 && i.s) put('precios', { id: uid('H'), fecha: hoy, producto: i.p, supermercado: i.s, precio: i.v }); });
-    const tot = Math.round(done.reduce((a, i) => a + i.v * i.q, 0) * 100) / 100;
-    put('listas', { ...l, estado: 'cerrada', cerradaEn: hoy, totalUSD: tot, tasa: tasa || '', totalBs: tasa ? Math.round(tot * tasa * 100) / 100 : '' });
+    done.forEach(i => { if (realP(i) > 0 && i.s) put('precios', { id: uid('H'), fecha: hoy, producto: i.p, supermercado: i.s, precio: realP(i), marca: i.m || '' }); });
+    const tot = Math.round(done.reduce((a, i) => a + realP(i) * i.q, 0) * 100) / 100, proj = Math.round(done.reduce((a, i) => a + i.v * i.q, 0) * 100) / 100;
+    put('listas', { ...l, estado: 'cerrada', cerradaEn: hoy, totalUSD: tot, totalProyectado: proj, tasa: tasa || '', totalBs: tasa ? Math.round(tot * tasa * 100) / 100 : '' });
     if (carry && rest.length) return Act.newLista('Pendientes · ' + clean(l.nombre), 'lista', lid, rest.map(i => i.id));
     return null;
   },
@@ -389,6 +535,37 @@ function act(fn, ...args) {
   commit(); return r;
 }
 let syncTimer;
+/* ---- edición de plantillas y recetas con Guardar / Cancelar (cada una con su propio borrador) ---- */
+let DRAFTS = LS.get('drafts', {});
+const sig = r => { const o = { ...r }; delete o.updatedAt; return JSON.stringify(Object.keys(o).sort().map(k => [k, o[k] ?? ''])); };
+const draftItems = tid => Object.values(DB.items).filter(i => String(i.listaId) === tid);
+const saveDrafts = () => LS.set('drafts', DRAFTS);
+function draftStart(tid) {
+  DRAFTS[tid] = { items: Object.fromEntries(draftItems(tid).map(i => [i.id, { ...i }])), list: { ...(DB.listas[tid] || {}) }, ids: draftItems(tid).map(i => i.id) };
+  saveDrafts();
+}
+function draftDirty(tid) {
+  const D = DRAFTS[tid]; if (!D || !DB.listas[tid]) return false;
+  const cur = draftItems(tid);
+  if (cur.length !== Object.keys(D.items).length) return true;
+  if (cur.some(i => !D.items[i.id] || sig(i) !== sig(D.items[i.id]))) return true;
+  return sig(DB.listas[tid]) !== sig(D.list);
+}
+const dirtyDrafts = () => Object.keys(DRAFTS).filter(draftDirty);
+function draftTrack(tid) { const D = DRAFTS[tid]; if (!D) return; const s = new Set(D.ids); draftItems(tid).forEach(i => s.add(i.id)); D.ids = [...s]; saveDrafts(); }
+function draftOwner(op) {
+  if (op.table === 'listas') { const id = op.row ? op.row.id : op.id; return DRAFTS[id] ? id : null; }
+  if (op.table === 'items') { if (op.row) { const t = String(op.row.listaId); return DRAFTS[t] ? t : null; } return Object.keys(DRAFTS).find(t => DRAFTS[t].ids.includes(op.id)) || null; }
+  return null;
+}
+function draftSave(tid) { if (DRAFTS[tid]) draftStart(tid); }
+function draftCancel(tid) {
+  const D = DRAFTS[tid]; if (!D) return;
+  draftItems(tid).forEach(i => { if (!D.items[i.id]) del('items', i.id); });
+  Object.values(D.items).forEach(o => { const c = DB.items[o.id]; if (!c || sig(c) !== sig(o)) put('items', { ...o }); });
+  if (DB.listas[tid] && sig(DB.listas[tid]) !== sig(D.list)) put('listas', { ...D.list });
+  draftStart(tid);
+}
 function commit() { save(); buildS(); render(true); clearTimeout(syncTimer); syncTimer = setTimeout(() => sync(), 700); }
 
 /* ---------------- sincronización con la Web App ---------------- */
@@ -432,7 +609,9 @@ function compactQueue() {
 }
 async function flush() {
   compactQueue(); if (!QUEUE.length) return false;
-  const ops = QUEUE.slice(0, 400);
+  const hold = new Set(dirtyDrafts());
+  const ops = QUEUE.filter(op => { const t = hold.size ? draftOwner(op) : null; return !(t && hold.has(t)); }).slice(0, 400);
+  if (!ops.length) return false;
   const r = await call('POST', { action: 'bulk', ops });
   const rejected = [];
   ops.forEach((op, i) => {
@@ -442,7 +621,7 @@ async function flush() {
     if (res.ok) { if (op.action === 'upsert') SYNCED[op.table].add(id); else SYNCED[op.table].delete(id); }
     else { rejected.push(res.error); if (op.action === 'upsert') SYNCED[op.table].add(id); }  // se descarta; la hoja manda
   });
-  QUEUE = QUEUE.slice(ops.length); save();
+  const sent = new Set(ops); QUEUE = QUEUE.filter(op => !sent.has(op)); save();
   if (rejected.length) toast(`La hoja rechazó ${rejected.length} cambio(s): ${rejected[0]}`, true);
   return true;
 }
@@ -480,6 +659,8 @@ async function sync(force) {
     if (sent || force || v !== lastVersion) {
       const r = await call('GET', {});
       if (merge(r)) syncAgain = true;
+      if (migrateCats()) syncAgain = true;
+      if (migrateNames()) syncAgain = true;
       lastVersion = r.version; save(); buildS(); render(false);
     }
     lastSyncAt = Date.now(); save(); setStatus('ok');
@@ -507,31 +688,39 @@ function paintSync(el) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)); let m;
   if ((m = h.match(/^lista-(.+)$/))) return { v: 'lista', id: m[1] };
-  if ((m = h.match(/^producto-(.+)$/))) return { v: 'producto', id: m[1] };
+  if ((m = h.match(/^(?:producto|historial)-(.+)$/))) return { v: 'historial', id: m[1] };
+  if (h === 'historial') return { v: 'historial' };
   if (['listas', 'plantillas', 'productos', 'ajustes'].includes(h)) return { v: h };
   return { v: 'listas' };
 }
 const go = h => { location.hash = h; };
 let navStack = 0;
-window.addEventListener('hashchange', () => { navStack++; closeSheet(); render(true); window.scrollTo(0, 0); });
+let prevListId = route().v === 'lista' ? route().id : null;
+window.addEventListener('hashchange', () => {
+  navStack++; closeSheet(); render(true); window.scrollTo(0, 0);
+  const r = route(), here = r.v === 'lista' ? r.id : null;
+  Object.keys(DRAFTS).forEach(t => { if (t !== here && !draftDirty(t)) delete DRAFTS[t]; }); saveDrafts();
+  if (prevListId && prevListId !== here && draftDirty(prevListId)) shUnsaved(prevListId);
+  prevListId = here;
+});
 
 /* ---------------- render ---------------- */
 let pendingRender = false;
 const editing = () => { const a = document.activeElement; return a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.id !== 'q'; };
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !editing()) { pendingRender = false; render(true); } }, 60));
-const UI = { mode: {}, prodCat: '', prodQ: '', listaQ: '' };
+const UI = { mode: {}, prodCat: '', prodQ: '', open: null, sumMode: LS.get('sumMode', 'total'), histSup: '', sort: Object.assign({ plan: 'cat', shop: 'sup' }, LS.get('sort', {})), reorder: null, tplTab: LS.get('tplTab', 'tpl') };
 
 function render(force) {
   if (!S) return;
   if (!force && editing()) { pendingRender = true; return; }
   const a = document.activeElement, keepQ = a && a.id === 'q' ? { v: a.value, s: a.selectionStart } : null;
   const r = route();
-  const tabView = ['listas', 'plantillas', 'productos', 'ajustes'].includes(r.v);
+  const tabView = ['listas', 'plantillas', 'historial', 'productos', 'ajustes'].includes(r.v);
   $('#tabbar').style.display = tabView ? '' : 'none';
   document.querySelectorAll('#tabbar a').forEach(x => x.classList.toggle('on', x.dataset.tab === r.v));
   $('#footbar').classList.remove('on'); $('#footin').innerHTML = '';
   document.querySelectorAll('.fab').forEach(f => f.remove());
-  const V = { listas: vListas, plantillas: vPlantillas, productos: vProductos, ajustes: vAjustes, lista: vLista, producto: vProducto }[r.v];
+  const V = { listas: vListas, plantillas: vPlantillas, productos: vProductos, ajustes: vAjustes, lista: vLista, historial: vHist }[r.v];
   V(r);
   const sy = $('#sync'); if (sy) paintSync(sy);
   if (keepQ && $('#q')) { const q = $('#q'); q.focus(); q.value = keepQ.v; try { q.setSelectionRange(keepQ.s, keepQ.s); } catch (e) { } drawSugg(); }
@@ -564,7 +753,7 @@ function listStats(lid) {
 function listCard(l) {
   const st = listStats(l.id), t = S.config.tasaBs;
   return `<div class="card lcard" data-go="lista-${l.id}">
-    <div class="h"><div class="n">${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
+    <div class="h"><div class="n">${l.rapida ? '⚡ ' : ''}${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
     <div class="m"><span>${st.n} productos</span>${t ? `<span>· ${bs(st.tot * t)}</span>` : ''}${st.sups.length ? `<span>· ${st.sups.slice(0, 3).map(s => `<span class="dot" style="background:${supColor(s)}"></span>`).join(' ')} ${st.sups.length} super${st.sups.length > 1 ? 's' : ''}</span>` : ''}</div>
     ${st.n ? `<div class="bar"><i style="width:${st.done / st.n * 100}%"></i></div><div class="m" style="margin:6px 0 0"><span>${st.done ? st.done + ' de ' + st.n + ' en el carrito' : 'Sin empezar'}</span>${st.tot - st.cheap > 0.5 ? `<span style="margin-left:auto;color:var(--brand);font-weight:600">Puedes ahorrar ${usd(st.tot - st.cheap)}</span>` : ''}</div>` : ''}
   </div>`;
@@ -575,7 +764,7 @@ function vListas() {
   const hist = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'cerrada').sort((a, b) => a.cerradaEn < b.cerradaEn ? 1 : -1);
   const monthKey = todayISO().slice(0, 7), month = hist.filter(l => l.cerradaEn.slice(0, 7) === monthKey).reduce((a, l) => a + l.usd, 0);
   $('#main').innerHTML = `
-    <button class="newbtn" data-act="newList"><i>+</i> Nueva lista</button>
+    <div class="twobtn"><button class="newbtn" data-act="newList"><i>+</i> Nueva lista</button><button class="newbtn flash" data-act="rapida"><i>⚡</i> Compra rápida</button></div>
     <div class="sec"><h2>Activas</h2></div>
     ${act.length ? act.map(listCard).join('') : `<div class="card empty"><div class="e">🛒</div>No tienes listas abiertas.<br>Crea una vacía o desde una plantilla.</div>`}
     <div class="sec"><h2>Historial</h2>${month ? `<span class="r muted">Este mes: <b style="color:var(--ink)">${usd(month)}</b></span>` : ''}</div>
@@ -585,71 +774,139 @@ function vListas() {
 /* ---------------- PLANTILLAS ---------------- */
 function vPlantillas() {
   setTop(`<h1>Plantillas</h1>${syncBtn}`);
-  const ts = S.listas.filter(l => l.tipo === 'plantilla').sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const tab = UI.tplTab, rec = tab === 'rec';
+  const ts = S.listas.filter(l => l.tipo === (rec ? 'receta' : 'plantilla')).sort((a, b) => a.nombre.localeCompare(b.nombre));
   $('#main').innerHTML = `
-    <div class="hint" style="margin:0 4px 12px">Listas modelo para no empezar de cero. Úsalas para crear una lista nueva con los precios más recientes.</div>
+    <div class="seg"><button class="${!rec ? 'on' : ''}" data-act="tplTab" data-t="tpl">📋 Plantillas</button><button class="${rec ? 'on' : ''}" data-act="tplTab" data-t="rec">🍳 Recetas</button></div>
+    <div class="hint" style="margin:0 4px 12px">${rec ? 'Guarda los ingredientes de tus recetas y añádelos a tu lista con un toque. Si un ingrediente ya está en la lista, se suma la cantidad.' : 'Listas modelo para no empezar de cero. Úsalas para crear una lista nueva con los precios más recientes.'}</div>
     ${ts.map(l => { const st = listStats(l.id); return `<div class="card lcard" data-go="lista-${l.id}">
-      <div class="h"><div class="n">📋 ${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
-      <div class="m"><span>${st.n} productos</span><span>· ${[...new Set(itemsOf(l.id).map(i => prodOf(i.p).cat))].slice(0, 5).map(catIcon).join(' ')}</span></div>
-      <button class="btn primary block" data-act="useTpl" data-id="${l.id}">Usar plantilla</button></div>`; }).join('') || `<div class="card empty"><div class="e">📋</div>Aún no tienes plantillas.</div>`}
-    <button class="newbtn" data-act="newTpl" style="margin-top:4px"><i>+</i> Nueva plantilla</button>`;
+      <div class="h"><div class="n">${rec ? '🍳' : '📋'} ${esc(l.nombre)}</div><div class="tot num">${usd(st.tot)}</div></div>
+      <div class="m"><span>${st.n} ${rec ? 'ingredientes' : 'productos'}</span>${rec ? (l.notas ? `<span>· ${esc(l.notas.slice(0, 40))}${l.notas.length > 40 ? '…' : ''}</span>` : '') : `<span>· ${[...new Set(itemsOf(l.id).map(i => prodOf(i.p).cat))].slice(0, 5).map(catIcon).join(' ')}</span>`}</div>
+      <div class="btns"><button class="btn" style="flex:1" data-go="lista-${l.id}">✏️ Editar</button>${rec ? `<button class="btn primary" style="flex:1.4" data-act="recTo" data-id="${l.id}" ${st.n ? '' : 'disabled'}>Añadir a la lista</button>` : `<button class="btn primary" style="flex:1.4" data-act="useTpl" data-id="${l.id}">Usar plantilla</button>`}</div></div>`; }).join('') || `<div class="card empty"><div class="e">${rec ? '🍳' : '📋'}</div>Aún no tienes ${rec ? 'recetas' : 'plantillas'}.</div>`}
+    <button class="newbtn" data-act="${rec ? 'newRec' : 'newTpl'}" style="margin-top:4px"><i>+</i> ${rec ? 'Nueva receta' : 'Nueva plantilla'}</button>`;
 }
 
 /* ---------------- DETALLE DE LISTA ---------------- */
 function vLista(r) {
   const l = S.listBy[r.id];
   if (!l) { setTop(`<button class="back" data-act="back">${ICON.back}</button><h1 class="small">Lista</h1>`); $('#main').innerHTML = `<div class="card empty">Esta lista ya no existe.</div>`; return; }
-  const its = itemsOf(l.id), tpl = l.tipo === 'plantilla', closed = l.estado === 'cerrada';
-  setTop(`<button class="back" data-act="back" aria-label="Volver">${ICON.back}</button><h1 class="small" data-act="listMenu" data-id="${l.id}">${tpl ? '📋 ' : ''}${esc(l.nombre)}</h1>${syncMini}<button class="ib" data-act="listMenu" data-id="${l.id}" aria-label="Opciones">${ICON.more}</button>`);
+  const its = itemsOf(l.id), rec = l.tipo === 'receta', tpl = l.tipo === 'plantilla' || rec, closed = l.estado === 'cerrada';
+  setTop(`<button class="back" data-act="back" aria-label="Volver">${ICON.back}</button><h1 class="small" data-act="listMenu" data-id="${l.id}">${rec ? '🍳 ' : tpl ? '📋 ' : ''}${esc(l.nombre)}</h1>${syncMini}<button class="ib" data-act="listMenu" data-id="${l.id}" aria-label="Opciones">${ICON.more}</button>`);
   if (closed) return vListaCerrada(l, its);
-  const mode = tpl ? 'plan' : (UI.mode[l.id] || (its.some(i => i.c) ? 'shop' : 'plan'));
+  const mode = tpl ? 'plan' : l.rapida ? 'shop' : (UI.mode[l.id] || (its.some(i => i.c) ? 'shop' : 'plan'));
   const t = S.config.tasaBs;
-  let html = tpl ? '' : `<div class="seg"><button class="${mode === 'plan' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="plan">✏️ Planificar</button><button class="${mode === 'shop' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="shop">🛍️ Comprar</button></div>`;
+  let html = tpl || l.rapida ? '' : `<div class="seg"><button class="${mode === 'plan' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="plan">✏️ Planificar</button><button class="${mode === 'shop' ? 'on' : ''}" data-act="mode" data-id="${l.id}" data-m="shop">🛍️ Comprar</button></div>`;
   if (mode === 'plan') {
+    if (tpl) {
+      if (!DRAFTS[l.id]) draftStart(l.id);
+      draftTrack(l.id);
+      const dirty = draftDirty(l.id);
+      html += dirty ? `<div class="tplnote dirty">✏️ Tienes cambios sin guardar. Pulsa <b>Guardar</b> para conservarlos o <b>Cancelar</b> para dejar ${rec ? 'la receta' : 'la plantilla'} como estaba.</div>`
+        : `<div class="tplnote">✏️ Estás editando ${rec ? 'la receta' : 'la plantilla'}. Agrega, quita o cambia cantidades y pulsa <b>Guardar</b>. Los precios se actualizan solos con cada precio nuevo que registres.</div>`;
+    }
     html += `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Agregar producto…" autocomplete="off" enterkeyhint="done" data-lid="${l.id}"><div id="sugg"></div></div>
       <div class="chips" style="margin-top:10px">${S.cats.filter(c => S.productos.some(p => p.cat === c)).map(c => `<button class="chip" data-act="addCat" data-lid="${l.id}" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)}</button>`).join('')}</div>`;
-    if (!its.length) html += `<div class="card empty" style="margin-top:14px"><div class="e">📝</div>Lista vacía. Busca productos arriba o toca una categoría.</div>`;
+    if (!its.length) html += `<div class="card empty" style="margin-top:14px"><div class="e">${rec ? '🍳' : '📝'}</div>${rec ? 'Agrega los ingredientes de la receta con el buscador.' : 'Lista vacía. Busca productos arriba o toca una categoría.'}</div>`;
     else {
-      html += stratCard(l.id);
-      const byCat = {}; its.forEach(i => (byCat[prodOf(i.p).cat] = byCat[prodOf(i.p).cat] || []).push(i));
-      S.cats.filter(c => byCat[c]).forEach(c => {
-        const g = byCat[c].sort((a, b) => a.p.localeCompare(b.p)), sub = g.reduce((a, i) => a + i.v * i.q, 0);
-        html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${g.length}</span><span class="r num">${usd(sub)}</span></div><div class="rows">${g.map(i => planRow(i)).join('')}</div>`;
-      });
+      if (!rec) html += stratCard(l.id);
+      const so = UI.sort.plan;
+      html += sortBar(l.id, 'plan');
+      if (so === 'cat') {
+        const byCat = {}; its.forEach(i => (byCat[prodOf(i.p).cat] = byCat[prodOf(i.p).cat] || []).push(i));
+        S.cats.filter(c => byCat[c]).forEach(c => {
+          const g = byCat[c].sort(byAZ), sub = g.reduce((a, i) => a + i.v * i.q, 0);
+          html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${g.length}</span><span class="r num">${usd(sub)}</span></div><div class="rows">${g.map(i => itemRow(i, 'plan')).join('')}</div>`;
+        });
+      } else html += flatRows(l.id, its, 'plan', so);
     }
+    if (rec) html += `<div class="sec"><h2>Preparación y notas</h2></div><div class="card pad"><textarea class="notes" data-chg="notas" data-id="${l.id}" placeholder="Porciones, pasos, tiempos…">${esc(l.notas)}</textarea></div>`;
     $('#main').innerHTML = html;
     const tot = listTotal(l.id);
-    if (tpl) foot(`<div style="flex:1"><div class="tl">${its.length} productos · estimado</div><div class="tv num">${usd(tot)}</div></div><button class="btn primary big" data-act="useTpl" data-id="${l.id}" ${its.length ? '' : 'disabled'}>Usar plantilla</button>`);
+    if (tpl) {
+      const dirty = draftDirty(l.id);
+      foot(`<div style="flex:1;min-width:0"><div class="tl">${its.length} ${rec ? 'ingred.' : 'productos'}</div><div class="tv num" style="font-size:18px">${usd(tot)}</div></div>
+        <div class="fbtns"><button class="btn ghost sm" data-act="tplCancel" data-id="${l.id}" ${dirty ? '' : 'disabled'}>Cancelar</button><button class="btn primary sm" data-act="tplSave" data-id="${l.id}" ${dirty ? '' : 'disabled'}>${dirty ? 'Guardar' : '✓ Guardado'}</button>
+        <button class="btn sm" data-act="${rec ? 'recTo' : 'useTpl'}" data-id="${l.id}" ${its.length ? '' : 'disabled'}>${rec ? 'A la lista' : 'Crear lista'}</button></div>`);
+    }
     else foot(`<div style="flex:1"><div class="tl">${its.length} productos</div><div class="tv num">${usd(tot)}</div>${t ? `<div class="tb num">${bs(tot * t)}</div>` : ''}</div><button class="btn primary big" data-act="mode" data-id="${l.id}" data-m="shop" ${its.length ? '' : 'disabled'}>Ir a comprar →</button>`);
     bindSearch();
   } else {
-    const n = its.length, done = its.filter(i => i.c), dTot = done.reduce((a, i) => a + i.v * i.q, 0), tot = listTotal(l.id);
-    html += `<div class="card pad" style="margin-bottom:4px"><div style="display:flex;justify-content:space-between;font-size:14px"><span><b>${done.length}</b> de ${n} en el carrito</span><span class="muted num">${usd(dTot)} de ${usd(tot)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${n ? done.length / n * 100 : 0}%"></i></div></div>`;
+    const n = its.length, done = its.filter(i => i.c);
+    const real = done.reduce((a, i) => a + realP(i) * i.q, 0), proj = done.reduce((a, i) => a + i.v * i.q, 0);
+    const pend = its.filter(i => !i.c).reduce((a, i) => a + i.v * i.q, 0), diff = real - proj;
     const bySup = {}; its.forEach(i => (bySup[i.s || ''] = bySup[i.s || ''] || []).push(i));
     const order = Object.keys(bySup).sort((a, b) => (a === '') - (b === '') || bySup[b].length - bySup[a].length);
-    order.forEach(s => {
-      const g = bySup[s].sort((a, b) => (a.c - b.c) || (S.cats.indexOf(prodOf(a.p).cat) - S.cats.indexOf(prodOf(b.p).cat)) || a.p.localeCompare(b.p));
-      const sub = g.reduce((a, i) => a + i.v * i.q, 0);
-      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${g.filter(i => i.c).length}/${g.length}</span><span class="r num">${usd(sub)}</span></div><div class="rows">${g.map(shopRow).join('')}</div>`;
+    const sm = UI.sumMode;
+    html += `<div class="card pad sumc">
+      <div style="display:flex;align-items:center;gap:8px"><b style="font-size:15px">${l.rapida ? `${done.length} producto${done.length === 1 ? '' : 's'}` : `${done.length} de ${n} en el carrito`}</b>
+        <div class="seg mini" style="margin:0 0 0 auto"><button class="${sm === 'total' ? 'on' : ''}" data-act="sumMode" data-m="total">Total</button><button class="${sm === 'super' ? 'on' : ''}" data-act="sumMode" data-m="super">Por súper</button></div></div>
+      <div class="bar" style="margin:8px 0 10px"><i style="width:${n ? done.length / n * 100 : 0}%"></i></div>
+      ${sm === 'total' ? `
+        <div class="kv"><span>Pagado (real)</span><b class="num">${usd(real)}</b></div>
+        <div class="kv muted"><span>Proyectado de lo marcado</span><span class="num">${usd(proj)}</span></div>
+        ${done.length && Math.abs(diff) > 0.004 ? `<div class="kv"><span>Diferencia</span><b class="num" style="color:${diff > 0 ? 'var(--bad)' : 'var(--brand)'}">${diff > 0 ? '+' : '−'}${usd(Math.abs(diff))}</b></div>` : ''}
+        <div class="kv muted" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Falta por comprar (proyectado)</span><span class="num">${usd(pend)}</span></div>`
+      : order.map(s => { const g = bySup[s], d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0), pj = g.reduce((a, i) => a + i.v * i.q, 0);
+          return `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin súper')} <span class="muted" style="font-size:12.5px">${d.length}/${g.length}</span></span><span class="num"><b>${usd(r)}</b> <span class="muted" style="font-size:12.5px">de ${usd(pj)}</span></span></div>`; }).join('')}
+    </div>`;
+    const here = hereOf(l);
+    html += `<div class="here"><span>📍 Estoy en</span><select data-chg="here" data-lid="${l.id}">${S.supers.map(s => `<option value="${esc(s)}" ${s === here ? 'selected' : ''}>${esc(supShort(s))}</option>`).join('')}</select></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="${l.rapida ? '¿Qué estás comprando?' : '¿Algo que no estaba en la lista?'}" autocomplete="off" enterkeyhint="done" data-lid="${l.id}" data-mode="shop"><div id="sugg"></div></div>`;
+    if (!n) html += `<div class="card empty" style="margin-top:12px"><div class="e">⚡</div>Escribe arriba lo que vas metiendo al carrito.<br>Se agrega ya marcado, con el último precio de ${esc(supShort(here))}.</div>`;
+    if (n) html += sortBar(l.id, 'shop');
+    if (UI.sort.shop === 'sup') order.forEach(s => {
+      const g = bySup[s].sort((a, b) => (S.cats.indexOf(prodOf(a.p).cat) - S.cats.indexOf(prodOf(b.p).cat)) || byAZ(a, b));
+      const d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0);
+      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${d.length}/${g.length}</span><span class="r num">${usd(r)}</span></div><div class="rows">${g.map(i => itemRow(i, 'shop')).join('')}</div>`;
     });
-    html += `<div class="hint" style="margin-top:12px">Toca el precio para corregirlo con lo que marca la caja. Al terminar, los precios quedan guardados en el historial.</div>`;
-    $('#main').innerHTML = html;
-    foot(`<div style="flex:1"><div class="tl">En el carrito</div><div class="tv num">${usd(dTot)}</div>${t ? `<div class="tb num">${bs(dTot * t)}</div>` : ''}</div><button class="btn primary big" data-act="finish" data-id="${l.id}" ${done.length ? '' : 'disabled'}>Terminar compra</button>`);
+    else if (n) html += flatRows(l.id, its, 'shop', UI.sort.shop);
+    if (n) html += `<div class="hint" style="margin-top:12px">Cambia cantidad y precio en la misma fila. Toca ▾ para comparar precios entre supermercados.</div>`;
+    $('#main').innerHTML = html; bindSearch();
+    foot(`<div style="flex:1;min-width:0"><div class="tl">Pagado (real)</div><div class="tv num">${usd(real)}</div><div class="tb num">Proyectado ${usd(proj)}${t ? ' · ' + bs(real * t) : ''}</div></div><button class="btn primary big" data-act="finish" data-id="${l.id}" ${done.length ? '' : 'disabled'}>Terminar</button>`);
   }
 }
-function planRow(i) {
-  const p = prodOf(i.p), c = cheapest(i.p);
-  let sub = i.s ? `<span class="dot" style="background:${supColor(i.s)}"></span>${esc(supShort(i.s))} · ${i.v ? usd(i.v) + (p.u === 'Kg' ? '/kg' : '') : 'sin precio'}` : `<span class="badge gray">Sin supermercado</span>`;
-  if (c && i.s && c.s !== i.s && i.v > c.v + 0.004) sub += ` <span class="badge warn">${usd(c.v)} en ${esc(supShort(c.s))}</span>`;
-  else if (c && c.s === i.s) sub += ` <span class="badge good">más barato</span>`;
-  return `<div class="row it"><div class="main" data-act="item" data-id="${i.id}" style="cursor:pointer"><div class="nm">${esc(i.p)}</div><div class="sub">${sub}</div></div>
-    <div class="step"><button data-act="qty" data-id="${i.id}" data-d="-1" aria-label="Menos">−</button><span class="num">${fmtQ(i.q)}</span><button data-act="qty" data-id="${i.id}" data-d="1" aria-label="Más">+</button></div></div>`;
+function sortBar(lid, mode) {
+  const so = UI.sort[mode], first = mode === 'plan' ? ['cat', 'Categoría'] : ['sup', 'Supermercado'];
+  const opts = [first, ['az', 'A–Z'], ['mine', 'Mi orden']];
+  const reo = UI.reorder === lid;
+  return `<div class="sortbar"><span class="muted">Ordenar:</span>${opts.map(([k, t]) => `<button class="chip sm ${so === k ? 'on' : ''}" data-act="sort" data-m="${mode}" data-k="${k}">${t}</button>`).join('')}
+    ${so === 'mine' ? `<button class="chip sm ${reo ? 'on' : ''}" style="margin-left:auto" data-act="reorder" data-id="${lid}">${reo ? '✓ Listo' : '↕ Mover'}</button>` : ''}</div>`;
 }
-function shopRow(i) {
-  const p = prodOf(i.p);
-  return `<div class="row it ${i.c ? 'done' : ''}"><button class="ck ${i.c ? 'on' : ''}" data-act="toggle" data-id="${i.id}" aria-label="Comprado">${i.c ? ICON.check : ''}</button>
-    <div class="main" data-act="item" data-id="${i.id}" style="cursor:pointer"><div class="nm">${esc(i.p)}</div><div class="sub">${fmtQ(i.q)} ${esc(p.u.toLowerCase())}${i.v ? ' · ' + usd(i.v * i.q) : ''}</div></div>
-    <input class="pin num" type="text" inputmode="decimal" placeholder="$ 0,00" value="${fmtIn(i.v)}" data-chg="price" data-id="${i.id}" aria-label="Precio"></div>`;
+function flatRows(lid, its, mode, so) {
+  const arr = so === 'az' ? its.slice().sort(byAZ) : myOrder(its), reo = so === 'mine' && UI.reorder === lid;
+  return `<div class="rows" style="margin-top:8px">${arr.map((i, k) => itemRow(i, mode, { flat: true, reo, first: k === 0, last: k === arr.length - 1 })).join('')}</div>`;
+}
+function itemRow(i, mode, o) {
+  o = o || {};
+  const p = prodOf(i.p), c = cheapest(i.p), open = UI.open === i.id, shop = mode === 'shop';
+  const pv = shop ? realP(i) : i.v, sub = pv * i.q, changed = shop && i.c && i.r && Math.abs(i.r - i.v) > 0.004;
+  let info = '';
+  if (!shop || o.flat) info = i.s ? `<span class="dot" style="background:${supColor(i.s)}"></span>${esc(supShort(i.s))}` : `<span class="badge gray">Sin supermercado</span>`;
+  if (c && i.s && c.s !== i.s && pv > c.v + 0.004 && !(shop && i.c)) info += ` <span class="badge warn">${usd(c.v)} en ${esc(supShort(c.s))}</span>`;
+  else if (!shop && c && c.s === i.s) info += ` <span class="badge good">más barato</span>`;
+  if (changed) info += ` <span class="proj">proy. ${usd(i.v)}</span>`;
+  return `<div class="itw ${open ? 'open' : ''}"><div class="row it ${shop && i.c ? 'done' : ''}">
+    ${shop ? `<button class="ck ${i.c ? 'on' : ''}" data-act="toggle" data-id="${i.id}" aria-label="Comprado">${i.c ? ICON.check : ''}</button>` : ''}
+    <div class="main">
+      <div class="nm">${esc(i.p)}</div>
+      <button class="brand ${i.m ? '' : 'add'}" data-act="brand" data-id="${i.id}">${i.m ? brandIcon(i.p) + ' ' + esc(i.m) : '+ ' + brandWord(i.p)}</button>
+      <div class="ctl"><div class="step sm"><button data-act="qty" data-id="${i.id}" data-d="-1" aria-label="Menos">−</button><input type="text" inputmode="decimal" value="${fmtQ(i.q)}" data-chg="qtyIn" data-id="${i.id}" aria-label="Cantidad"><button data-act="qty" data-id="${i.id}" data-d="1" aria-label="Más">+</button></div>
+        <span class="x">${p.u === 'Kg' ? 'kg ×' : '×'}</span>${i.auto ? `<span class="pauto num" title="Último precio registrado en ${esc(supShort(i.s))}">${usd(pv)}</span>` : `<input class="pin sm num" type="text" inputmode="decimal" placeholder="$ 0,00" value="${fmtIn(pv)}" data-chg="${shop ? 'real' : 'price'}" data-id="${i.id}" aria-label="${shop ? 'Precio real' : 'Precio estimado'}">`}</div>
+      ${info ? `<div class="sub">${info}</div>` : ''}
+    </div>
+    <div class="end"><div class="num tot">${usd(sub)}</div>${!shop ? `<button class="rm" data-act="delAsk" data-id="${i.id}">Quitar</button>` : ''}</div>
+    ${o.reo ? `<div class="mv"><button data-act="mv" data-id="${i.id}" data-d="-1" ${o.first ? 'disabled' : ''} aria-label="Subir">▲</button><button data-act="mv" data-id="${i.id}" data-d="1" ${o.last ? 'disabled' : ''} aria-label="Bajar">▼</button></div>` : `<button class="tg" data-act="expand" data-id="${i.id}" aria-label="Comparar precios">${ICON.down}</button>`}</div>
+    ${open ? xpanel(i, mode) : ''}</div>`;
+}
+function xpanel(i, mode) {
+  const p = prodOf(i.p), m = L[key(i.p)] || {}, c = cheapest(i.p);
+  const sups = S.supers.filter(s => m[s]).sort((a, b) => m[a].v - m[b].v), none = S.supers.filter(s => !m[s]);
+  return `<div class="xp">
+    <div class="xh">Precios más recientes <span class="muted">· toca uno para comprarlo ahí</span></div>
+    <div class="xs">${sups.map(s => `<button class="sp ${i.s === s ? 'on' : ''}" data-act="pickSup" data-id="${i.id}" data-s="${esc(s)}" data-mode="${mode}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="b num">${usd(m[s].v)}</div>${m[s].m ? `<div class="c" style="color:var(--ink)">${esc(m[s].m)}</div>` : ''}<div class="c">${c && c.s === s ? '★ más barato · ' : ''}${fdate(m[s].f)}</div></button>`).join('') || '<div class="muted" style="font-size:13.5px;padding:4px 2px">Sin precios registrados todavía.</div>'}
+      ${none.length ? `<select class="sp more" data-chg="sup" data-id="${i.id}" data-mode="${mode}"><option value="">Otro súper…</option>${none.map(s => `<option value="${esc(s)}" ${i.s === s ? 'selected' : ''}>${esc(supShort(s))} (sin precio)</option>`).join('')}</select>` : ''}</div>
+    <div class="xf">${p.id ? `<button class="btn ghost" data-go="historial-${p.id}" style="padding-left:4px">Ver historial</button>` : ''}<button class="btn" data-act="expand" data-id="${i.id}" style="margin-left:auto">Cerrar</button></div>
+  </div>`;
 }
 function strategies(lid) {
   const its = itemsOf(lid).filter(i => !i.c), n = its.length;
@@ -670,12 +927,12 @@ function stratCard(lid) {
 }
 function vListaCerrada(l, its) {
   const done = its.filter(i => i.c), rest = its.filter(i => !i.c);
-  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + i.v * i.q; });
+  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + realP(i) * i.q; });
   $('#main').innerHTML = `
-    <div class="card pad"><div class="muted" style="font-size:13px">Compra terminada el ${fdate(l.cerradaEn)}</div><div style="font-size:30px;font-weight:800" class="num">${usd(l.usd)}</div>${l.bs ? `<div class="muted num">${bs(l.bs)} · tasa ${l.tasa}</div>` : ''}
+    <div class="card pad"><div class="muted" style="font-size:13px">Compra terminada el ${fdate(l.cerradaEn)}</div><div style="font-size:30px;font-weight:800" class="num">${usd(l.usd)}</div>${l.proj ? `<div class="muted num" style="font-size:13.5px">Proyectado ${usd(l.proj)}${Math.abs(l.usd - l.proj) > 0.004 ? ` · diferencia ${l.usd > l.proj ? '+' : '−'}${usd(Math.abs(l.usd - l.proj))}` : ''}</div>` : ''}${l.bs ? `<div class="muted num">${bs(l.bs)} · tasa ${l.tasa}</div>` : ''}
       <div style="margin-top:10px">${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}</div></div>
     <div class="sec"><h2>Comprado (${done.length})</h2></div>
-    <div class="rows">${done.map(i => `<div class="row"><div class="main"><div class="t">${esc(i.p)}</div><div class="s">${fmtQ(i.q)} × ${usd(i.v)} · ${esc(supShort(i.s))}</div></div><div class="end num" style="font-weight:600">${usd(i.v * i.q)}</div></div>`).join('')}</div>
+    <div class="rows">${done.map(i => `<div class="row"><div class="main"><div class="t">${esc(i.p)}</div><div class="s">${i.m ? esc(i.m) + ' · ' : ''}${fmtQ(i.q)} × ${usd(realP(i))} · ${esc(supShort(i.s))}</div></div><div class="end"><div class="num" style="font-weight:600">${usd(realP(i) * i.q)}</div>${i.r && Math.abs(i.r - i.v) > 0.004 ? `<div class="num proj">proy. ${usd(i.v * i.q)}</div>` : ''}</div></div>`).join('')}</div>
     ${rest.length ? `<div class="sec"><h2>No comprado (${rest.length})</h2></div><div class="rows">${rest.map(i => `<div class="row"><div class="main"><div class="t muted">${esc(i.p)}</div></div></div>`).join('')}</div>` : ''}`;
   foot(`<button class="btn big" data-act="reopen" data-id="${l.id}">Reabrir</button><button class="btn primary big" style="flex:1" data-act="repeat" data-id="${l.id}">Repetir esta compra</button>`);
 }
@@ -696,17 +953,17 @@ function bindSearch() {
 }
 function drawSugg() {
   const q = $('#q'), box = $('#sugg'); if (!q || !box) return;
-  const t = fold(q.value), lid = q.dataset.lid;
+  const t = fold(q.value), lid = q.dataset.lid, md = q.dataset.mode || 'plan', here = md === 'shop' ? hereOf(S.listBy[lid]) : '';
   if (!t) { box.classList.remove('on'); box.innerHTML = ''; return; }
   const inList = {}; itemsOf(lid).forEach(i => inList[key(i.p)] = i.q);
   const res = S.productos.map(p => { const f = fold(p.n), i = f.indexOf(t); return { p, sc: i < 0 ? -1 : (i === 0 ? 0 : f[i - 1] === ' ' ? 1 : 2) }; }).filter(x => x.sc >= 0).sort((a, b) => a.sc - b.sc || a.p.n.localeCompare(b.p.n)).slice(0, 8).map(x => x.p);
   const exact = res.some(p => fold(p.n) === t);
-  box.innerHTML = res.map((p, k) => { const c = cheapest(p.n), q2 = inList[key(p.n)];
-    return `<div class="sg ${k === suggSel ? 'hl' : ''}" data-act="addProd" data-lid="${lid}" data-p="${esc(p.n)}"><span style="font-size:20px">${catIcon(p.cat)}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(p.n)}</div><div class="muted" style="font-size:12.5px">${c ? `${usd(c.v)} en ${esc(supShort(c.s))}` : 'Sin precios'}${q2 ? ` · <b style="color:var(--brand)">ya en la lista (${fmtQ(q2)})</b>` : ''}</div></div><span class="plus">+</span></div>`; }).join('')
-    + (exact ? '' : `<div class="sg ${res.length === suggSel ? 'hl' : ''}" data-act="createProd" data-lid="${lid}" data-p="${esc(clean(q.value))}"><span class="plus" style="background:var(--brand);color:#fff">+</span><div><b>Crear “${esc(clean(q.value))}”</b><div class="muted" style="font-size:12.5px">Nuevo producto en el catálogo</div></div></div>`);
+  box.innerHTML = res.map((p, k) => { const c = cheapest(p.n), q2 = inList[key(p.n)], x = here ? last(p.n, here) : null;
+    return `<div class="sg ${k === suggSel ? 'hl' : ''}" data-act="addProd" data-lid="${lid}" data-p="${esc(p.n)}" data-mode="${md}"><span style="font-size:20px">${catIcon(p.cat)}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(p.n)}</div><div class="muted" style="font-size:12.5px">${x ? `${usd(x.v)} en ${esc(supShort(here))}${c && c.s !== here ? ` · ${usd(c.v)} en ${esc(supShort(c.s))}` : ''}` : c ? `${usd(c.v)} en ${esc(supShort(c.s))}` : 'Sin precios'}${q2 ? ` · <b style="color:var(--brand)">ya en la lista (${fmtQ(q2)})</b>` : ''}</div></div><span class="plus">+</span></div>`; }).join('')
+    + (exact ? '' : `<div class="sg ${res.length === suggSel ? 'hl' : ''}" data-act="createProd" data-lid="${lid}" data-mode="${md}" data-p="${esc(clean(q.value))}"><span class="plus" style="background:var(--brand);color:#fff">+</span><div><b>Agregar “${esc(clean(q.value))}”</b><div class="muted" style="font-size:12.5px">Producto nuevo · se guarda también en el catálogo</div></div></div>`);
   box.classList.add('on');
 }
-document.addEventListener('click', e => { if (!e.target.closest('.search')) { const b = $('#sugg'); if (b) b.classList.remove('on'); } });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) document.querySelectorAll('#sugg,#hsugg').forEach(b => b.classList.remove('on')); });
 
 /* ---------------- PRODUCTOS ---------------- */
 function vProductos() {
@@ -719,35 +976,59 @@ function vProductos() {
   const byCat = {}; list.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
   S.cats.filter(c => byCat[c]).forEach(c => {
     html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${byCat[c].length}</span></div><div class="rows">${byCat[c].map(p => { const ch = cheapest(p.n), m = L[key(p.n)] || {}, n = Object.keys(m).length;
-      return `<div class="row tap" data-go="producto-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; }).join('')}</div>`;
+      return `<div class="row tap" data-go="historial-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; }).join('')}</div>`;
   });
   if (!list.length) html += `<div class="card empty" style="margin-top:12px">Sin resultados${q ? ` para “${esc(UI.prodQ)}”` : ''}.<br><button class="btn primary" style="margin-top:10px" data-act="newProd" data-name="${esc(UI.prodQ)}">Crear producto</button></div>`;
   $('#main').innerHTML = html;
   const pq = $('#pq'); pq.oninput = () => { UI.prodQ = pq.value; const pos = pq.selectionStart; render(true); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); };
   fab('newProd', 'Nuevo producto');
 }
-function vProducto(r) {
-  const p = S.productos.find(x => x.id === r.id);
-  if (!p) { setTop(`<button class="back" data-act="back">${ICON.back}</button><h1 class="small">Producto</h1>`); $('#main').innerHTML = `<div class="card empty">Este producto ya no existe.</div>`; return; }
-  setTop(`<button class="back" data-act="back" aria-label="Volver">${ICON.back}</button><h1 class="small">${esc(p.n)}</h1>${syncMini}<button class="ib" data-act="editProd" data-id="${p.id}" aria-label="Editar">${ICON.edit}</button>`);
+function vHist(r) {
+  const p = r.id ? S.productos.find(x => x.id === r.id) : null;
+  setTop(`<h1>Historial</h1>${p ? `<button class="ib" data-act="editProd" data-id="${p.id}" aria-label="Editar producto">${ICON.edit}</button>` : ''}${syncBtn}`);
+  const inLists = [...new Set(S.items.filter(i => { const l = S.listBy[i.lid]; return l && l.tipo === 'lista' && l.estado === 'activa'; }).map(i => i.p))].map(n => S.prodBy[key(n)]).filter(Boolean).slice(0, 20);
+  let html = `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="${p ? 'Buscar otro producto…' : 'Elige un producto…'}" autocomplete="off"><div id="hsugg" class="sgbox"></div></div>
+    ${inLists.length ? `<div class="chips" style="margin-top:10px">${inLists.map(x => `<button class="chip ${p && p.id === x.id ? 'on' : ''}" data-go="historial-${x.id}">${esc(x.n)}</button>`).join('')}</div>` : ''}`;
+  if (!p) {
+    const recent = S.precios.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : 0).slice(0, 25);
+    html += `<div class="sec"><h2>Últimos precios registrados</h2></div><div class="rows">${recent.map(h => { const pr = S.prodBy[key(h.p)];
+      return `<div class="row ${pr ? 'tap' : ''}" ${pr ? `data-go="historial-${pr.id}"` : ''}><span class="dot" style="background:${supColor(h.s)}"></span><div class="main"><div class="t">${esc(h.p)}</div><div class="s">${esc(supShort(h.s))}${h.m ? ' · ' + esc(h.m) : ''} · ${fdate(h.f)}</div></div><div class="end num" style="font-weight:700">${usd(h.v)}</div></div>`; }).join('') || '<div class="empty">Aún no hay precios.</div>'}</div>`;
+    $('#main').innerHTML = html; bindHistSearch(); return;
+  }
   const m = L[key(p.n)] || {}, ch = cheapest(p.n), vals = S.supers.map(s => m[s]).filter(Boolean).map(x => x.v), mx = Math.max(...vals);
   const hist = S.precios.filter(x => key(x.p) === key(p.n)).sort((a, b) => a.f < b.f ? 1 : -1);
-  $('#main').innerHTML = `
-    <div class="row" style="padding:0 4px 10px;min-height:0;border:0;gap:8px"><span class="badge gray">${catIcon(p.cat)} ${esc(p.cat)}</span><span class="badge gray">${esc(p.u)}</span>${ch && vals.length > 1 ? `<span class="muted" style="font-size:13px;margin-left:auto">Diferencia: <b>${usd(mx - ch.v)}</b></span>` : ''}</div>
+  const sf = UI.histSup && S.supers.includes(UI.histSup) ? UI.histSup : '';
+  const shown = sf ? hist.filter(h => h.s === sf) : hist;
+  html += `<div style="display:flex;align-items:center;gap:8px;margin:16px 4px 10px"><h2 style="margin:0;font-size:22px;flex:1">${esc(p.n)}</h2><span class="badge gray">${catIcon(p.cat)} ${esc(p.cat)}</span><span class="badge gray">${esc(p.u)}</span></div>
     <div class="pgrid">${S.supers.slice().sort((a, b) => (m[a] ? m[a].v : 1e9) - (m[b] ? m[b].v : 1e9)).map(s => { const x = m[s];
       if (!x) return `<div class="pc none" data-act="price" data-p="${esc(p.n)}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="b muted" style="font-size:16px">+ agregar</div><div class="c">Sin precio</div></div>`;
       const best = ch && ch.s === s, pct = ch ? Math.round((x.v - ch.v) / ch.v * 100) : 0, age = daysAgo(x.f);
-      return `<div class="pc ${best ? 'best' : ''}" data-act="price" data-p="${esc(p.n)}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><span class="k">${best ? '<span class="badge good">Mejor</span>' : pct > 0 ? `<span class="badge warn">+${pct}%</span>` : ''}</span><div class="b num">${usd(x.v)}</div><div class="c">${fdate(x.f)}${age > 60 ? ` · <span style="color:var(--warn)">hace ${age} d</span>` : ''}</div></div>`; }).join('')}</div>
+      return `<div class="pc ${best ? 'best' : ''}" data-act="price" data-p="${esc(p.n)}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><span class="k">${best ? '<span class="badge good">Mejor</span>' : pct > 0 ? `<span class="badge warn">+${pct}%</span>` : ''}</span><div class="b num">${usd(x.v)}</div>${x.m ? `<div class="c" style="color:var(--ink)">${esc(x.m)}</div>` : ''}<div class="c">${fdate(x.f)}${age > 60 ? ` · <span style="color:var(--warn)">hace ${age} d</span>` : ''}</div></div>`; }).join('')}</div>
+    ${ch && vals.length > 1 ? `<div class="hint">Entre el más barato y el más caro hay <b>${usd(mx - ch.v)}</b> de diferencia.</div>` : ''}
     <div class="btns" style="margin-top:12px"><button class="btn primary" style="flex:1" data-act="price" data-p="${esc(p.n)}">Registrar precio</button><button class="btn" style="flex:1" data-act="toList" data-p="${esc(p.n)}">+ A una lista</button></div>
-    <div class="sec"><h2>Evolución del precio</h2></div><div class="card pad chart">${chartSVG(hist)}</div>
-    <div class="sec"><h2>Historial (${hist.length})</h2></div>
-    <div class="rows">${hist.map(h => `<div class="row"><span class="dot" style="background:${supColor(h.s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(supShort(h.s))}</div><div class="s">${fdate(h.f)}</div></div><div class="end num" style="font-weight:700">${usd(h.v)}</div><button class="ib" data-act="delPrice" data-id="${h.id}" aria-label="Borrar">${ICON.trash}</button></div>`).join('') || '<div class="empty">Sin registros</div>'}</div>`;
-  bindChart();
+    <div class="sec"><h2>Evolución</h2></div><div class="card pad chart">${chartSVG(hist)}</div>
+    <div class="sec"><h2>Registros (${shown.length})</h2></div>
+    <div class="chips" style="margin-bottom:8px"><button class="chip ${!sf ? 'on' : ''}" data-act="histSup" data-s="">Todos</button>${S.supers.filter(s => m[s]).map(s => `<button class="chip ${sf === s ? 'on' : ''}" data-act="histSup" data-s="${esc(s)}"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</button>`).join('')}</div>
+    <div class="rows">${shown.map((h, k) => { const prev = shown.slice(k + 1).find(x => x.s === h.s), dv = prev ? h.v - prev.v : 0;
+      return `<div class="row"><span class="dot" style="background:${supColor(h.s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(supShort(h.s))}${h.m ? ` <span class="muted" style="font-weight:400">· ${esc(h.m)}</span>` : ''}</div><div class="s">${fdate(h.f)}</div></div><div class="end"><div class="num" style="font-weight:700">${usd(h.v)}</div>${prev && Math.abs(dv) > 0.004 ? `<div class="num" style="font-size:12px;color:${dv > 0 ? 'var(--bad)' : 'var(--brand)'}">${dv > 0 ? '▲' : '▼'} ${usd(Math.abs(dv))}</div>` : ''}</div><button class="ib" data-act="delPrice" data-id="${h.id}" aria-label="Borrar">${ICON.trash}</button></div>`; }).join('') || '<div class="empty">Sin registros</div>'}</div>`;
+  $('#main').innerHTML = html; bindChart(); bindHistSearch();
+}
+function bindHistSearch() {
+  const q = $('#hq'), box = $('#hsugg'); if (!q) return;
+  const draw = () => {
+    const t = fold(q.value); if (!t) { box.classList.remove('on'); return; }
+    const cnt = {}; S.precios.forEach(h => cnt[key(h.p)] = (cnt[key(h.p)] || 0) + 1);
+    const res = S.productos.filter(p => fold(p.n).includes(t)).sort((a, b) => fold(a.n).indexOf(t) - fold(b.n).indexOf(t) || a.n.localeCompare(b.n)).slice(0, 10);
+    box.innerHTML = res.map(p => `<div class="sg" data-go="historial-${p.id}"><span style="font-size:20px">${catIcon(p.cat)}</span><div style="flex:1"><div style="font-weight:600">${esc(p.n)}</div><div class="muted" style="font-size:12.5px">${cnt[key(p.n)] || 0} registros</div></div>${ICON.chev}</div>`).join('') || '<div class="sg muted">Sin resultados</div>';
+    box.classList.add('on');
+  };
+  q.oninput = draw; q.onfocus = draw;
+  q.onkeydown = e => { if (e.key === 'Enter') { const f = box.querySelector('[data-go]'); if (f) f.click(); } };
 }
 function chartSVG(hist) {
   const pts = hist.slice().sort((a, b) => a.f < b.f ? -1 : 1);
   if (!pts.length) return '<div class="empty">Sin datos</div>';
-  const W = 560, H = 230, P = { l: 44, r: 12, t: 12, b: 26 };
+  const W = window.innerWidth < 520 ? 340 : 560, H = window.innerWidth < 520 ? 210 : 230, P = { l: 40, r: 10, t: 12, b: 24 };
   const ts = pts.map(r => new Date(r.f + 'T12:00:00').getTime());
   let t0 = Math.min(...ts), t1 = Math.max(...ts); if (t0 === t1) { t0 -= 864e5 * 7; t1 += 864e5 * 7; }
   const vs = pts.map(r => r.v); let v0 = Math.min(...vs), v1 = Math.max(...vs);
@@ -793,7 +1074,7 @@ function vAjustes() {
       <button class="btn primary block" data-act="ajRates">Guardar tasas</button>
     </div>
     <div class="sec"><h2>Supermercados</h2></div>
-    <div class="rows">${S.supers.map(s => `<div class="row"><span class="dot" style="background:${supColor(s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(s)}</div><div class="s">${S.precios.filter(r => r.s === s).length} precios</div></div><button class="ib" data-act="delSup" data-s="${esc(s)}" aria-label="Quitar">${ICON.trash}</button></div>`).join('')}
+    <div class="rows">${S.supers.map(s => `<div class="row"><span class="dot" style="background:${supColor(s)}"></span><div class="main"><div class="t" style="font-weight:500">${esc(supShort(s))}</div><div class="s">${S.precios.filter(r => r.s === s).length} precios</div></div><button class="ib" data-act="editSup" data-s="${esc(s)}" aria-label="Editar">${ICON.edit}</button><button class="ib" data-act="delSup" data-s="${esc(s)}" aria-label="Quitar">${ICON.trash}</button></div>`).join('')}
       <div class="row"><input id="ajSup" placeholder="Nuevo supermercado" style="flex:1"><button class="btn primary" data-act="addSup">Agregar</button></div></div>
     <div class="sec"><h2>Exportar e importar</h2></div>
     <div class="card pad">
@@ -831,10 +1112,34 @@ function shNewList() {
   const tpls = S.listas.filter(l => l.tipo === 'plantilla'), prev = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'cerrada').sort((a, b) => a.cerradaEn < b.cerradaEn ? 1 : -1).slice(0, 5);
   const d = new Date();
   sheet('Nueva lista', `
-    <div class="field"><label>Nombre</label><input id="nlName" value="Mercado ${d.getDate()}/${d.getMonth() + 1}"></div>
+    <div class="field"><label>Nombre</label><input id="nlName" autocapitalize="sentences" value="Mercado ${d.getDate()}/${d.getMonth() + 1}"></div>
     <button class="opt" data-act="createList" data-from=""><span class="ic">📝</span><div><b>Lista vacía</b><span>Agrega los productos tú mismo</span></div></button>
     ${tpls.length ? `<div class="sec" style="margin:14px 2px 8px"><h2>Desde una plantilla</h2></div>${tpls.map(t => `<button class="opt" data-act="createList" data-from="${t.id}"><span class="ic">📋</span><div><b>${esc(t.nombre)}</b><span>${itemsOf(t.id).length} productos · ≈ ${usd(listStats(t.id).cheap)}</span></div></button>`).join('')}` : ''}
     ${prev.length ? `<div class="sec" style="margin:14px 2px 8px"><h2>Repetir una compra</h2></div>${prev.map(t => `<button class="opt" data-act="createList" data-from="${t.id}"><span class="ic">🔁</span><div><b>${esc(t.nombre)}</b><span>${fdate(t.cerradaEn)} · ${itemsOf(t.id).length} productos · ${usd(t.usd)}</span></div></button>`).join('')}` : ''}`);
+}
+function shBrand(id) {
+  SHEET.live = false;
+  const i = S.items.find(x => x.id === id); if (!i) return;
+  const bs_ = brandsOf(i.p);
+  const w = brandWord(i.p), W = w === 'corte' ? 'Corte' : 'Marca';
+  sheet(W, `<div class="muted" style="margin:-4px 0 12px">${esc(i.p)} · ${esc(supShort(i.s) || 'sin supermercado')}</div>
+    <div class="field"><label>¿Qué ${w} es?</label><input id="brIn" autocapitalize="sentences" value="${esc(i.m)}" placeholder="${w === 'corte' ? 'Ej.: solomo, pulpa negra, punta trasera…' : 'Ej.: Margarita, Polar, Mavesa…'}" autocomplete="off"></div>
+    ${bs_.length ? `<div class="field"><label>Usadas antes</label><div class="chips" style="flex-wrap:wrap">${bs_.map(b => `<button class="chip ${key(b) === key(i.m) ? 'on' : ''}" data-act="brandPick" data-id="${id}" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div></div>` : ''}
+    <div class="btns">${i.m ? `<button class="btn ghost" data-act="brandPick" data-id="${id}" data-b="">Quitar ${w}</button>` : ''}<button class="btn primary big" style="flex:1" data-act="brandSave" data-id="${id}">Guardar</button></div>`, { focus: '#brIn' });
+  $('#brIn').onkeydown = e => { if (e.key === 'Enter') A.brandSave({ id }); };
+}
+function shUnsaved(tid) {
+  const l = S.listBy[tid], D = DRAFTS[tid]; if (!l || !D) return;
+  sheet('Cambios sin guardar', `<p style="margin-top:0">${l.tipo === 'receta' ? 'La receta' : 'La plantilla'} <b>“${esc(D.list.nombre || l.nombre)}”</b> tiene cambios sin guardar.</p>
+    <div class="btns"><button class="btn danger" style="flex:1" id="unD">Descartar</button><button class="btn" style="flex:1" id="unB">Volver</button><button class="btn primary" style="flex:1" id="unS">Guardar</button></div>`);
+  $('#unS').onclick = () => { draftSave(tid); closeSheet(); render(true); sync(); toast('Cambios guardados ✓'); };
+  $('#unD').onclick = () => { draftCancel(tid); closeSheet(); commit(); toast('Cambios descartados'); };
+  $('#unB').onclick = () => { closeSheet(); go('lista-' + tid); };
+}
+function shRapida() {
+  SHEET.live = false;
+  sheet('⚡ Compra rápida', `<p class="muted" style="margin-top:0">Para comprar algo puntual sin armar una lista. ¿Dónde estás comprando?</p>
+    ${S.supers.map(s => `<button class="opt" data-act="createRapida" data-s="${esc(s)}"><span class="ic"><span class="dot" style="background:${supColor(s)};width:14px;height:14px"></span></span><div><b>${esc(supShort(s))}</b><span>${S.precios.filter(r => r.s === s).length} precios conocidos</span></div></button>`).join('')}`);
 }
 function shAddCat(lid, cat) {
   const inList = {}; itemsOf(lid).forEach(i => inList[key(i.p)] = i);
@@ -853,29 +1158,31 @@ function shItem(id) {
     <div class="sup-pick">${S.supers.map(s => { const x = m[s]; return `<button class="sp ${i.s === s ? 'on' : ''}" data-act="pickSup" data-id="${i.id}" data-s="${esc(s)}"><div class="a"><span class="dot" style="background:${supColor(s)}"></span>${esc(supShort(s))}</div><div class="b num">${x ? usd(x.v) : '—'}</div><div class="c">${x ? (c && c.s === s ? '★ más barato' : fdate(x.f)) : 'sin precio'}</div></button>`; }).join('')}</div>
     <div class="field" style="margin-top:14px"><label>Precio por ${p.u === 'Kg' ? 'kilo' : 'unidad'} ($)</label><input type="text" inputmode="decimal" placeholder="Ej.: 0,00" value="${fmtIn(i.v)}" data-chg="price" data-id="${i.id}"></div>
     <div class="kv"><span class="muted">Subtotal</span><b class="num">${usd(i.v * i.q)}</b></div>
-    <div class="btns" style="margin-top:10px"><button class="btn danger" data-act="delItem" data-id="${i.id}">Quitar</button><button class="btn" style="flex:1" data-go="producto-${p.id || ''}" ${p.id ? '' : 'disabled'}>Ver precios</button><button class="btn primary" style="flex:1" data-act="closeSheet">Listo</button></div>`);
+    <div class="btns" style="margin-top:10px"><button class="btn danger" data-act="delItem" data-id="${i.id}">Quitar</button><button class="btn" style="flex:1" data-go="historial-${p.id || ''}" ${p.id ? '' : 'disabled'}>Ver precios</button><button class="btn primary" style="flex:1" data-act="closeSheet">Listo</button></div>`);
 }
 function shPrice(p, s) {
   SHEET.live = false;
   sheet('Registrar precio', `
     <div class="field"><label>Producto</label><input id="spP" value="${esc(p || '')}" list="dlP"><datalist id="dlP">${S.productos.map(x => `<option value="${esc(x.n)}">`).join('')}</datalist></div>
     <div class="field"><label>Supermercado</label><select id="spS">${S.supers.map(x => `<option ${x === s ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="field"><label>Marca o corte · opcional</label><input id="spM" autocapitalize="sentences" list="dlM" placeholder="Ej.: Margarita" autocomplete="off"><datalist id="dlM"></datalist></div>
     <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Precio $</label><input id="spV" type="text" inputmode="decimal" placeholder="Ej.: 0,00"></div><div class="field" style="flex:1"><label>Fecha</label><input id="spF" type="date" value="${todayISO()}"></div></div>
     <div class="hint" id="spH" style="margin:-4px 0 12px"></div>
     <button class="btn primary block big" data-act="savePrice">Guardar precio</button>`, { focus: p ? '#spV' : '#spP' });
-  const h = () => { const x = last($('#spP').value, $('#spS').value); $('#spH').textContent = x ? `Último: ${usd(x.v)} el ${fdate(x.f)}` : 'Sin precio previo aquí'; };
+  const h = () => { const x = last($('#spP').value, $('#spS').value); $('#spH').textContent = x ? `Último: ${usd(x.v)}${x.m ? ' (' + x.m + ')' : ''} el ${fdate(x.f)}` : 'Sin precio previo aquí'; $('#dlM').innerHTML = brandsOf($('#spP').value).map(b => `<option value="${esc(b)}">`).join(''); };
   $('#spP').oninput = h; $('#spS').onchange = h; h();
   $('#spV').onkeydown = e => { if (e.key === 'Enter') A.savePrice(); };
 }
-function shProd(id, name, then) {
-  SHEET.live = false;
+function shProd(id, name, then, opts) {
+  SHEET.live = false; opts = opts || {};
   const p = id ? S.productos.find(x => x.id === id) : null;
   sheet(p ? 'Editar producto' : 'Nuevo producto', `
-    <div class="field"><label>Nombre</label><input id="ppN" value="${esc(p ? p.n : name || '')}" placeholder="Ej.: Arroz 1kg"></div>
+    <div class="field"><label>Nombre</label><input id="ppN" autocapitalize="sentences" value="${esc(p ? p.n : name || '')}" placeholder="Ej.: Arroz 1kg"></div>
+    ${opts.price ? `<div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>${opts.shop ? 'Precio que pagas' : 'Precio estimado'} ($)</label><input id="ppV" type="text" inputmode="decimal" placeholder="Opcional"></div><div class="field" style="flex:1"><label>Marca o corte</label><input id="ppM" autocapitalize="sentences" placeholder="Opcional" autocomplete="off"></div></div>` : ''}
     <div class="field"><label>Unidad</label><div class="seg" style="margin:0"><button class="${!p || p.u !== 'Kg' ? 'on' : ''}" data-act="unit" data-u="Und">Por unidad</button><button class="${p && p.u === 'Kg' ? 'on' : ''}" data-act="unit" data-u="Kg">Por kilo</button></div></div>
     <div class="field"><label>Categoría</label><div class="chips" style="flex-wrap:wrap">${S.cats.map(c => `<button class="chip ${(p ? p.cat : 'Otros') === c ? 'on' : ''}" data-act="pcatPick" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)}</button>`).join('')}</div></div>
     ${p ? '<div class="hint" style="margin:-4px 0 12px">Si cambias el nombre, se actualiza también en el historial y en las listas.</div>' : ''}
-    <div class="btns">${p ? '<button class="btn danger" data-act="delProd" data-id="' + p.id + '">Eliminar</button>' : ''}<button class="btn primary big" style="flex:1" data-act="saveProd" data-id="${p ? p.id : ''}">Guardar</button></div>`, { focus: p ? null : '#ppN' });
+    <div class="btns">${p ? '<button class="btn danger" data-act="delProd" data-id="' + p.id + '">Eliminar</button>' : ''}<button class="btn primary big" style="flex:1" data-act="saveProd" data-id="${p ? p.id : ''}">${opts.price ? 'Guardar y agregar' : 'Guardar'}</button></div>`, { focus: p ? null : (opts.price && name ? '#ppV' : '#ppN') });
   SHEET.then = then || null;
 }
 function shToList(p) {
@@ -885,24 +1192,54 @@ function shToList(p) {
     ${tpl.map(l => `<button class="opt" data-act="addTo" data-lid="${l.id}" data-p="${esc(p)}"><span class="ic">📋</span><div><b>${esc(l.nombre)}</b><span>Plantilla · ${itemsOf(l.id).length} productos</span></div></button>`).join('')}
     <button class="opt" data-act="addToNew" data-p="${esc(p)}"><span class="ic">＋</span><div><b>Nueva lista</b><span>Crear una lista con este producto</span></div></button>`);
 }
+function shRecTo(rid) {
+  SHEET.live = false;
+  const r = S.listBy[rid], act_ = S.listas.filter(l => l.tipo === 'lista' && l.estado === 'activa' && !l.rapida).sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  sheet('Añadir “' + r.nombre + '”', `<p class="muted" style="margin-top:0">${itemsOf(rid).length} ingredientes. Si alguno ya está en la lista, se suma la cantidad.</p>
+    ${act_.map(l => `<button class="opt" data-act="recAdd" data-rid="${rid}" data-lid="${l.id}"><span class="ic">🛒</span><div><b>${esc(l.nombre)}</b><span>${itemsOf(l.id).length} productos</span></div></button>`).join('')}
+    <button class="opt" data-act="recAdd" data-rid="${rid}" data-lid=""><span class="ic">＋</span><div><b>Nueva lista</b><span>Crear una lista con estos ingredientes</span></div></button>`);
+}
+const SWATCHES = ['#16a34a', '#15803d', '#65a30d', '#0d9488', '#0ea5e9', '#2563eb', '#1e3a8a', '#4f46e5', '#9333ea', '#db2777', '#dc2626', '#ea580c', '#d97706', '#ca8a04', '#78350f', '#475569'];
+function shSuper(name) {
+  SHEET.live = false;
+  const cur = supColor(name);
+  sheet('Editar supermercado', `<div class="field"><label>Nombre</label><input id="suN" value="${esc(supShort(name))}" autocapitalize="words"></div>
+    <div class="field"><label>Color</label><div class="sw">${SWATCHES.map(c => `<button class="swc ${c === cur ? 'on' : ''}" style="background:${c}" data-act="swPick" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}
+      <label class="swc custom" title="Otro color"><input type="color" id="suC" value="${cur}"></label></div></div>
+    <div class="sp-prev"><span class="dot" id="suDot" style="background:${cur};width:12px;height:12px"></span> <b id="suPrev">${esc(supShort(name))}</b></div>
+    <div class="hint" style="margin:6px 0 12px">El nombre se actualiza también en el historial de precios y en tus listas.</div>
+    <button class="btn primary block big" data-act="supSave" data-s="${esc(name)}">Guardar</button>`, { focus: '#suN' });
+  SHEET.color = cur;
+  $('#suN').oninput = () => $('#suPrev').textContent = $('#suN').value;
+  $('#suC').oninput = e => { SHEET.color = e.target.value; $('#suDot').style.background = SHEET.color; document.querySelectorAll('.swc').forEach(b => b.classList.remove('on')); };
+  $('#suN').onkeydown = e => { if (e.key === 'Enter') A.supSave({ s: name }); };
+}
+function shNewNamed(tipo) {
+  SHEET.live = false;
+  const rec = tipo === 'receta';
+  sheet(rec ? 'Nueva receta' : 'Nueva plantilla', `<div class="field"><label>Nombre</label><input id="nnN" placeholder="${rec ? 'Ej.: Torta de vainilla' : 'Ej.: Mercado del mes'}" autocapitalize="sentences"></div>
+    <button class="btn primary block big" data-act="createNamed" data-t="${tipo}">Crear</button>`, { focus: '#nnN' });
+  $('#nnN').onkeydown = e => { if (e.key === 'Enter') A.createNamed({ t: tipo }); };
+}
 function shListMenu(id) {
   SHEET.live = false;
   const l = S.listBy[id]; if (!l) return;
   sheet(l.nombre, `
-    <div class="field"><label>Nombre</label><div style="display:flex;gap:8px"><input id="lmN" value="${esc(l.nombre)}"><button class="btn primary" data-act="rename" data-id="${id}">Guardar</button></div></div>
-    ${l.tipo === 'lista' ? `<button class="opt" data-act="saveTpl" data-id="${id}"><span class="ic">📋</span><div><b>Guardar como plantilla</b><span>Para reutilizar estos productos</span></div></button>` : `<button class="opt" data-act="useTpl" data-id="${id}"><span class="ic">🛒</span><div><b>Crear lista con esta plantilla</b><span>Con los precios más recientes</span></div></button>`}
+    <div class="field"><label>Nombre</label><div style="display:flex;gap:8px"><input id="lmN" autocapitalize="sentences" value="${esc(l.nombre)}"><button class="btn primary" data-act="rename" data-id="${id}">Guardar</button></div></div>
+    ${l.tipo === 'receta' ? `<button class="opt" data-act="recTo" data-id="${id}"><span class="ic">🛒</span><div><b>Añadir ingredientes a una lista</b><span>Suma las cantidades si ya están</span></div></button>` : l.tipo === 'lista' ? `<button class="opt" data-act="saveTpl" data-id="${id}"><span class="ic">📋</span><div><b>Guardar como plantilla</b><span>Para reutilizar estos productos</span></div></button>` : `<button class="opt" data-act="useTpl" data-id="${id}"><span class="ic">🛒</span><div><b>Crear lista con esta plantilla</b><span>Con los precios más recientes</span></div></button>`}
+    ${l.tipo === 'lista' && S.listas.some(x => x.tipo === 'plantilla') ? `<button class="opt" data-act="updTpl" data-id="${id}"><span class="ic">🔄</span><div><b>Actualizar una plantilla con esta lista</b><span>Reemplaza sus productos y cantidades por los de esta lista</span></div></button>` : ''}
     <button class="opt" data-act="dup" data-id="${id}"><span class="ic">⧉</span><div><b>Duplicar</b><span>Copia con los mismos productos</span></div></button>
     ${l.tipo === 'lista' && l.estado === 'activa' ? `<button class="opt" data-act="uncheckAll" data-id="${id}"><span class="ic">↺</span><div><b>Desmarcar todo</b><span>Sacar todo del carrito</span></div></button>` : ''}
-    <button class="opt" data-act="delList" data-id="${id}" style="color:var(--bad)"><span class="ic">🗑️</span><div><b>Eliminar ${l.tipo === 'plantilla' ? 'plantilla' : 'lista'}</b><span>No borra el historial de precios</span></div></button>`);
+    <button class="opt" data-act="delList" data-id="${id}" style="color:var(--bad)"><span class="ic">🗑️</span><div><b>Eliminar ${l.tipo === 'plantilla' ? 'plantilla' : l.tipo === 'receta' ? 'receta' : 'lista'}</b><span>No borra el historial de precios</span></div></button>`);
 }
 function shFinish(lid) {
   SHEET.live = false;
   const its = itemsOf(lid), done = its.filter(i => i.c), rest = its.filter(i => !i.c), t = S.config.tasaBs;
-  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + i.v * i.q; });
-  const tot = done.reduce((a, i) => a + i.v * i.q, 0), noPrice = done.filter(i => !i.v).length;
+  const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + realP(i) * i.q; });
+  const tot = done.reduce((a, i) => a + realP(i) * i.q, 0), proj = done.reduce((a, i) => a + i.v * i.q, 0), noPrice = done.filter(i => !realP(i)).length;
   sheet('Terminar compra', `
     ${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}
-    <div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:18px"><b>Total</b><b class="num">${usd(tot)}</b></div>${t ? `<div class="kv muted" style="padding-top:0"><span>En bolívares</span><span class="num">${bs(tot * t)}</span></div>` : ''}
+    <div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:18px"><b>Total pagado</b><b class="num">${usd(tot)}</b></div><div class="kv muted" style="padding-top:0"><span>Proyectado</span><span class="num">${usd(proj)}</span></div>${t ? `<div class="kv muted" style="padding-top:0"><span>En bolívares</span><span class="num">${bs(tot * t)}</span></div>` : ''}
     <div class="hint" style="margin:8px 0 12px">Se guardarán ${done.length - noPrice} precios en el historial con la fecha de hoy.${noPrice ? ` ${noPrice} producto(s) sin precio no se guardan.` : ''}</div>
     ${rest.length ? `<label class="opt" style="cursor:pointer"><input type="checkbox" id="fnCarry" checked style="width:22px;height:22px;accent-color:var(--brand)"><div><b>Pasar los ${rest.length} no comprados a una lista nueva</b><span>${rest.slice(0, 4).map(i => esc(i.p)).join(', ')}${rest.length > 4 ? '…' : ''}</span></div></label>` : ''}
     <button class="btn primary block big" data-act="finishOk" data-id="${lid}">Terminar y guardar</button>`);
@@ -911,7 +1248,7 @@ function shFinish(lid) {
 /* ---------------- acciones de la interfaz ---------------- */
 const A = {
   closeSheet: () => closeSheet(),
-  back: () => { const r = route(); if (navStack > 0) history.back(); else go(r.v === 'producto' ? 'productos' : 'listas'); },
+  back: () => { const r = route(); if (navStack > 0) history.back(); else go('listas'); },
   syncInfo() {
     const st = STATUS;
     const txt = !configured() ? 'La app aún no está conectada con Google Sheets. Todo se guarda en este dispositivo. Ve a Ajustes para pegar la URL de la Web App y la clave.'
@@ -922,8 +1259,10 @@ const A = {
   },
   newList: () => shNewList(),
   createList(d) { const n = clean($('#nlName').value) || 'Lista'; closeSheet(); const id = act('newLista', n, 'lista', d.from || null); UI.mode[id] = 'plan'; go('lista-' + id); },
-  newTpl() { const id = act('newLista', 'Nueva plantilla', 'plantilla', null); go('lista-' + id); setTimeout(() => shListMenu(id), 150); },
-  useTpl(d) { const t = S.listBy[d.id], dd = new Date(); closeSheet(); const id = act('newLista', `${t.nombre} ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', d.id); UI.mode[id] = 'plan'; toast('Lista creada desde la plantilla'); go('lista-' + id); },
+  newTpl: () => shNewNamed('plantilla'),
+  tplSave(d) { draftSave(d.id); render(true); sync(); toast('Cambios guardados ✓'); },
+  tplCancel(d) { confirmBox('Descartar cambios', 'Se deshacen todos los cambios desde la última vez que guardaste.', 'Descartar', () => { draftCancel(d.id); commit(); toast('Cambios descartados'); }, true); },
+  useTpl(d) { if (draftDirty(d.id)) draftSave(d.id); const t = S.listBy[d.id], dd = new Date(); closeSheet(); const id = act('newLista', `${t.nombre} ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', d.id); UI.mode[id] = 'plan'; toast('Lista creada desde la plantilla'); go('lista-' + id); },
   repeat(d) { const t = S.listBy[d.id], dd = new Date(); const id = act('newLista', `${t.nombre.replace(/\s\d+\/\d+$/, '')} ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', d.id); UI.mode[id] = 'plan'; go('lista-' + id); },
   reopen(d) { act('reopenLista', d.id); UI.mode[d.id] = 'shop'; },
   mode(d) { UI.mode[d.id] = d.m; render(true); window.scrollTo(0, 0); },
@@ -932,14 +1271,39 @@ const A = {
   saveTpl(d) { const l = S.listBy[d.id]; closeSheet(); act('newLista', l.nombre.replace(/\s\d+\/\d+$/, ''), 'plantilla', d.id); toast('Guardada como plantilla ✓'); },
   dup(d) { const l = S.listBy[d.id]; closeSheet(); const id = act('newLista', l.nombre + ' (copia)', l.tipo, d.id); go('lista-' + id); },
   uncheckAll(d) { closeSheet(); itemsOf(d.id).filter(i => i.c).forEach(i => Act.itemUpdate(i.id, { c: false })); commit(); },
-  delList(d) { const l = S.listBy[d.id]; confirmBox('Eliminar', `¿Eliminar “${esc(l.nombre)}”? El historial de precios se conserva.`, 'Eliminar', () => { act('deleteLista', d.id); go(l.tipo === 'plantilla' ? 'plantillas' : 'listas'); }, true); },
+  delList(d) { const l = S.listBy[d.id]; confirmBox('Eliminar', `¿Eliminar “${esc(l.nombre)}”? El historial de precios se conserva.`, 'Eliminar', () => { act('deleteLista', d.id); go(l.tipo !== 'lista' ? 'plantillas' : 'listas'); }, true); },
   addCat: d => liveSheet(shAddCat, d.lid, d.cat),
-  addProd(d) { act('itemAdd', d.lid, d.p, 1); if (!d.stay) { const q = $('#q'); if (q) { q.value = ''; drawSugg(); } toast('Agregado: ' + d.p); } },
-  createProd(d) { const lid = d.lid; shProd(null, d.p, name => { act('itemAdd', lid, name, 1); const q = $('#q'); if (q) q.value = ''; toast('Creado y agregado: ' + name); }); },
+  addProd(d) { const shop = d.mode === 'shop'; act('itemAdd', d.lid, d.p, 1, shop ? hereOf(S.listBy[d.lid]) : undefined, shop); if (!d.stay) { const q = $('#q'); if (q) { q.value = ''; drawSugg(); } toast('Agregado: ' + d.p); } },
+  createProd(d) { const lid = d.lid, shop = d.mode === 'shop'; shProd(null, d.p, (name, pv, pm) => { act('itemAdd', lid, name, 1, shop ? hereOf(S.listBy[lid]) : undefined, shop, pv, pm); const q = $('#q'); if (q) { q.value = ''; drawSugg(); } toast((shop ? 'En el carrito: ' : 'Agregado: ') + name); }, { price: true, shop }); },
+  rapida: () => shRapida(),
+  sort(d) { UI.sort[d.m] = d.k; LS.set('sort', UI.sort); if (d.k !== 'mine') UI.reorder = null; render(true); },
+  reorder(d) { UI.reorder = UI.reorder === d.id ? null : d.id; UI.open = null; render(true); },
+  mv(d) { const i = S.items.find(x => x.id === d.id); if (i) act('move', i.lid, d.id, +d.d); },
+  tplTab(d) { UI.tplTab = d.t; LS.set('tplTab', d.t); render(true); },
+  newRec: () => shNewNamed('receta'),
+  recTo(d) { if (draftDirty(d.id)) { draftSave(d.id); sync(); } shRecTo(d.id); },
+  recAdd(d) { let lid = d.lid; const r = S.listBy[d.rid]; closeSheet();
+    if (!lid) { const dd = new Date(); lid = Act.newLista(`Mercado ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', null); }
+    const n = Act.recToList(d.rid, lid); commit(); toast(`${n} ingredientes de “${r.nombre}” añadidos ✓`); if (!d.lid) go('lista-' + lid); },
+  editSup: d => shSuper(d.s),
+  delAsk(d) { const i = S.items.find(x => x.id === d.id); if (i) confirmBox('Quitar producto', `¿Quitar “${esc(i.p)}”?`, 'Quitar', () => { UI.open = null; act('itemDelete', i.id); }, true); },
+  updTpl(d) { const lid = d.id, ts = S.listas.filter(x => x.tipo === 'plantilla');
+    sheet('Actualizar plantilla', `<p class="muted" style="margin-top:0">¿Qué plantilla quieres reemplazar con los ${itemsOf(lid).length} productos de esta lista?</p>${ts.map(t => `<button class="opt" data-act="updTplOk" data-tid="${t.id}" data-lid="${lid}"><span class="ic">📋</span><div><b>${esc(t.nombre)}</b><span>Ahora tiene ${itemsOf(t.id).length} productos</span></div></button>`).join('')}`); },
+  updTplOk(d) { const t = S.listBy[d.tid]; confirmBox('Actualizar plantilla', `“${esc(t.nombre)}” quedará con los mismos productos y cantidades de esta lista.`, 'Actualizar', () => { act('replaceTpl', d.tid, d.lid); toast('Plantilla actualizada ✓'); }); },
+  supSave(d) { const n = $('#suN').value; try { Act.updateSuper(d.s, n, SHEET.color); } catch (e) { return toast(e.message, true); } closeSheet(); commit(); toast('Supermercado actualizado ✓'); },
+  swPick(d) { SHEET.color = d.c; document.querySelectorAll('.swc').forEach(b => b.classList.toggle('on', b.dataset.c === d.c)); $('#suDot').style.background = d.c; $('#suC').value = d.c; },
+  createNamed(d) { const n = clean($('#nnN').value); if (!n) { toast('Escribe un nombre', true); $('#nnN').focus(); return; } closeSheet(); const id = act('newLista', n, d.t, null); go('lista-' + id); },
+  brand: d => shBrand(d.id),
+  brandPick(d) { closeSheet(); act('itemUpdate', d.id, { m: d.b }); },
+  brandSave(d) { const v = $('#brIn').value; closeSheet(); act('itemUpdate', d.id, { m: v }); },
+  createRapida(d) { closeSheet(); const dd = new Date(); const id = act('newLista', `Compra rápida ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', null, null, { rapida: true, superActual: d.s }); go('lista-' + id); setTimeout(() => { const q = $('#q'); if (q) q.focus(); }, 250); },
   qty(d) { const i = S.items.find(x => x.id === d.id); if (!i) return; const nq = Math.round((i.q + +d.d) * 100) / 100; if (nq <= 0) { confirmBox('Quitar producto', `¿Quitar “${esc(i.p)}” de la lista?`, 'Quitar', () => act('itemDelete', i.id), true); return; } act('itemUpdate', i.id, { q: nq }); },
   item: d => liveSheet(shItem, d.id),
-  pickSup(d) { const i = S.items.find(x => x.id === d.id), x = last(i.p, d.s); act('itemUpdate', d.id, { s: d.s, v: x ? x.v : i.v }); },
-  delItem(d) { closeSheet(); act('itemDelete', d.id); },
+  pickSup(d) { const i = S.items.find(x => x.id === d.id), x = last(i.p, d.s), f = { s: d.s, v: x ? x.v : i.v }; if (x && x.m) f.m = x.m; if (d.mode === 'shop' && i.c) f.r = x ? x.v : ''; act('itemUpdate', d.id, f); },
+  expand(d) { UI.open = UI.open === d.id ? null : d.id; render(true); },
+  sumMode(d) { UI.sumMode = d.m; LS.set('sumMode', d.m); render(true); },
+  histSup(d) { UI.histSup = d.s; render(true); },
+  delItem(d) { closeSheet(); UI.open = null; act('itemDelete', d.id); },
   toggle(d) { const i = S.items.find(x => x.id === d.id); if (i) act('itemUpdate', d.id, { c: !i.c }); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { } },
   stratToggle(d, e) { e.preventDefault(); UI.stratOpen = UI.stratOpen === d.id ? null : d.id; render(true); },
   strat(d) { const before = listTotal(d.id); let r; try { r = Act.strategy(d.id, d.s); } catch (e) { return toast(e.message, true); } commit(); const diff = before - listTotal(d.id);
@@ -955,7 +1319,8 @@ const A = {
     const n = clean($('#ppN').value), u = (document.querySelector('#shBody [data-act=unit].on') || {}).dataset?.u || 'Und', c = (document.querySelector('#shBody [data-act=pcatPick].on') || {}).dataset?.cat || 'Otros';
     const then = SHEET.then;
     try { if (d.id) Act.editProducto(d.id, n, u, c); else Act.addProducto(n, u, c); } catch (e) { return toast(e.message, true); }
-    closeSheet(); commit(); toast('Guardado ✓'); if (then) then(n);
+    const pv = $('#ppV') ? num($('#ppV').value) : 0, pm = $('#ppM') ? clean($('#ppM').value) : '';
+    closeSheet(); commit(); if (then) then(n, pv, pm); else toast('Guardado ✓');
   },
   delProd(d) { const p = S.productos.find(x => x.id === d.id); confirmBox('Eliminar producto', `¿Eliminar “${esc(p.n)}” del catálogo? Su historial de precios se conserva.`, 'Eliminar', () => { act('deleteProducto', d.id); go('productos'); }, true); },
   price: d => shPrice(d.p, d.s),
@@ -963,7 +1328,7 @@ const A = {
     let p = clean($('#spP').value), s = $('#spS').value, v = num($('#spV').value), f = $('#spF').value || todayISO();
     if (!p || !(v > 0)) return toast('Completa producto y precio', true);
     const ex = S.prodBy[key(p)];
-    try { if (ex) p = ex.n; else Act.addProducto(p, 'Und', 'Otros'); Act.addPrecio(p, s, v, f); } catch (e) { return toast(e.message, true); }
+    try { if (ex) p = ex.n; else Act.addProducto(p, 'Und', 'Otros'); Act.addPrecio(p, s, v, f, $('#spM').value); } catch (e) { return toast(e.message, true); }
     // actualiza el precio en las listas activas que lo tengan en ese supermercado
     S.items.filter(i => key(i.p) === key(p) && i.s === s && !i.c && S.listBy[i.lid] && S.listBy[i.lid].estado === 'activa').forEach(i => Act.itemUpdate(i.id, { v }));
     closeSheet(); commit(); toast('Precio guardado ✓');
@@ -992,6 +1357,10 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, k = t.dataset && t.dataset.chg; if (!k) return;
   if (k === 'price') act('itemUpdate', t.dataset.id, { v: num(t.value) });
+  if (k === 'real') act('itemUpdate', t.dataset.id, { r: t.value });
+  if (k === 'here') act('setHere', t.dataset.lid, t.value);
+  if (k === 'notas') act('setNotas', t.dataset.id, t.value);
+  if (k === 'sup' && t.value) A.pickSup({ id: t.dataset.id, s: t.value, mode: t.dataset.mode });
   if (k === 'qtyIn') { const q = num(t.value); if (q > 0) act('itemUpdate', t.dataset.id, { q }); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.chg) e.target.blur(); if (e.key === 'Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
@@ -1006,9 +1375,9 @@ async function exportXLSX() {
   await loadXLSX();
   const wb = XLSX.utils.book_new(), add = (n, rows) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{}]), n);
   add('Comparativa', S.productos.slice().sort((a, b) => (S.cats.indexOf(a.cat) - S.cats.indexOf(b.cat)) || a.n.localeCompare(b.n)).map(p => { const o = { Categoría: p.cat, Producto: p.n, Unidad: p.u }; S.supers.forEach(s => { const x = last(p.n, s); o[s] = x ? x.v : ''; }); const c = cheapest(p.n); o['Más barato'] = c ? c.s : ''; o['Precio mínimo'] = c ? c.v : ''; return o; }));
-  add('Precios', S.precios.slice().sort((a, b) => a.f < b.f ? 1 : -1).map(r => ({ Fecha: r.f, Producto: r.p, Supermercado: r.s, Precio: r.v })));
+  add('Precios', S.precios.slice().sort((a, b) => a.f < b.f ? 1 : -1).map(r => ({ Fecha: r.f, Producto: r.p, Marca: r.m, Supermercado: r.s, Precio: r.v })));
   add('Listas', S.listas.map(l => ({ Lista: l.nombre, Tipo: l.tipo, Estado: l.estado, Creada: l.fecha, Cerrada: l.cerradaEn, 'Total USD': l.usd || Math.round(listTotal(l.id) * 100) / 100, 'Total Bs': l.bs || '' })));
-  add('Productos de listas', S.items.map(i => ({ Lista: (S.listBy[i.lid] || {}).nombre || '', Producto: i.p, Cantidad: i.q, Supermercado: i.s, Precio: i.v, Subtotal: Math.round(i.v * i.q * 100) / 100, Comprado: i.c ? 'Sí' : 'No' })));
+  add('Productos de listas', S.items.map(i => ({ Lista: (S.listBy[i.lid] || {}).nombre || '', Producto: i.p, Marca: i.m, Cantidad: i.q, Supermercado: i.s, Precio: i.v, Subtotal: Math.round(i.v * i.q * 100) / 100, Comprado: i.c ? 'Sí' : 'No' })));
   add('Productos', S.productos.map(p => ({ Producto: p.n, Unidad: p.u, Categoría: p.cat })));
   XLSX.writeFile(wb, `mercado_${todayISO()}.xlsx`);
 }
@@ -1022,7 +1391,7 @@ const ALIAS = {
   supermercado: ['supermercado', 'super', 'store', 'tienda', 'market', 'supermarket', 'comercio'],
   precio: ['precio', 'price', 'monto', 'amount', 'costo', 'cost', 'valor'],
   fecha: ['fecha', 'date', 'dia'], unidad: ['unidad', 'unit', 'und', 'medida'],
-  cantidad: ['cantidad', 'cant', 'qty', 'quantity'], categoria: ['categoria', 'category', 'rubro', 'seccion']
+  cantidad: ['cantidad', 'cant', 'qty', 'quantity'], categoria: ['categoria', 'category', 'rubro', 'seccion'], marca: ['marca', 'brand'], plantilla: ['plantilla', 'template', 'receta']
 };
 const normH = h => String(h ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
 const HEADER_WORDS = new Set(Object.values(ALIAS).flat());
@@ -1037,7 +1406,7 @@ function mapHeaders(row) {
 async function importFile(file) {
   await loadXLSX();
   const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
-  let nP = 0, nH = 0, nL = 0, dup = 0, newList = null;
+  let nP = 0, nH = 0, nL = 0, nT = 0, dup = 0, newList = null; const tplIds = {};
   const knownSup = new Set(S.supers.map(key));
   const existing = new Set(Object.values(DB.precios).map(r => [normDate(r.fecha), key(r.producto), key(r.supermercado), num(r.precio)].join('|')));
   wb.SheetNames.forEach(sn => {
@@ -1047,7 +1416,8 @@ async function importFile(file) {
     if (hi < 0) return;
     const kind = m.cantidad !== undefined ? 'lista' : m.precio !== undefined && m.supermercado !== undefined ? 'precios' : 'productos';
     grid.slice(hi + 1).forEach(row => {
-      const p = clean(row[m.producto]); if (!p || HEADER_WORDS.has(normH(p))) return;
+      let p = clean(row[m.producto]); if (!p || HEADER_WORDS.has(normH(p))) return;
+      p = NAME_FIX[p] || cap(p);
       if (kind === 'lista' && !(num(row[m.cantidad]) > 0)) return;
       let prod = findBy('productos', 'nombre', p);
       if (!prod) { prod = put('productos', { id: uid('PR'), nombre: p, unidad: m.unidad !== undefined ? (clean(row[m.unidad]) || 'Und') : 'Und', categoria: m.categoria !== undefined ? (clean(row[m.categoria]) || 'Otros') : 'Otros' }); nP++; }
@@ -1058,14 +1428,23 @@ async function importFile(file) {
         const v = num(row[m.precio]); if (!(v > 0) || !s) return;
         const f = (m.fecha !== undefined && normDate(row[m.fecha])) || todayISO(), k = [f, key(prod.nombre), key(s), v].join('|');
         if (existing.has(k)) { dup++; return; } existing.add(k);
-        put('precios', { id: uid('H'), fecha: f, producto: prod.nombre, supermercado: s, precio: v }); nH++;
+        put('precios', { id: uid('H'), fecha: f, producto: prod.nombre, supermercado: s, precio: v, marca: m.marca !== undefined ? clean(row[m.marca]) : '' }); nH++;
+      } else if (kind === 'lista' && m.plantilla !== undefined && clean(row[m.plantilla])) {
+        const tn = cap(row[m.plantilla]), isRec = normH(grid[hi][m.plantilla]) === 'receta';
+        if (!tplIds[key(tn)]) {
+          const ex = Object.values(DB.listas).find(l => l.tipo !== 'lista' && key(l.nombre) === key(tn));
+          if (ex) { Object.values(DB.items).filter(i => String(i.listaId) === ex.id).forEach(i => del('items', i.id)); tplIds[key(tn)] = ex.id; }
+          else { tplIds[key(tn)] = uid('T'); put('listas', { id: tplIds[key(tn)], nombre: tn, tipo: isRec ? 'receta' : 'plantilla', estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' }); nT++; }
+        }
+        const b = bestFor(prod.nombre, s || CHEAP), ord = Object.values(DB.items).filter(i => String(i.listaId) === tplIds[key(tn)]).length;
+        put('items', { id: uid('I'), listaId: tplIds[key(tn)], producto: prod.nombre, cantidad: num(row[m.cantidad]) || 1, supermercado: b.s, precio: m.precio !== undefined && num(row[m.precio]) ? num(row[m.precio]) : b.v, precioReal: '', marca: m.marca !== undefined ? cap(row[m.marca]) : '', orden: ord, comprado: false }); nL++;
       } else if (kind === 'lista') {
         if (!newList) { const d = new Date(); newList = uid('L'); put('listas', { id: newList, nombre: `Importada ${d.getDate()}/${d.getMonth() + 1}`, tipo: 'lista', estado: 'activa', fecha: todayISO(), cerradaEn: '', totalUSD: '', tasa: '', totalBs: '' }); }
         put('items', { id: uid('I'), listaId: newList, producto: prod.nombre, cantidad: num(row[m.cantidad]) || 1, supermercado: s, precio: m.precio !== undefined ? num(row[m.precio]) : 0, comprado: false }); nL++;
       }
     });
   });
-  lastImportMsg = `Importado: ${nP} productos nuevos, ${nH} precios${nL ? `, ${nL} productos en una lista nueva` : ''}${dup ? ` (${dup} precios repetidos omitidos)` : ''}.`;
+  lastImportMsg = `Importado: ${nP} productos nuevos, ${nH} precios${nT || Object.keys(tplIds).length ? `, ${Object.keys(tplIds).length} plantilla(s) con ${nL} productos` : nL ? `, ${nL} productos en una lista nueva` : ''}${dup ? ` (${dup} precios repetidos omitidos)` : ''}.`;
   commit(); toast(lastImportMsg);
 }
 
@@ -1074,6 +1453,8 @@ function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.classNa
 
 /* ---------------- inicio ---------------- */
 if (DEMO_SEED) $('#demoBanner').style.display = 'block';
+if (migrateCats()) save();
+if (migrateNames()) save();
 buildS();
 if (!location.hash) history.replaceState(null, '', '#listas');
 render(true);
