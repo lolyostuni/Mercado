@@ -197,6 +197,15 @@ input:focus,select:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(
 .pauto{display:inline-block;min-width:60px;padding:6px 4px;font-weight:650;font-size:15px;text-align:right}
 .rm{border:0;background:transparent;color:#b0b6b1;font-size:12px;padding:4px 0 0;display:block;margin-left:auto}
 .rm:active{color:var(--bad)}
+.money{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.money small{font-size:11.5px;color:var(--muted);font-weight:500}
+#azrail{position:fixed;right:2px;z-index:26;display:none;flex-direction:column;justify-content:space-between;align-items:center;width:22px;padding:4px 0;touch-action:none;user-select:none;-webkit-user-select:none;max-height:640px;margin:auto 0}
+#azrail span{font-size:10.5px;font-weight:700;color:var(--brand);line-height:1;padding:1px 0;width:100%;text-align:center;cursor:pointer}
+#azrail span.off{color:#c9cec8}
+#azbub{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:20px;background:rgba(27,33,30,.85);color:#fff;font-size:36px;font-weight:800;display:none;place-items:center;z-index:60;pointer-events:none}
+body.has-rail main{padding-right:28px}
+.azh{padding:5px 14px;background:var(--soft);font-size:12.5px;font-weight:800;color:var(--brand);border-top:1px solid var(--line);letter-spacing:.5px}
+.rows .azh:first-child{border-top:0}
 .sortbar{display:flex;align-items:center;gap:6px;margin:14px 2px 2px;font-size:13px;flex-wrap:wrap}
 .chip.sm{padding:5px 11px;font-size:13px}
 .mv{display:flex;flex-direction:column;gap:3px;flex:none}
@@ -263,13 +272,15 @@ textarea.notes:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(--br
 <div id="footbar"><div class="in" id="footin"></div></div>
 <div id="sheet"><div class="bg" data-act="closeSheet"></div><div class="panel"><div class="grab"></div><div class="sh"><h3 id="shTitle"></h3><button class="ib" data-act="closeSheet" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="sb" id="shBody"></div></div></div>
 <div class="toast" id="toast"></div>
+<div id="azrail" aria-label="Índice alfabético"></div>
+<div id="azbub"></div>
 
 <script>
 /* ==========================================================
    MERCADO v3 · listas, plantillas y comparación de precios
    Datos en Google Sheets (Code.gs como Web App) + respaldo local
    ========================================================== */
-const APP_VERSION = '3.8.1';
+const APP_VERSION = '3.9.0';
 const API_REQUIRED = 3;
 const DEMO_SEED = null;   // solo la vista previa trae datos de ejemplo
 const TABLES = ['productos', 'supermercados', 'precios', 'listas', 'items'];
@@ -393,6 +404,9 @@ const catIcon = c => CAT_ICON[c] || '📦';
 const supColor = s => { if (S.supCol[s]) return S.supCol[s]; const i = S.supers.indexOf(s); return i < 0 ? '#a1a1aa' : PALETTE[i % PALETTE.length]; };
 const itemsOf = lid => S.itemsBy[lid] || [];
 const realP = i => i.r || i.v;
+const bsOf = (n, t) => { t = t ?? S.config.tasaBs; return t ? bs(n * t) : ''; };
+const money = (n, t) => `<span class="num money"><b>${usd(n)}</b>${bsOf(n, t) ? `<small>${bsOf(n, t)}</small>` : ''}</span>`;
+const azOf = s => { const c = fold(s).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
 function brandsOf(p) {                 // marcas usadas antes para un producto, la más reciente primero
   const seen = new Map();
   S.precios.filter(r => key(r.p) === key(p) && r.m).sort((a, b) => a.f < b.f ? 1 : -1).forEach(r => { if (!seen.has(key(r.m))) seen.set(key(r.m), r.m); });
@@ -708,7 +722,7 @@ window.addEventListener('hashchange', () => {
 let pendingRender = false;
 const editing = () => { const a = document.activeElement; return a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.id !== 'q'; };
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !editing()) { pendingRender = false; render(true); } }, 60));
-const UI = { mode: {}, prodCat: '', prodQ: '', open: null, sumMode: LS.get('sumMode', 'total'), histSup: '', sort: Object.assign({ plan: 'cat', shop: 'sup' }, LS.get('sort', {})), reorder: null, tplTab: LS.get('tplTab', 'tpl') };
+const UI = { mode: {}, prodCat: '', prodQ: '', open: null, sumMode: LS.get('sumMode', 'total'), histSup: '', sort: Object.assign({ plan: 'cat', shop: 'sup' }, LS.get('sort', {})), reorder: null, tplTab: LS.get('tplTab', 'tpl'), prodSort: LS.get('prodSort', 'az'), histView: LS.get('histView', 'az') };
 
 function render(force) {
   if (!S) return;
@@ -725,8 +739,42 @@ function render(force) {
   const sy = $('#sync'); if (sy) paintSync(sy);
   if (keepQ && $('#q')) { const q = $('#q'); q.focus(); q.value = keepQ.v; try { q.setSelectionRange(keepQ.s, keepQ.s); } catch (e) { } drawSugg(); }
   if (SHEET.live && SHEET.fn) SHEET.fn(...SHEET.args);
+  buildRail();
   fitSpacer();
 }
+/* ---- barra de letras A–Z para saltar rápido ---- */
+const AZ = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+function buildRail() {
+  const rail = $('#azrail'), rows = [...document.querySelectorAll('#main [data-az]')];
+  const have = new Set(rows.map(r => r.dataset.az));
+  const show = rows.length >= 8 && have.size >= 3;
+  document.body.classList.toggle('has-rail', show);
+  rail.style.display = show ? 'flex' : 'none';
+  if (!show) return;
+  rail.innerHTML = AZ.filter(c => c !== '#' || have.has('#')).map(c => `<span class="${have.has(c) ? '' : 'off'}" data-l="${c}">${c}</span>`).join('');
+}
+function railJump(l) {
+  const rows = [...document.querySelectorAll('#main [data-az]')];
+  const idx = AZ.indexOf(l);
+  let el = rows.find(r => r.dataset.az === l);
+  if (!el) el = rows.find(r => AZ.indexOf(r.dataset.az) > idx) || rows[rows.length - 1];   // la siguiente letra que exista
+  if (!el) return;
+  const target = el.previousElementSibling && el.previousElementSibling.classList.contains('azh') ? el.previousElementSibling : el;
+  const topH = $('#top').getBoundingClientRect().height;
+  window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - topH - 6);
+  const b = $('#azbub'); b.textContent = l; b.style.display = 'grid';
+  clearTimeout(railJump.t); railJump.t = setTimeout(() => b.style.display = 'none', 600);
+}
+(function bindRail() {
+  const rail = $('#azrail');
+  const pick = y => { const sp = [...rail.querySelectorAll('span')]; if (!sp.length) return; const r = rail.getBoundingClientRect();
+    const k = Math.max(0, Math.min(sp.length - 1, Math.floor((y - r.top) / r.height * sp.length))); railJump(sp[k].dataset.l); };
+  let down = false;
+  rail.addEventListener('pointerdown', e => { down = true; try { rail.setPointerCapture(e.pointerId); } catch (x) { } pick(e.clientY); e.preventDefault(); });
+  rail.addEventListener('pointermove', e => { if (down) { pick(e.clientY); e.preventDefault(); } });
+  ['pointerup', 'pointercancel'].forEach(ev => rail.addEventListener(ev, () => down = false));
+  rail.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+})();
 function setTop(html) { $('#topin').innerHTML = html; }
 const syncBtn = '<button class="sync local" id="sync" data-act="syncInfo"></button>';
 const syncMini = '<button class="sync local mini" id="sync" data-act="syncInfo" aria-label="Sincronización"></button>';
@@ -739,6 +787,7 @@ function fitSpacer() {
   $('#spacer').style.height = Math.ceil(tbH + fbH + 24) + 'px';
   document.querySelectorAll('.fab').forEach(f => f.style.bottom = (tbH + fbH + 16) + 'px');
   $('#toast').style.bottom = (tbH + fbH + 16) + 'px';
+  const rail = $('#azrail'); if (rail) { rail.style.top = ($('#top').getBoundingClientRect().height + 8) + 'px'; rail.style.bottom = (tbH + fbH + 8) + 'px'; }
 }
 window.addEventListener('resize', fitSpacer);
 if (window.ResizeObserver) { const ro = new ResizeObserver(fitSpacer); ro.observe($('#tabbar')); ro.observe($('#footbar')); }
@@ -842,12 +891,12 @@ function vLista(r) {
         <div class="seg mini" style="margin:0 0 0 auto"><button class="${sm === 'total' ? 'on' : ''}" data-act="sumMode" data-m="total">Total</button><button class="${sm === 'super' ? 'on' : ''}" data-act="sumMode" data-m="super">Por súper</button></div></div>
       <div class="bar" style="margin:8px 0 10px"><i style="width:${n ? done.length / n * 100 : 0}%"></i></div>
       ${sm === 'total' ? `
-        <div class="kv"><span>Pagado (real)</span><b class="num">${usd(real)}</b></div>
-        <div class="kv muted"><span>Proyectado de lo marcado</span><span class="num">${usd(proj)}</span></div>
+        <div class="kv"><span>Pagado (real)</span>${money(real)}</div>
+        <div class="kv muted"><span>Proyectado de lo marcado</span>${money(proj)}</div>
         ${done.length && Math.abs(diff) > 0.004 ? `<div class="kv"><span>Diferencia</span><b class="num" style="color:${diff > 0 ? 'var(--bad)' : 'var(--brand)'}">${diff > 0 ? '+' : '−'}${usd(Math.abs(diff))}</b></div>` : ''}
-        <div class="kv muted" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Falta por comprar (proyectado)</span><span class="num">${usd(pend)}</span></div>`
+        <div class="kv muted" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Falta por comprar (proyectado)</span>${money(pend)}</div>`
       : order.map(s => { const g = bySup[s], d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0), pj = g.reduce((a, i) => a + i.v * i.q, 0);
-          return `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin súper')} <span class="muted" style="font-size:12.5px">${d.length}/${g.length}</span></span><span class="num"><b>${usd(r)}</b> <span class="muted" style="font-size:12.5px">de ${usd(pj)}</span></span></div>`; }).join('')}
+          return `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin súper')} <span class="muted" style="font-size:12.5px">${d.length}/${g.length}</span></span><span class="num money"><b>${usd(r)} <span class="muted" style="font-size:12.5px;font-weight:500">de ${usd(pj)}</span></b>${bsOf(1) ? `<small>${bsOf(r)} de ${bsOf(pj)}</small>` : ''}</span></div>`; }).join('')}
     </div>`;
     const here = hereOf(l);
     html += `<div class="here"><span>📍 Estoy en</span><select data-chg="here" data-lid="${l.id}">${S.supers.map(s => `<option value="${esc(s)}" ${s === here ? 'selected' : ''}>${esc(supShort(s))}</option>`).join('')}</select></div>
@@ -857,7 +906,7 @@ function vLista(r) {
     if (UI.sort.shop === 'sup') order.forEach(s => {
       const g = bySup[s].sort((a, b) => (S.cats.indexOf(prodOf(a.p).cat) - S.cats.indexOf(prodOf(b.p).cat)) || byAZ(a, b));
       const d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0);
-      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${d.length}/${g.length}</span><span class="r num">${usd(r)}</span></div><div class="rows">${g.map(i => itemRow(i, 'shop')).join('')}</div>`;
+      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${d.length}/${g.length}</span><span class="r num">${usd(r)}${bsOf(r) ? ` <span class="c">· ${bsOf(r)}</span>` : ''}</span></div><div class="rows">${g.map(i => itemRow(i, 'shop')).join('')}</div>`;
     });
     else if (n) html += flatRows(l.id, its, 'shop', UI.sort.shop);
     if (n) html += `<div class="hint" style="margin-top:12px">Cambia cantidad y precio en la misma fila. Toca ▾ para comparar precios entre supermercados.</div>`;
@@ -874,7 +923,8 @@ function sortBar(lid, mode) {
 }
 function flatRows(lid, its, mode, so) {
   const arr = so === 'az' ? its.slice().sort(byAZ) : myOrder(its), reo = so === 'mine' && UI.reorder === lid;
-  return `<div class="rows" style="margin-top:8px">${arr.map((i, k) => itemRow(i, mode, { flat: true, reo, first: k === 0, last: k === arr.length - 1 })).join('')}</div>`;
+  let prev = '';
+  return `<div class="rows" style="margin-top:8px">${arr.map((i, k) => { const L0 = azOf(i.p), hd = so === 'az' && L0 !== prev ? `<div class="azh">${L0}</div>` : ''; prev = L0; return hd + itemRow(i, mode, { flat: true, reo, first: k === 0, last: k === arr.length - 1 }); }).join('')}</div>`;
 }
 function itemRow(i, mode, o) {
   o = o || {};
@@ -885,7 +935,7 @@ function itemRow(i, mode, o) {
   if (c && i.s && c.s !== i.s && pv > c.v + 0.004 && !(shop && i.c)) info += ` <span class="badge warn">${usd(c.v)} en ${esc(supShort(c.s))}</span>`;
   else if (!shop && c && c.s === i.s) info += ` <span class="badge good">más barato</span>`;
   if (changed) info += ` <span class="proj">proy. ${usd(i.v)}</span>`;
-  return `<div class="itw ${open ? 'open' : ''}"><div class="row it ${shop && i.c ? 'done' : ''}">
+  return `<div class="itw ${open ? 'open' : ''}" data-az="${azOf(i.p)}"><div class="row it ${shop && i.c ? 'done' : ''}">
     ${shop ? `<button class="ck ${i.c ? 'on' : ''}" data-act="toggle" data-id="${i.id}" aria-label="Comprado">${i.c ? ICON.check : ''}</button>` : ''}
     <div class="main">
       <div class="nm">${esc(i.p)}</div>
@@ -920,9 +970,9 @@ function stratCard(lid) {
   const open = UI.stratOpen === lid;
   const cur = st.cur === CHEAP ? 'Lo más barato (combinando)' : st.cur ? 'Todo en ' + supShort(st.cur) : 'Personalizado';
   let h = `<div class="sec"><h2>¿Dónde comprar?</h2><span class="r"><a href="#" data-act="stratToggle" data-id="${lid}" style="color:var(--brand);font-weight:600;text-decoration:none">${open ? 'Ocultar' : 'Ver opciones'}</a></span></div>`;
-  if (!open) return h + `<div class="card so on" data-act="stratToggle" data-id="${lid}" style="border-radius:var(--r)"><div class="t">${esc(cur)}</div><div class="v num">${usd(listTotal(lid) - listTotal(lid, true))}</div>${ICON.chev}</div>`;
-  h += `<div class="rows strat"><div class="so ${st.cur === CHEAP ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${CHEAP}"><div class="main"><div class="t">★ Lo más barato</div><div class="s">Cada producto donde cuesta menos · ${st.cN} de ${st.n} con precio</div></div><div class="v num">${usd(st.cTot)}</div></div>`;
-  st.per.forEach(x => { h += `<div class="so ${st.cur === x.s ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${esc(x.s)}"><span class="dot" style="background:${supColor(x.s)}"></span><div class="main"><div class="t">Todo en ${esc(supShort(x.s))}</div><div class="s">${x.k === st.n ? 'Tiene todos los productos' : `Tiene ${x.k} de ${st.n} · los demás se quedan donde están`}</div></div><div class="v num">${usd(x.tot)}</div></div>`; });
+  if (!open) return h + `<div class="card so on" data-act="stratToggle" data-id="${lid}" style="border-radius:var(--r)"><div class="t">${esc(cur)}</div><div class="v">${money(listTotal(lid) - listTotal(lid, true))}</div>${ICON.chev}</div>`;
+  h += `<div class="rows strat"><div class="so ${st.cur === CHEAP ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${CHEAP}"><div class="main"><div class="t">★ Lo más barato</div><div class="s">Cada producto donde cuesta menos · ${st.cN} de ${st.n} con precio</div></div><div class="v">${money(st.cTot)}</div></div>`;
+  st.per.forEach(x => { h += `<div class="so ${st.cur === x.s ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${esc(x.s)}"><span class="dot" style="background:${supColor(x.s)}"></span><div class="main"><div class="t">Todo en ${esc(supShort(x.s))}</div><div class="s">${x.k === st.n ? 'Tiene todos los productos' : `Tiene ${x.k} de ${st.n} · los demás se quedan donde están`}</div></div><div class="v">${money(x.tot)}</div></div>`; });
   return h + `</div>`;
 }
 function vListaCerrada(l, its) {
@@ -930,7 +980,7 @@ function vListaCerrada(l, its) {
   const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + realP(i) * i.q; });
   $('#main').innerHTML = `
     <div class="card pad"><div class="muted" style="font-size:13px">Compra terminada el ${fdate(l.cerradaEn)}</div><div style="font-size:30px;font-weight:800" class="num">${usd(l.usd)}</div>${l.proj ? `<div class="muted num" style="font-size:13.5px">Proyectado ${usd(l.proj)}${Math.abs(l.usd - l.proj) > 0.004 ? ` · diferencia ${l.usd > l.proj ? '+' : '−'}${usd(Math.abs(l.usd - l.proj))}` : ''}</div>` : ''}${l.bs ? `<div class="muted num">${bs(l.bs)} · tasa ${l.tasa}</div>` : ''}
-      <div style="margin-top:10px">${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}</div></div>
+      <div style="margin-top:10px">${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span>${money(v, l.tasa || 0)}</div>`).join('')}</div></div>
     <div class="sec"><h2>Comprado (${done.length})</h2></div>
     <div class="rows">${done.map(i => `<div class="row"><div class="main"><div class="t">${esc(i.p)}</div><div class="s">${i.m ? esc(i.m) + ' · ' : ''}${fmtQ(i.q)} × ${usd(realP(i))} · ${esc(supShort(i.s))}</div></div><div class="end"><div class="num" style="font-weight:600">${usd(realP(i) * i.q)}</div>${i.r && Math.abs(i.r - i.v) > 0.004 ? `<div class="num proj">proy. ${usd(i.v * i.q)}</div>` : ''}</div></div>`).join('')}</div>
     ${rest.length ? `<div class="sec"><h2>No comprado (${rest.length})</h2></div><div class="rows">${rest.map(i => `<div class="row"><div class="main"><div class="t muted">${esc(i.p)}</div></div></div>`).join('')}</div>` : ''}`;
@@ -966,6 +1016,10 @@ function drawSugg() {
 document.addEventListener('click', e => { if (!e.target.closest('.search')) document.querySelectorAll('#sugg,#hsugg').forEach(b => b.classList.remove('on')); });
 
 /* ---------------- PRODUCTOS ---------------- */
+function azRows(arr, nameOf, rowFn) {
+  let prev = '';
+  return arr.map(x => { const L0 = azOf(nameOf(x)), hd = L0 !== prev ? `<div class="azh">${L0}</div>` : ''; prev = L0; return hd + rowFn(x); }).join('');
+}
 function vProductos() {
   setTop(`<h1>Productos</h1>${syncBtn}`);
   const q = fold(UI.prodQ), cat = UI.prodCat;
@@ -973,10 +1027,14 @@ function vProductos() {
   const counts = {}; S.productos.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
   let html = `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" placeholder="Buscar en ${S.productos.length} productos…" value="${esc(UI.prodQ)}" autocomplete="off"></div>
     <div class="chips" style="margin-top:10px"><button class="chip ${!cat ? 'on' : ''}" data-act="pcat" data-cat="">Todas</button>${S.cats.filter(c => counts[c]).map(c => `<button class="chip ${cat === c ? 'on' : ''}" data-act="pcat" data-cat="${esc(c)}">${catIcon(c)} ${esc(c)} <span style="opacity:.6">${counts[c]}</span></button>`).join('')}</div>`;
-  const byCat = {}; list.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
+  html += `<div class="sortbar"><span class="muted">Ordenar:</span><button class="chip sm ${UI.prodSort === 'az' ? 'on' : ''}" data-act="prodSort" data-k="az">A–Z</button><button class="chip sm ${UI.prodSort === 'cat' ? 'on' : ''}" data-act="prodSort" data-k="cat">Categoría</button></div>`;
+  const prodRow = p => { const ch = cheapest(p.n), m = L[key(p.n)] || {}, n = Object.keys(m).length;
+      return `<div class="row tap" data-az="${azOf(p.n)}" data-go="historial-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; };
+  if (UI.prodSort === 'az' && list.length) html += `<div class="rows" style="margin-top:8px">${azRows(list.slice().sort((a, b) => a.n.localeCompare(b.n, 'es', { sensitivity: 'base' })), p => p.n, prodRow)}</div>`;
+  const byCat = {}; if (UI.prodSort !== 'az') list.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
   S.cats.filter(c => byCat[c]).forEach(c => {
     html += `<div class="cat-h">${catIcon(c)} ${esc(c)} <span class="c">${byCat[c].length}</span></div><div class="rows">${byCat[c].map(p => { const ch = cheapest(p.n), m = L[key(p.n)] || {}, n = Object.keys(m).length;
-      return `<div class="row tap" data-go="historial-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; }).join('')}</div>`;
+      return `<div class="row tap" data-az="${azOf(p.n)}" data-go="historial-${p.id}"><div class="main"><div class="t">${esc(p.n)} <small class="muted" style="font-weight:400">${esc(p.u)}</small></div><div class="s">${ch ? `Más barato en ${esc(supShort(ch.s))} · ${n} super${n > 1 ? 's' : ''}` : 'Sin precios todavía'}</div></div>${ch ? `<div class="end"><div class="num" style="font-weight:700;color:var(--brand)">${usd(ch.v)}</div></div>` : ''}${ICON.chev}</div>`; }).join('')}</div>`;
   });
   if (!list.length) html += `<div class="card empty" style="margin-top:12px">Sin resultados${q ? ` para “${esc(UI.prodQ)}”` : ''}.<br><button class="btn primary" style="margin-top:10px" data-act="newProd" data-name="${esc(UI.prodQ)}">Crear producto</button></div>`;
   $('#main').innerHTML = html;
@@ -991,7 +1049,15 @@ function vHist(r) {
     ${inLists.length ? `<div class="chips" style="margin-top:10px">${inLists.map(x => `<button class="chip ${p && p.id === x.id ? 'on' : ''}" data-go="historial-${x.id}">${esc(x.n)}</button>`).join('')}</div>` : ''}`;
   if (!p) {
     const recent = S.precios.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : 0).slice(0, 25);
-    html += `<div class="sec"><h2>Últimos precios registrados</h2></div><div class="rows">${recent.map(h => { const pr = S.prodBy[key(h.p)];
+    html += `<div class="seg" style="margin-top:12px"><button class="${UI.histView === 'az' ? 'on' : ''}" data-act="histView" data-k="az">Todos (A–Z)</button><button class="${UI.histView === 'rec' ? 'on' : ''}" data-act="histView" data-k="rec">Últimos precios</button></div>`;
+    if (UI.histView === 'az') {
+      const cnt = {}; S.precios.forEach(x => cnt[key(x.p)] = (cnt[key(x.p)] || 0) + 1);
+      const arr = S.productos.slice().sort((a, b) => a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }));
+      html += `<div class="rows">${azRows(arr, x => x.n, x => { const c = cheapest(x.n), n = cnt[key(x.n)] || 0;
+        return `<div class="row tap" data-az="${azOf(x.n)}" data-go="historial-${x.id}"><div class="main"><div class="t">${esc(x.n)}</div><div class="s">${n} registro${n === 1 ? '' : 's'}${c ? ` · mejor en ${esc(supShort(c.s))}` : ''}</div></div>${c ? `<div class="end num" style="font-weight:700;color:var(--brand)">${usd(c.v)}</div>` : ''}${ICON.chev}</div>`; })}</div>`;
+      $('#main').innerHTML = html; bindHistSearch(); return;
+    }
+    html += `<div class="rows">${recent.map(h => { const pr = S.prodBy[key(h.p)];
       return `<div class="row ${pr ? 'tap' : ''}" ${pr ? `data-go="historial-${pr.id}"` : ''}><span class="dot" style="background:${supColor(h.s)}"></span><div class="main"><div class="t">${esc(h.p)}</div><div class="s">${esc(supShort(h.s))}${h.m ? ' · ' + esc(h.m) : ''} · ${fdate(h.f)}</div></div><div class="end num" style="font-weight:700">${usd(h.v)}</div></div>`; }).join('') || '<div class="empty">Aún no hay precios.</div>'}</div>`;
     $('#main').innerHTML = html; bindHistSearch(); return;
   }
@@ -1238,7 +1304,7 @@ function shFinish(lid) {
   const bySup = {}; done.forEach(i => { const s = i.s || 'Sin supermercado'; bySup[s] = (bySup[s] || 0) + realP(i) * i.q; });
   const tot = done.reduce((a, i) => a + realP(i) * i.q, 0), proj = done.reduce((a, i) => a + i.v * i.q, 0), noPrice = done.filter(i => !realP(i)).length;
   sheet('Terminar compra', `
-    ${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span><b class="num">${usd(v)}</b></div>`).join('')}
+    ${Object.entries(bySup).map(([s, v]) => `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(supShort(s))}</span>${money(v)}</div>`).join('')}
     <div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:18px"><b>Total pagado</b><b class="num">${usd(tot)}</b></div><div class="kv muted" style="padding-top:0"><span>Proyectado</span><span class="num">${usd(proj)}</span></div>${t ? `<div class="kv muted" style="padding-top:0"><span>En bolívares</span><span class="num">${bs(tot * t)}</span></div>` : ''}
     <div class="hint" style="margin:8px 0 12px">Se guardarán ${done.length - noPrice} precios en el historial con la fecha de hoy.${noPrice ? ` ${noPrice} producto(s) sin precio no se guardan.` : ''}</div>
     ${rest.length ? `<label class="opt" style="cursor:pointer"><input type="checkbox" id="fnCarry" checked style="width:22px;height:22px;accent-color:var(--brand)"><div><b>Pasar los ${rest.length} no comprados a una lista nueva</b><span>${rest.slice(0, 4).map(i => esc(i.p)).join(', ')}${rest.length > 4 ? '…' : ''}</span></div></label>` : ''}
@@ -1286,6 +1352,8 @@ const A = {
     if (!lid) { const dd = new Date(); lid = Act.newLista(`Mercado ${dd.getDate()}/${dd.getMonth() + 1}`, 'lista', null); }
     const n = Act.recToList(d.rid, lid); commit(); toast(`${n} ingredientes de “${r.nombre}” añadidos ✓`); if (!d.lid) go('lista-' + lid); },
   editSup: d => shSuper(d.s),
+  prodSort(d) { UI.prodSort = d.k; LS.set('prodSort', d.k); render(true); },
+  histView(d) { UI.histView = d.k; LS.set('histView', d.k); render(true); },
   delAsk(d) { const i = S.items.find(x => x.id === d.id); if (i) confirmBox('Quitar producto', `¿Quitar “${esc(i.p)}”?`, 'Quitar', () => { UI.open = null; act('itemDelete', i.id); }, true); },
   updTpl(d) { const lid = d.id, ts = S.listas.filter(x => x.tipo === 'plantilla');
     sheet('Actualizar plantilla', `<p class="muted" style="margin-top:0">¿Qué plantilla quieres reemplazar con los ${itemsOf(lid).length} productos de esta lista?</p>${ts.map(t => `<button class="opt" data-act="updTplOk" data-tid="${t.id}" data-lid="${lid}"><span class="ic">📋</span><div><b>${esc(t.nombre)}</b><span>Ahora tiene ${itemsOf(t.id).length} productos</span></div></button>`).join('')}`); },
