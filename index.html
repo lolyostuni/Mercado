@@ -280,7 +280,7 @@ textarea.notes:focus{outline:2px solid rgba(31,122,77,.25);border-color:var(--br
    MERCADO v3 · listas, plantillas y comparación de precios
    Datos en Google Sheets (Code.gs como Web App) + respaldo local
    ========================================================== */
-const APP_VERSION = '3.9.0';
+const APP_VERSION = '3.9.1';
 const API_REQUIRED = 3;
 const DEMO_SEED = null;   // solo la vista previa trae datos de ejemplo
 const TABLES = ['productos', 'supermercados', 'precios', 'listas', 'items'];
@@ -892,11 +892,11 @@ function vLista(r) {
       <div class="bar" style="margin:8px 0 10px"><i style="width:${n ? done.length / n * 100 : 0}%"></i></div>
       ${sm === 'total' ? `
         <div class="kv"><span>Pagado (real)</span>${money(real)}</div>
-        <div class="kv muted"><span>Proyectado de lo marcado</span>${money(proj)}</div>
+        <div class="kv muted"><span>Proyectado de lo marcado</span><span class="num">${usd(proj)}</span></div>
         ${done.length && Math.abs(diff) > 0.004 ? `<div class="kv"><span>Diferencia</span><b class="num" style="color:${diff > 0 ? 'var(--bad)' : 'var(--brand)'}">${diff > 0 ? '+' : '−'}${usd(Math.abs(diff))}</b></div>` : ''}
-        <div class="kv muted" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Falta por comprar (proyectado)</span>${money(pend)}</div>`
+        <div class="kv muted" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Falta por comprar (proyectado)</span><span class="num">${usd(pend)}</span></div>`
       : order.map(s => { const g = bySup[s], d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0), pj = g.reduce((a, i) => a + i.v * i.q, 0);
-          return `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin súper')} <span class="muted" style="font-size:12.5px">${d.length}/${g.length}</span></span><span class="num money"><b>${usd(r)} <span class="muted" style="font-size:12.5px;font-weight:500">de ${usd(pj)}</span></b>${bsOf(1) ? `<small>${bsOf(r)} de ${bsOf(pj)}</small>` : ''}</span></div>`; }).join('')}
+          return `<div class="kv"><span><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin súper')} <span class="muted" style="font-size:12.5px">${d.length}/${g.length}</span></span><span class="num money"><b>${usd(r)} <span class="muted" style="font-size:12.5px;font-weight:500">de ${usd(pj)}</span></b>${r > 0 && bsOf(r) ? `<small>${bsOf(r)}</small>` : ''}</span></div>`; }).join('')}
     </div>`;
     const here = hereOf(l);
     html += `<div class="here"><span>📍 Estoy en</span><select data-chg="here" data-lid="${l.id}">${S.supers.map(s => `<option value="${esc(s)}" ${s === here ? 'selected' : ''}>${esc(supShort(s))}</option>`).join('')}</select></div>
@@ -906,12 +906,12 @@ function vLista(r) {
     if (UI.sort.shop === 'sup') order.forEach(s => {
       const g = bySup[s].sort((a, b) => (S.cats.indexOf(prodOf(a.p).cat) - S.cats.indexOf(prodOf(b.p).cat)) || byAZ(a, b));
       const d = g.filter(i => i.c), r = d.reduce((a, i) => a + realP(i) * i.q, 0);
-      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${d.length}/${g.length}</span><span class="r num">${usd(r)}${bsOf(r) ? ` <span class="c">· ${bsOf(r)}</span>` : ''}</span></div><div class="rows">${g.map(i => itemRow(i, 'shop')).join('')}</div>`;
+      html += `<div class="cat-h"><span class="dot" style="background:${supColor(s)}"></span> ${esc(s ? supShort(s) : 'Sin supermercado')} <span class="c">${d.length}/${g.length}</span><span class="r num">${usd(r)}${r > 0 && bsOf(r) ? ` <span class="c">· ${bsOf(r)}</span>` : ''}</span></div><div class="rows">${g.map(i => itemRow(i, 'shop')).join('')}</div>`;
     });
     else if (n) html += flatRows(l.id, its, 'shop', UI.sort.shop);
     if (n) html += `<div class="hint" style="margin-top:12px">Cambia cantidad y precio en la misma fila. Toca ▾ para comparar precios entre supermercados.</div>`;
     $('#main').innerHTML = html; bindSearch();
-    foot(`<div style="flex:1;min-width:0"><div class="tl">Pagado (real)</div><div class="tv num">${usd(real)}</div><div class="tb num">Proyectado ${usd(proj)}${t ? ' · ' + bs(real * t) : ''}</div></div><button class="btn primary big" data-act="finish" data-id="${l.id}" ${done.length ? '' : 'disabled'}>Terminar</button>`);
+    foot(`<div style="flex:1;min-width:0"><div class="tl">Pagado (real)</div><div class="tv num">${usd(real)}</div><div class="tb num">${t ? `<b style="color:var(--ink)">${bs(real * t)}</b> · ` : ''}proyectado ${usd(proj)}</div></div><button class="btn primary big" data-act="finish" data-id="${l.id}" ${done.length ? '' : 'disabled'}>Terminar</button>`);
   }
 }
 function sortBar(lid, mode) {
@@ -970,9 +970,9 @@ function stratCard(lid) {
   const open = UI.stratOpen === lid;
   const cur = st.cur === CHEAP ? 'Lo más barato (combinando)' : st.cur ? 'Todo en ' + supShort(st.cur) : 'Personalizado';
   let h = `<div class="sec"><h2>¿Dónde comprar?</h2><span class="r"><a href="#" data-act="stratToggle" data-id="${lid}" style="color:var(--brand);font-weight:600;text-decoration:none">${open ? 'Ocultar' : 'Ver opciones'}</a></span></div>`;
-  if (!open) return h + `<div class="card so on" data-act="stratToggle" data-id="${lid}" style="border-radius:var(--r)"><div class="t">${esc(cur)}</div><div class="v">${money(listTotal(lid) - listTotal(lid, true))}</div>${ICON.chev}</div>`;
-  h += `<div class="rows strat"><div class="so ${st.cur === CHEAP ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${CHEAP}"><div class="main"><div class="t">★ Lo más barato</div><div class="s">Cada producto donde cuesta menos · ${st.cN} de ${st.n} con precio</div></div><div class="v">${money(st.cTot)}</div></div>`;
-  st.per.forEach(x => { h += `<div class="so ${st.cur === x.s ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${esc(x.s)}"><span class="dot" style="background:${supColor(x.s)}"></span><div class="main"><div class="t">Todo en ${esc(supShort(x.s))}</div><div class="s">${x.k === st.n ? 'Tiene todos los productos' : `Tiene ${x.k} de ${st.n} · los demás se quedan donde están`}</div></div><div class="v">${money(x.tot)}</div></div>`; });
+  if (!open) return h + `<div class="card so on" data-act="stratToggle" data-id="${lid}" style="border-radius:var(--r)"><div class="t">${esc(cur)}</div><div class="v num">${usd(listTotal(lid) - listTotal(lid, true))}</div>${ICON.chev}</div>`;
+  h += `<div class="rows strat"><div class="so ${st.cur === CHEAP ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${CHEAP}"><div class="main"><div class="t">★ Lo más barato</div><div class="s">Cada producto donde cuesta menos · ${st.cN} de ${st.n} con precio</div></div><div class="v num">${usd(st.cTot)}</div></div>`;
+  st.per.forEach(x => { h += `<div class="so ${st.cur === x.s ? 'on' : ''}" data-act="strat" data-id="${lid}" data-s="${esc(x.s)}"><span class="dot" style="background:${supColor(x.s)}"></span><div class="main"><div class="t">Todo en ${esc(supShort(x.s))}</div><div class="s">${x.k === st.n ? 'Tiene todos los productos' : `Tiene ${x.k} de ${st.n} · los demás se quedan donde están`}</div></div><div class="v num">${usd(x.tot)}</div></div>`; });
   return h + `</div>`;
 }
 function vListaCerrada(l, its) {
